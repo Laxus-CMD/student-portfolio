@@ -469,6 +469,7 @@ function applyFilter(filter) {
 function paintShowroom() {
   const count = slides.length;
   const nearest = wrap(Math.round(position), count);
+  const visibleDistance = count === 2 ? 1.5 : Math.min(3, count / 2);
   const readingCaption = captions.contains(document.activeElement);
   slides.forEach((slide, i) => {
     const slot = wrap(i - position + count / 2, count) - count / 2;
@@ -479,13 +480,17 @@ function paintShowroom() {
     const offset = slot + 2 * rear * rear * (3 - 2 * rear);
     const proximity = Math.max(0, 1 - distance);
     const lift = proximity * proximity * (3 - 2 * proximity);
-    slide.hidden = distance >= 1.5;
+    const curve = Math.min(2.6, Math.abs(offset));
+    slide.hidden = distance >= visibleDistance;
     slide.style.setProperty("--offset", offset);
     slide.style.setProperty("--lift", lift);
+    slide.style.setProperty("--turn", `${-Math.sign(offset) * curve * 11}deg`);
+    slide.style.setProperty("--wide-arch", 1 + curve * curve * .085);
+    slide.style.setProperty("--compact-arch", 1 + Math.min(1.25, curve) ** 2 * .15);
     slide.style.setProperty("--glint", Math.sin(Math.PI * proximity) * .85);
-    slide.style.opacity = Math.min(1, Math.max(0, (1.5 - distance) * 2));
+    slide.style.opacity = Math.min(1, Math.max(0, (visibleDistance - distance) * 2));
     slide.style.zIndex = Math.round(100 - distance * 50);
-    slide.dataset.stepFromCenter = String(Math.sign(offset));
+    slide.dataset.stepFromCenter = String(Math.round(slot + position) - Math.round(position));
     const current = i === nearest;
     slide.tabIndex = current ? 0 : -1;
     if (captionNodes[i].classList.contains("is-current") !== current ||
@@ -572,7 +577,7 @@ showroom.addEventListener("click", e => {
   }
 });
 
-const slideTravel = () => Math.max(1, stage.clientWidth * .305);
+const slideTravel = () => Math.max(1, stage.clientWidth * (stage.clientWidth <= 600 ? .4 : .175));
 stage.addEventListener("pointerdown", e => {
   if (!e.isPrimary || e.button !== 0 || slides.length < 2) return;
   stopMotion();
