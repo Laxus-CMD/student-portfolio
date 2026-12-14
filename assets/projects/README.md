@@ -6,6 +6,7 @@ Drop one image per project into the **`images/`** folder (`assets/projects/image
 | --- | --- |
 | Amarra | `amarra.jpg` |
 | College Hub | `college-hub.jpg` |
+| EISSS Website | `eisss-website.jpg` |
 | Hinigram | `hinigram.jpg` |
 | 30th PCPUG Technical Forum | `pcpug-forum.jpg` |
 | Notion Workspace Briefing | `notion-relaunch.jpg` |

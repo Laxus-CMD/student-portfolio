@@ -26,9 +26,9 @@ python -m http.server 8000
 
 ## Features
 
-- App-shell layout: collapsible left rail (remembers its state) that becomes a floating top pill dock on mobile
+- Full-width page with a collapsible navigation rail and a floating mobile dock
 - Segmented switcher (All Work / Case Studies / Experiments) with a sliding indicator
-- Bento project grid with a pointer tilt effect and frosted case-study modals
+- Looping project showroom with draggable artwork, keyboard navigation and case-study dialogs
 - Experience & capabilities panels
 - Floating contact pill that opens a drawer with a quick-message form (`mailto:`) and an FAQ
 - Respects `prefers-reduced-motion`, keyboard accessible, with native `<dialog>` focus handling

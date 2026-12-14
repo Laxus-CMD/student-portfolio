@@ -11,4 +11,5 @@ desktop.ini
 # Dependencies / builds (if you add tooling later)
 node_modules/
 dist/
+.vite/
 .env

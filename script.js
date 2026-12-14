@@ -6,6 +6,7 @@ const CONTACT_EMAIL = "Leoandrei0222@gmail.com";
 const PROJECTS = [
   {
     id: "amarra",
+    caption: "A port labour audit that traced $9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
     image: "assets/projects/images/amarra.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Amarra",
     subtitle: "Port Labour Cost & Auditing Platform",
@@ -15,7 +16,6 @@ const PROJECTS = [
     context: "LaSalle Port Innovation 2026 Hackathon",
     team: "Hackathon team",
     hue: 195,
-    wide: true,
     summary:
       "3rd of 18 international teams. A costing and auditing engine that closed a 41.4% unallocated labour-cost blind spot for a Peruvian port terminal.",
     tags: [
@@ -44,6 +44,8 @@ const PROJECTS = [
   },
   {
     id: "college-hub",
+    caption: "A workspace for DLSU students to plan the week around classes, Canvas deadlines and study time.",
+    imagePosition: "center 22%",
     image: "assets/projects/images/college-hub.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "College Hub",
     subtitle: "All-in-One Student Academic Dashboard",
@@ -54,38 +56,59 @@ const PROJECTS = [
     team: "Solo",
     hue: 255,
     summary:
-      "An offline-first dashboard that unifies timetables, Canvas assignments, markdown notes and GPA simulation in one local-first app.",
-    tags: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS v4",
-      "Zustand",
-      "Vitest",
-      "GitHub Actions",
-    ],
+      "DLSU students can import Canvas deadlines, plan around classes and exams, and see which courses need the most study time.",
+    tags: ["React 19", "TypeScript", "Zustand", "Express", "PostgreSQL", "Vitest"],
     problem:
-      "DLSU students juggle timetables, Canvas deadlines, notes and grade calculations across separate tools. College Hub brings them together and keeps working offline, storing everything in localStorage and IndexedDB.",
+      "A deadline list tells students what is due, but planning a week also means finding time between classes and deciding which assignments to start first.",
     process: [
-      "Engineered a Canvas iCal (.ics) parser and urgency engine that extracts course tags, maps deadlines to courses with idempotent deduplication and prioritizes tasks across live time-state views.",
-      "Built a weighted what-if grade and GPA simulator with custom grading scales, ungraded-component sliders, required-average calculations and term and cumulative GPA targets.",
-      "Developed a time-aware hero engine with live session countdowns, overlap-validated weekly schedules, session-linked notes, global keyboard search and optional Google OAuth.",
-      "Configured GitHub Actions CI/CD running Oxlint, Vitest unit and component tests and production Vite builds on every push, with continuous deploys to Vercel.",
+      "Connected Canvas calendar imports to the academic calendar so students can see classes, exams and deadlines together.",
+      "Built three views of the same tasks. Classic groups work by urgency, Flow tracks progress on a board, and Workload shows open tasks and estimated hours by day and course.",
+      "Linked tasks to Pomodoro sessions in Focus Space and built a what-if grade calculator for planning the rest of the term.",
+      "Added account sync and recovery for interrupted saves. The server tracks save order per tab so a delayed request can be recognized and skipped.",
     ],
     outcomes: [
-      { value: "Offline-first", label: "localStorage + IndexedDB" },
-      { value: "Every push", label: "linted, tested and built in CI" },
+      { value: "3 views", label: "of one task list" },
+      { value: "Cross-device", label: "sync for signed-in students" },
     ],
     links: [
-      { label: "Live demo", href: "https://laxed-college-hub.vercel.app" },
-      {
-        label: "Source on GitHub",
-        href: "https://github.com/Laxus-CMD/college-hub",
-      },
+      { label: "Open College Hub", href: "https://laxed.space/" },
+      { label: "Source on GitHub", href: "https://github.com/Laxus-CMD/Laxed-College-Hub" },
+    ],
+  },
+  {
+    id: "eisss-website",
+    caption: "An engineering services directory and searchable technology showroom for Philippine power plants.",
+    imagePosition: "64% center",
+    image: "assets/projects/images/eisss-website.jpg",
+    title: "EISSS Website",
+    subtitle: "Engineering Services & Technology Showroom",
+    category: "case-study",
+    role: "Web Developer",
+    year: "Dec 2026",
+    context: "Energy Integrated Systems and Support Services Inc.",
+    team: "EISSS",
+    hue: 205,
+    summary:
+      "A power plant operator can explore six engineering disciplines, look up a manufacturer and inspect its product lines in the technology showroom.",
+    tags: ["HTML", "CSS", "JavaScript", "JSON"],
+    problem:
+      "Plant teams may arrive with a service need, a product name or a manufacturer in mind. The site needed an entry point for each.",
+    process: [
+      "Reorganized the homepage around engineering services, industries and technology partners.",
+      "Added product detail panels so visitors can inspect a line without losing their place on the page.",
+      "Built a showroom from a shared catalog with category filters and search by product name or manufacturer.",
+    ],
+    outcomes: [
+      { value: "6 disciplines", label: "in the services directory" },
+      { value: "Showroom", label: "searchable by name or manufacturer" },
+    ],
+    links: [
+      { label: "Visit EISSS", href: "https://laxus-cmd.github.io/eisss-website/" },
     ],
   },
   {
     id: "hinigram",
+    caption: "A contactless triage prototype that uses WiFi signals to read breathing patterns from up to three people.",
     image: "assets/projects/images/hinigram.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Hinigram",
     subtitle: "Contactless Respiratory Triage System",
@@ -116,6 +139,7 @@ const PROJECTS = [
   },
   {
     id: "pcpug-forum",
+    caption: "A technical forum presentation on the Philippine energy mix, plant capacity and unit efficiency.",
     image: "assets/projects/images/pcpug-forum.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Digital Transformation in Coal-Fired Plants",
     subtitle: "30th PCPUG Technical Forum",
@@ -140,6 +164,7 @@ const PROJECTS = [
   },
   {
     id: "notion-relaunch",
+    caption: "Four company workflows translated into Notion databases and live dashboards for a product relaunch.",
     image: "assets/projects/images/notion-relaunch.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Notion Workspace Briefing",
     subtitle: "EISSSI Product Re-launch",
@@ -248,7 +273,7 @@ const FAQ = [
   },
   {
     q: "Where can I see your code?",
-    a: "On GitHub at github.com/Laxus-CMD. College Hub also has a live demo at laxed-college-hub.vercel.app.",
+    a: "My code is on GitHub at github.com/Laxus-CMD. Open the College Hub or EISSS Website case study above for a link to the live site.",
   },
   {
     q: "What’s the best way to reach you?",
@@ -330,26 +355,8 @@ const tagsMarkup = (tags) =>
 /* ==========================================================================
    Render content
    ========================================================================== */
-const grid = $("#project-grid");
-
 function renderProjects() {
-  grid.innerHTML = PROJECTS.map(
-    (p, i) => `
-    <article class="card${p.wide ? " is-wide" : ""}" data-category="${esc(p.category)}" data-id="${esc(p.id)}" style="--i:${i}">
-      <button class="card__hit" type="button" aria-haspopup="dialog" aria-label="Open case study: ${esc(p.title)}"></button>
-      <span class="card__badge">${CATEGORY_LABEL[p.category] ?? ""}</span>
-      <span class="card__arrow" aria-hidden="true">${ICONS.arrow}</span>
-      ${thumbMarkup(p)}
-      <div class="card__body">
-        <p class="card__meta">${esc(p.role)} · ${esc(p.year)}</p>
-        <h3 class="card__title">${esc(p.title)}</h3>
-        ${p.subtitle ? `<p class="card__subtitle">${esc(p.subtitle)}</p>` : ""}
-        <p class="card__summary">${esc(p.summary)}</p>
-        ${tagsMarkup(p.tags)}
-      </div>
-    </article>`,
-  ).join("");
-
+  applyFilter("all");
   $$("[data-count]").forEach((el) => {
     const f = el.dataset.count;
     el.textContent =
@@ -419,44 +426,192 @@ filterGroup.addEventListener("click", (e) => {
   applyFilter(btn.dataset.filter);
 });
 
+const showroom = $(".showroom");
+const stage = $("#project-stage");
+const captions = $("#project-captions");
+let projects = [];
+let slides = [];
+let captionNodes = [];
+let position = 0;
+let velocity = 0;
+let destination = 0;
+let frame = 0;
+let wheelTimer = 0;
+let pointer = null;
+let suppressClick = false;
+const wrap = (value, length) => ((value % length) + length) % length;
+
 function applyFilter(filter) {
-  let visible = 0;
-  $$(".card", grid).forEach((card) => {
-    const show = filter === "all" || card.dataset.category === filter;
-    card.classList.toggle("is-hidden", !show);
-    if (show) {
-      // restart the entrance animation with a fresh stagger
-      card.style.setProperty("--i", visible++);
-      card.style.animation = "none";
-      void card.offsetWidth;
-      card.style.animation = "";
-    }
-  });
+  const previous = projects[wrap(Math.round(position), projects.length)];
+  stopMotion();
+  pointer = null;
+  suppressClick = false;
+  projects = PROJECTS.filter(p => filter === "all" || p.category === filter);
+  position = destination = Math.max(0, projects.indexOf(previous));
+  velocity = 0;
+  stage.innerHTML = projects.map(p => `
+    <button type="button" class="showroom__slide" data-id="${esc(p.id)}">
+      <img draggable="false" alt="" src="${esc(p.image)}">
+    </button>`).join("");
+  captions.innerHTML = projects.map(p => `
+    <div class="showroom__caption">
+      <h3>${esc(p.title)}</h3><p>${esc(p.caption)}</p>
+      <small>${esc(p.role)} · ${esc(p.year)}</small>
+      <button class="showroom__read" type="button" data-read="${esc(p.id)}" aria-haspopup="dialog">View case study <span aria-hidden="true">↗</span></button>
+    </div>`).join("");
+  slides = [...stage.children];
+  captionNodes = [...captions.children];
+  $$("[data-step]", showroom).forEach(button => button.hidden = projects.length < 2);
+  paintShowroom();
 }
 
-/* ==========================================================================
-   Card tilt micro-interaction
-   ========================================================================== */
-const canTilt = () =>
-  matchMedia("(hover: hover)").matches && !reduceMotion.matches;
+// Keep travel unbounded. Only the distance to each artwork wraps, out of view.
+function paintShowroom() {
+  const count = slides.length;
+  const nearest = wrap(Math.round(position), count);
+  const readingCaption = captions.contains(document.activeElement);
+  slides.forEach((slide, i) => {
+    const slot = wrap(i - position + count / 2, count) - count / 2;
+    const distance = Math.abs(slot);
+    // With only two works, return the rear card behind the foreground artwork.
+    // Both sides of the wrap meet at the same x coordinate.
+    const rear = count === 2 ? Math.max(0, (-slot - .72) / .28) : 0;
+    const offset = slot + 2 * rear * rear * (3 - 2 * rear);
+    const proximity = Math.max(0, 1 - distance);
+    const lift = proximity * proximity * (3 - 2 * proximity);
+    slide.hidden = distance >= 1.5;
+    slide.style.setProperty("--offset", offset);
+    slide.style.setProperty("--lift", lift);
+    slide.style.setProperty("--glint", Math.sin(Math.PI * proximity) * .85);
+    slide.style.opacity = Math.min(1, Math.max(0, (1.5 - distance) * 2));
+    slide.style.zIndex = Math.round(100 - distance * 50);
+    slide.dataset.stepFromCenter = String(Math.sign(offset));
+    const current = i === nearest;
+    slide.tabIndex = current ? 0 : -1;
+    if (captionNodes[i].classList.contains("is-current") !== current ||
+        !slide.hasAttribute("aria-label")) {
+      slide.setAttribute("aria-label", (current ? "Open case study: " : "Show ") + projects[i].title);
+      if (current) slide.setAttribute("aria-haspopup", "dialog");
+      else slide.removeAttribute("aria-haspopup");
+      captionNodes[i].classList.toggle("is-current", current);
+      captionNodes[i].setAttribute("aria-hidden", String(!current));
+    }
+  });
+  if (stage.contains(document.activeElement) && document.activeElement !== slides[nearest]) {
+    slides[nearest].focus({preventScroll: true});
+  }
+  if (readingCaption && !captionNodes[nearest].contains(document.activeElement)) {
+    captionNodes[nearest].querySelector("button").focus({preventScroll: true});
+  }
+}
 
-grid.addEventListener("pointermove", (e) => {
-  const card = e.target.closest(".card");
-  if (!card || !canTilt()) return;
-  const r = card.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  card.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
-  card.style.setProperty("--ry", `${(x * 5).toFixed(2)}deg`);
+function stopMotion() {
+  cancelAnimationFrame(frame);
+  clearTimeout(wheelTimer);
+}
+
+function settle(target) {
+  stopMotion();
+  destination = target;
+  const travel = target - position;
+  if (reduceMotion.matches || !travel) {
+    position = target;
+    velocity = 0;
+    paintShowroom();
+    return;
+  }
+  // The analytic spring retains velocity when another input changes the target.
+  let last = performance.now();
+  function advance(now) {
+    const dt = Math.max(0, (now - last) / 1000);
+    last = now;
+    const frequency = 14;
+    const displacement = position - target;
+    const impulse = velocity + frequency * displacement;
+    const decay = Math.exp(-frequency * dt);
+    position = target + (displacement + impulse * dt) * decay;
+    velocity = (velocity - frequency * impulse * dt) * decay;
+    const moving = Math.abs(position - target) > .0005 || Math.abs(velocity) > .008;
+    if (!moving) { position = target; velocity = 0; }
+    paintShowroom();
+    if (moving) frame = requestAnimationFrame(advance);
+  }
+  frame = requestAnimationFrame(advance);
+}
+
+function step(direction) {
+  if (slides.length > 1) {
+    pointer = null;
+    settle(destination + direction);
+  }
+}
+showroom.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || slides.length < 2) return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault();
+  step(e.key === "ArrowRight" ? 1 : -1);
 });
-
-grid.addEventListener("pointerout", (e) => {
-  const card = e.target.closest(".card");
-  if (card && !card.contains(e.relatedTarget)) {
-    card.style.removeProperty("--rx");
-    card.style.removeProperty("--ry");
+showroom.addEventListener("click", e => {
+  const read = e.target.closest("[data-read]");
+  if (read) {
+    const index = projects.findIndex(p => p.id === read.dataset.read);
+    settle(Math.round(position));
+    return openProject(read.dataset.read, slides[index]);
+  }
+  const nav = e.target.closest("[data-step]");
+  if (nav) return step(Number(nav.dataset.step));
+  if (suppressClick && e.detail) return;
+  const slide = e.target.closest(".showroom__slide");
+  if (!slide) return;
+  const index = slides.indexOf(slide);
+  if (index !== wrap(Math.round(position), slides.length)) {
+    settle(Math.round(position) + Number(slide.dataset.stepFromCenter));
+  } else {
+    settle(Math.round(position));
+    openProject(projects[index].id, slide);
   }
 });
+
+const slideTravel = () => Math.max(1, stage.clientWidth * .305);
+stage.addEventListener("pointerdown", e => {
+  if (!e.isPrimary || e.button !== 0 || slides.length < 2) return;
+  stopMotion();
+  suppressClick = false;
+  pointer = {id: e.pointerId, x: e.clientX, y: e.clientY, start: position, dragging: false};
+  velocity = 0;
+});
+stage.addEventListener("pointermove", e => {
+  if (pointer?.id !== e.pointerId) return;
+  const dx = e.clientX - pointer.x;
+  const dy = e.clientY - pointer.y;
+  if (!pointer.dragging) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 5) return;
+    if (Math.abs(dy) > Math.abs(dx)) return finishPointer(e);
+    pointer.dragging = suppressClick = true;
+    stage.setPointerCapture(e.pointerId);
+  }
+  position = pointer.start - dx / slideTravel();
+  destination = Math.round(position);
+  paintShowroom();
+});
+function finishPointer(e) {
+  if (pointer?.id !== e.pointerId) return;
+  pointer = null;
+  settle(Math.round(position));
+}
+window.addEventListener("pointerup", finishPointer);
+window.addEventListener("pointercancel", finishPointer);
+stage.addEventListener("wheel", e => {
+  if (pointer || slides.length < 2 || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  stopMotion();
+  velocity = 0;
+  const units = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientWidth : 1;
+  position += e.deltaX * units / slideTravel();
+  destination = Math.round(position);
+  paintShowroom();
+  wheelTimer = setTimeout(() => settle(destination), 120);
+}, {passive: false});
 
 /* ==========================================================================
    Dialogs (modal + drawer) with exit animations
@@ -497,7 +652,7 @@ $$("dialog").forEach((dlg) => {
 /* ── Project modal ── */
 const modal = $("#project-modal");
 
-function openProject(id) {
+function openProject(id, card) {
   const p = PROJECTS.find((x) => x.id === id);
   if (!p) return;
 
@@ -555,14 +710,14 @@ function openProject(id) {
     </div>`;
 
   openDialog(modal);
+  const from = card.getBoundingClientRect();
+  const to = modal.getBoundingClientRect();
+  modal.style.setProperty("--launch-x", `${from.left + from.width / 2 - to.left - to.width / 2}px`);
+  modal.style.setProperty("--launch-y", `${from.top + from.height / 2 - to.top - to.height / 2}px`);
   modal.firstElementChild.scrollTop = 0;
   $(".modal__close", modal).focus();
 }
 
-grid.addEventListener("click", (e) => {
-  const card = e.target.closest(".card");
-  if (card) openProject(card.dataset.id);
-});
 
 /* ── Contact drawer ── */
 const drawer = $("#drawer");
@@ -664,11 +819,11 @@ const sections = $$(".section", canvas);
 let currentSection = "";
 
 function updateSpy() {
-  const probe = canvas.scrollTop + canvas.clientHeight * 0.35;
+  const probe = innerHeight * .35;
   const atBottom =
-    canvas.scrollTop + canvas.clientHeight >= canvas.scrollHeight - 4;
+    scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
   let id = sections[0].id;
-  for (const s of sections) if (s.offsetTop <= probe) id = s.id;
+  for (const s of sections) if (s.getBoundingClientRect().top <= probe) id = s.id;
   if (atBottom) id = sections[sections.length - 1].id;
   if (id === currentSection) return;
   currentSection = id;
@@ -684,7 +839,7 @@ function updateSpy() {
 }
 
 let spyQueued = false;
-canvas.addEventListener(
+window.addEventListener(
   "scroll",
   () => {
     if (spyQueued) return;

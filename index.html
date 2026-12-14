@@ -12,12 +12,6 @@
       content="Portfolio of Leo Fuentes, a Computer Engineering student at De La Salle University Laguna building back-end systems, web apps and embedded prototypes."
     />
     <meta name="theme-color" content="#0b0b0d" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -170,9 +164,6 @@
       <!-- ───────────── Main scrollable canvas ───────────── -->
       <main class="canvas" id="main" tabindex="-1">
         <header class="toolbar">
-          <div class="traffic" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
           <p class="toolbar__path">
             <span>leo-fuentes</span> <span aria-hidden="true">/</span>
             <strong id="toolbar-section">Overview</strong>
@@ -303,7 +294,18 @@
             </div>
           </div>
 
-          <div class="grid" id="project-grid" aria-live="polite"></div>
+          <div class="showroom" role="region" aria-roledescription="carousel" aria-label="Projects">
+            <div class="showroom__stage" id="project-stage" tabindex="-1"></div>
+            <div class="showroom__controls">
+              <button class="showroom__nav" type="button" data-step="-1" aria-label="Previous project">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+              </button>
+              <div id="project-captions" aria-live="polite" aria-atomic="true"></div>
+              <button class="showroom__nav" type="button" data-step="1" aria-label="Next project">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
         </section>
 
         <!-- Experience & capabilities -->
