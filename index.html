@@ -11,326 +11,28 @@
       name="description"
       content="Portfolio of Leo Fuentes, a Computer Engineering student at De La Salle University Laguna building back-end systems, web apps and embedded prototypes."
     />
-    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="theme-color" content="#151515" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="window" id="app">
-      <!-- ───────────── Left icon rail (becomes a floating dock on mobile) ───────────── -->
-      <nav class="rail" aria-label="Primary">
-        <div class="rail__head">
-          <a class="brand" href="#overview" aria-label="Leo Fuentes, home"
-            >LF</a
-          >
-          <button
-            class="icon-btn rail__toggle"
-            id="rail-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-label="Expand sidebar"
-            title="Toggle sidebar"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M9 4v16" />
-            </svg>
-          </button>
-        </div>
-
-        <ul class="rail__list">
-          <li>
-            <a
-              class="rail__link is-active"
-              href="#overview"
-              data-section="overview"
-              title="Overview"
-              aria-current="true"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21a8 8 0 0 1 16 0" />
-              </svg>
-              <span>Overview</span>
-            </a>
-          </li>
-          <li>
-            <a class="rail__link" href="#work" data-section="work" title="Work">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                <rect x="14" y="14" width="7" height="7" rx="1.5" />
-              </svg>
-              <span>Work</span>
-            </a>
-          </li>
-          <li>
-            <a
-              class="rail__link"
-              href="#experience"
-              data-section="experience"
-              title="Experience"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="7" width="18" height="13" rx="2" />
-                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
-              </svg>
-              <span>Experience</span>
-            </a>
-          </li>
-        </ul>
-
-        <ul class="rail__list rail__list--bottom">
-          <li>
-            <a
-              class="rail__link"
-              href="https://github.com/Laxus-CMD"
-              target="_blank"
-              rel="noopener"
-              title="GitHub"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
-              </svg>
-              <span>GitHub</span>
-            </a>
-          </li>
-          <li>
-            <a
-              class="rail__link"
-              href="mailto:Leoandrei0222@gmail.com"
-              title="Email"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-10 6L2 7" />
-              </svg>
-              <span>Email</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- ───────────── Main scrollable canvas ───────────── -->
-      <main class="canvas" id="main" tabindex="-1">
-        <header class="toolbar">
-          <p class="toolbar__path">
-            <span>leo-fuentes</span> <span aria-hidden="true">/</span>
-            <strong id="toolbar-section">Overview</strong>
-          </p>
-          <p class="status">
-            <span class="status__dot" aria-hidden="true"></span>Currently
-            building College Hub
-          </p>
-        </header>
-
-        <!-- Hero / Overview -->
-        <section class="hero section" id="overview" aria-labelledby="hero-name">
-          <div class="avatar" aria-hidden="true">LF</div>
-          <h1 class="hero__name" id="hero-name">Leo Fuentes</h1>
-          <p class="hero__role">
-            Computer Engineering Student · Product Designer &amp; Fullstack
-            Developer
-          </p>
-          <p class="hero__bio">
-            I'm a 1st-year Computer Engineering student at De La Salle
-            University Laguna who builds software and hardware made to solve
-            problems, envisioning solutions that make a real difference. I'm
-            also an engineering intern at EISSSI, turning energy-sector data
-            into dashboards and managing SAP and ERP systems.
-          </p>
-
-          <div class="hero__actions">
-            <button class="btn btn--primary" type="button" data-open-drawer>
-              Get in Touch
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </button>
-            <a class="btn btn--ghost" href="assets/resume.pdf" download>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" />
-              </svg>
-              Download Resume
-            </a>
-          </div>
-
-          <ul class="hero__meta">
-            <li>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M22 10 12 5 2 10l10 5 10-5z" />
-                <path d="M6 12v5c3 2 9 2 12 0v-5" />
-              </svg>
-              BS Computer Engineering · DLSU Laguna
-            </li>
-            <li>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"
-                />
-                <circle cx="12" cy="9.5" r="2.5" />
-              </svg>
-              Biñan, Laguna, Philippines
-            </li>
-          </ul>
-        </section>
-
-        <!-- Project showcase -->
-        <section class="section" id="work" aria-labelledby="work-title">
-          <div class="section__head">
-            <div>
-              <p class="eyebrow">01 // Selected work</p>
-              <h2 class="section__title" id="work-title">Projects</h2>
-            </div>
-
-            <div class="segmented" role="group" aria-label="Filter projects">
-              <span class="segmented__indicator" aria-hidden="true"></span>
-              <button
-                type="button"
-                class="segmented__btn"
-                data-filter="all"
-                aria-pressed="true"
-              >
-                All Work <span class="count" data-count="all"></span>
-              </button>
-              <button
-                type="button"
-                class="segmented__btn"
-                data-filter="case-study"
-                aria-pressed="false"
-              >
-                Case Studies <span class="count" data-count="case-study"></span>
-              </button>
-              <button
-                type="button"
-                class="segmented__btn"
-                data-filter="experiment"
-                aria-pressed="false"
-              >
-                Experiments <span class="count" data-count="experiment"></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="showroom" role="region" aria-roledescription="carousel" aria-label="Projects">
-            <div class="showroom__stage" id="project-stage" tabindex="-1"></div>
-            <div class="showroom__controls">
-              <button class="showroom__nav" type="button" data-step="-1" aria-label="Previous project">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-              </button>
-              <div id="project-captions" aria-live="polite" aria-atomic="true"></div>
-              <button class="showroom__nav" type="button" data-step="1" aria-label="Next project">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Experience & capabilities -->
-        <section class="section" id="experience" aria-labelledby="exp-title">
-          <div class="section__head">
-            <div>
-              <p class="eyebrow">02 // Background</p>
-              <h2 class="section__title" id="exp-title">
-                Experience &amp; Capabilities
-              </h2>
-            </div>
-          </div>
-
-          <div class="split">
-            <article class="panel">
-              <h3 class="panel__title">Capabilities</h3>
-              <ul class="skills" id="skills-list"></ul>
-            </article>
-
-            <article class="panel">
-              <h3 class="panel__title">Experience</h3>
-              <ol class="timeline" id="timeline"></ol>
-
-              <h3 class="panel__title panel__title--spaced">Education</h3>
-              <ol class="timeline">
+<header class="mast"><div class="wrap bar">
+<a class="brand" href="#overview"><b aria-hidden="true">LF</b> Leo Fuentes</a>
+<nav aria-label="Primary"><a href="#overview">Overview</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section id="overview" class="hero">
+<div><p class="meta">Engineering portfolio</p><h1>Leo Fuentes<span>.</span></h1>
+<p class="lead">Computer engineering student &amp; full-stack developer.</p>
+<p>I’m a first-year student at DLSU Laguna, where I design software and build embedded prototypes. At EISSSI, I turn energy-sector data into dashboards and work with SAP and ERP systems.</p>
+<a class="action" href="#work">Selected work ↓</a></div>
+<div class="figure"><canvas id="mesh" aria-hidden="true"></canvas><small>Biñan, Laguna · Philippines</small></div>
+</section>
+<section id="work"><header class="section-head"><h2>Selected work</h2><div class="filters" aria-label="Filter projects" role="group">
+<button data-filter="all" aria-pressed="true">All work</button><button data-filter="case-study" aria-pressed="false">Case studies</button><button data-filter="experiment" aria-pressed="false">Experiments</button></div></header>
+<div id="projects"></div></section>
+<section id="experience"><h2>Experience</h2><div class="background"><div><ol class="timeline" id="timeline"></ol><h3>Education</h3><ol class="timeline">
                 <li class="timeline__item">
                   <div>
                     <p class="timeline__role">
@@ -351,41 +53,11 @@
                   </div>
                   <time class="timeline__date">2020 — 2026</time>
                 </li>
-              </ol>
-            </article>
-          </div>
-        </section>
-
-        <footer class="footer">
-          <p>
-            © <span id="year"></span> Leo Fuentes. Designed &amp; built with
-            HTML, CSS and vanilla JS.
-          </p>
-          <a href="#overview">Back to top ↑</a>
-        </footer>
-      </main>
-    </div>
-
-    <!-- ───────────── Floating contact pill ───────────── -->
-    <button class="fab" type="button" data-open-drawer aria-haspopup="dialog">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
-        <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
-      </svg>
-      <span>Ask Leo</span>
-    </button>
-
-    <!-- ───────────── Contact / FAQ drawer ───────────── -->
-    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
-      <div class="drawer__panel glass">
+              </ol></div><aside><h3>Capabilities</h3><ul id="skills-list"></ul></aside></div></section>
+<section id="contact"><h2>Contact</h2><div class="actions"><button class="action" data-open-drawer>Get in touch ↗</button><a href="mailto:Leoandrei0222@gmail.com">Leoandrei0222@gmail.com</a><a href="https://github.com/Laxus-CMD">GitHub ↗</a></div></section>
+<footer>© <span id="year"></span> Leo Fuentes <a href="#overview">Back to top ↑</a></footer></main>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="drawer__panel">
         <header class="drawer__head">
           <div>
             <h2 id="drawer-title">Ask Leo</h2>
@@ -410,7 +82,7 @@
           role="tablist"
           aria-label="Contact options"
         >
-          <span class="segmented__indicator" aria-hidden="true"></span>
+
           <button
             type="button"
             class="segmented__btn"
@@ -495,7 +167,7 @@
 
     <!-- ───────────── Project case-study modal ───────────── -->
     <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
-      <div class="modal__panel glass" id="modal-content"></div>
+      <div class="modal__panel" id="modal-content"></div>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
