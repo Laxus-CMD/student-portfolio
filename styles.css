@@ -457,40 +457,44 @@ svg { width: 18px; height: 18px; flex: none; }
    ========================================================================== */
 .showroom {
   container-type: inline-size;
-  --art-width: min(53vw, 68cqw);
+  --art-width: 16cqw;
+  --card-step: 17.5cqw;
+  --art-height: clamp(124px, 18cqw, 245px);
 }
 #work .section__head {
+  flex-direction: column;
   align-items: center;
-  padding-bottom: 18px;
-  margin-bottom: clamp(14px, 2vw, 28px);
-  border-bottom: 1px solid rgba(212, 218, 227, .14);
+  gap: 16px;
+  text-align: center;
+  margin-bottom: clamp(18px, 3vw, 36px);
 }
 #work-title { font-weight: 540; font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.1; letter-spacing: -.055em; }
 .showroom__stage {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: calc(var(--art-width) * .5625 + 66px);
+  height: calc(var(--art-height) * 1.68 + 32px);
   overflow: clip;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
-  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
 }
 .showroom__stage:active { cursor: grabbing; }
 .showroom__slide {
   position: absolute;
-  top: 8px;
+  top: 50%;
   left: 50%;
   width: var(--art-width);
-  aspect-ratio: 16 / 9;
+  height: var(--art-height);
+  padding: 0;
   border-radius: clamp(6px, .85vw, 13px);
   border: 1px solid rgba(255,255,255,.22);
   background: radial-gradient(ellipse at 35% 0%, var(--mount-light, #38414d), var(--mount-dark, #13181f) 92%);
   overflow: hidden;
-  transform: translateX(-50%) translateX(calc(var(--offset) * 61cqw / 2)) translateY(calc((1 - var(--lift)) * 28px)) scale(calc(.75 + var(--lift) * .25));
-  box-shadow: 0 2px 7px rgb(0 0 0 / calc(.12 + var(--lift) * .6)),
-    0 calc(5px + var(--lift) * 18px) calc(12px + var(--lift) * 22px) -8px rgb(0 0 0 / calc(.25 + var(--lift) * .52));
+  transform: translate(-50%, -50%) translateX(calc(var(--offset) * var(--card-step)))
+    perspective(520px) rotateY(var(--turn)) scaleY(var(--arch, var(--wide-arch)));
+  box-shadow: 0 8px 22px -9px rgb(0 0 0 / .72);
 }
 .showroom__slide[data-id="amarra"] { --mount-light: #334985; --mount-dark: #131d36; }
 .showroom__slide[data-id="notion-relaunch"] { --mount-light: #494743; --mount-dark: #222322; }
@@ -499,15 +503,14 @@ svg { width: 18px; height: 18px; flex: none; }
   display: block;
   width: 100%;
   height: 100%;
-  padding: clamp(6px, 1.05cqw, 16px);
-  object-fit: contain;
+  object-fit: cover;
   pointer-events: none;
-  filter: brightness(calc(.67 + .33 * var(--lift)));
+  filter: brightness(calc(.84 + .16 * var(--lift)));
 }
 .showroom__slide[data-id="eisss-website"] img { object-fit: cover; padding: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .showroom__slide img {
-    transform: translateX(calc(var(--offset) * -.75%));
+    transform: scale(1.035) translateX(calc(var(--offset) * -.45%));
   }
   .showroom__slide::after {
     content: "";
@@ -570,7 +573,13 @@ svg { width: 18px; height: 18px; flex: none; }
 .showroom__read span { display: inline-block; margin-left: 4px; transition: transform .25s var(--ease); }
 .showroom__read:is(:hover,:focus-visible) span { transform: translate(2px,-2px); }
 @container (max-width: 600px) {
-  .showroom__stage { --art-width: 77cqw; height: calc(var(--art-width) * .5625 + 43px); }
+  .showroom__stage {
+    --art-width: 37cqw;
+    --card-step: 40cqw;
+    --art-height: clamp(126px, 44cqw, 220px);
+    height: calc(var(--art-height) * 1.32 + 20px);
+  }
+  .showroom__slide { --arch: var(--compact-arch); }
   .showroom__controls { gap: 6px; }
   .showroom__caption p, .showroom__caption small, .showroom__read { width: calc(100% + 72px); margin-left: -36px; }
   .showroom__caption small { font-size: .75rem; }
