@@ -7,8 +7,8 @@ const PROJECTS = [
   {
     id: "college-hub",
     caption: "A workspace for DLSU students to plan the week around classes, Canvas deadlines and study time.",
-    imagePosition: "center 22%",
-    image: "assets/projects/images/college-hub.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
+    imagePosition: "left top",
+    image: "assets/projects/images/college-hub.png", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Laxed Space",
     subtitle: "College Hub · Student Academic Dashboard",
     category: "case-study",
@@ -293,69 +293,180 @@ const FAQ = [
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const still = () => reduceMotion.matches;
+const pad2 = (n) => String(n).padStart(2, "0");
 
-function artwork(p) {
-  return `<img src="${esc(p.image)}" alt="${esc(p.subtitle)}" loading="lazy">`;
+/* ==========================================================================
+   Decoding text. Each letter flickers through characters from the ASCII
+   field and settles, left to right. The settled text holds the size and is
+   what screen readers get, so nothing moves and nothing is hidden.
+   ========================================================================== */
+const NOISE = ".:-=+*x#%@/\\<>01";
+const DIGITS = "0123456789";
+
+function prepareScramble(el) {
+  if (el.dataset.scrambleReady && $(".scramble__live", el)) return;
+  el.dataset.scrambleReady = "1";
+  const text = el.textContent;
+  el.dataset.text = text;
+  el.classList.add("scramble");
+  el.innerHTML = `<span class="scramble__hold">${esc(text)}</span><span class="scramble__live" aria-hidden="true"></span>`;
+  if (!still()) el.classList.add("is-waiting");
 }
+
+function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
+  prepareScramble(el);
+  const text = el.dataset.text;
+  const live = $(".scramble__live", el);
+  if (still()) {
+    el.classList.remove("is-waiting", "is-running");
+    return;
+  }
+  const chars = [...text];
+  const settleAt = chars.map((_, i) => i * step + Math.random() * step * 3);
+  const end = Math.max(0, ...settleAt) + step;
+  const start = performance.now() + delay;
+  const run = (el._scrambleRun = (el._scrambleRun || 0) + 1);
+  let lastSwap = 0;
+  const tick = (now) => {
+    if (run !== el._scrambleRun || !live.isConnected) return;
+    const t = now - start;
+    if (t >= end) {
+      el.classList.remove("is-waiting", "is-running");
+      live.textContent = "";
+      return;
+    }
+    if (t >= 0) el.classList.replace("is-waiting", "is-running");
+    if (now - lastSwap > 48) {
+      lastSwap = now;
+      live.textContent = chars
+        .map((ch, i) => (ch === " " || (t >= 0 && t >= settleAt[i]) ? ch : pool[Math.floor(Math.random() * pool.length)]))
+        .join("");
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+const FEATURED = ["college-hub", "eisss-crm"];
+let currentFilter = "all";
+
+function projectCard(p, i) {
+  const kind = p.category === "experiment" ? "Experiment" : "Case study";
+  return `<article class="project${FEATURED.includes(p.id) ? " project--feature" : ""}" style="--i:${i};view-transition-name:p-${esc(p.id)}" data-reveal>
+    <button class="project__hit" type="button" data-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} case study"></button>
+    <div class="project__art">
+      <img src="${esc(p.image)}" alt="${esc(p.subtitle)}" loading="lazy" style="object-position:${esc(p.imagePosition || "center")}">
+      <span class="project__index" aria-hidden="true">${pad2(PROJECTS.indexOf(p) + 1)}</span>
+    </div>
+    <div class="project__copy">
+      <p class="project__meta"><span>${kind}</span><span>${esc(p.year)}</span></p>
+      <h3>${esc(p.title)}</h3>
+      <p class="project__sub">${esc(p.subtitle)}</p>
+      <p class="project__caption">${esc(p.caption)}</p>
+      <p class="project__tags">${p.tags.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+      <span class="project__cta" aria-hidden="true">Read case study <i>↗</i></span>
+    </div>
+  </article>`;
+}
+
 function renderProjects(filter) {
-  $("#projects").innerHTML = PROJECTS.filter(p => filter === "all" || p.category === filter).map(p =>
-    `<article class="project ${["college-hub","eisss-crm"].includes(p.id) ? "feature" : ""}">
-      <div class="art">${artwork(p)}</div><div class="project-copy"><p class="meta">${esc(p.role)} · ${esc(p.year)}</p>
-      <h3>${esc(p.title)}</h3><p>${esc(p.caption)}</p><button data-project="${p.id}" aria-label="Open ${esc(p.title)} case study">Read case study <span aria-hidden="true">↗</span></button></div></article>`
-  ).join("");
+  const list = PROJECTS.filter((p) => filter === "all" || p.category === filter);
+  $("#projects").innerHTML = list.map(projectCard).join("");
+  $("#projects-status").textContent = `${list.length} ${list.length === 1 ? "project" : "projects"} shown`;
+  observeReveals($("#projects"));
 }
-$(".filters").onclick = e => {
-  const active = e.target.closest("button");
-  if (!active) return;
-  $$("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === active));
-  renderProjects(active.dataset.filter);
-};
-const openDialog = dialog => dialog.showModal();
-const closeDialog = dialog => dialog.close();
-$$("dialog").forEach(dialog => dialog.onclick = e => {
-  if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
+
+function setFilter(button) {
+  const filter = button.dataset.filter;
+  if (filter === currentFilter) return;
+  currentFilter = filter;
+  $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  moveThumb(button.closest(".segmented"));
+  ring?.setProjects(PROJECTS.filter((p) => filter === "all" || p.category === filter));
+  if (currentView === "ring") {
+    renderProjects(filter);
+    return;
+  }
+  // Cards that stay morph to their new places; the others fade.
+  if (document.startViewTransition && !still()) {
+    document.documentElement.classList.add("is-filtering");
+    const vt = document.startViewTransition(() => {
+      renderProjects(filter);
+      $$("#projects .project").forEach((el) => el.classList.add("is-in"));
+    });
+    vt.finished.finally(() => document.documentElement.classList.remove("is-filtering"));
+  } else {
+    renderProjects(filter);
+  }
+}
+
+$('.segmented[aria-label="Filter projects"]').addEventListener("click", (e) => {
+  const button = e.target.closest("[data-filter]");
+  if (button) setFilter(button);
 });
-$("#projects").onclick = e => {
-  const button = e.target.closest("[data-project]");
-  if (!button) return;
-  const p = PROJECTS.find(p => p.id === button.dataset.project);
-  $("#modal-content").innerHTML = `<div class="detail-top"><p class="meta">Selected work / ${p.category === "experiment" ? "Experiment" : "Case study"}</p><button data-close aria-label="Close case study">Close ×</button></div>
-    <h2 id="modal-title">${esc(p.title)}</h2><p class="lead">${esc(p.subtitle)}</p><p>${esc(p.summary)}</p>
-    <p class="meta">${esc(p.role)} · ${esc(p.year)}<br>${esc(p.context)}</p>
-    <h3>Problem</h3><p>${esc(p.problem)}</p>
-    <div class="decisions"><div class="art">${artwork(p)}</div><div><h3>Contribution &amp; decisions</h3><ul>${p.process.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>
-    <h3>Outcome</h3><div class="outcomes">${p.outcomes.map(o => `<p><strong>${esc(o.value)}</strong> ${esc(o.label)}</p>`).join("")}</div>
-    <p class="meta">${p.tags.map(esc).join(" · ")}</p><div class="actions">${p.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>`;
-  openDialog($("#project-modal"));
-  $("#project-modal").scrollTop = 0;
-};
-function renderSkills() {
-  $("#skills-list").innerHTML = SKILLS.map(
-    (s) => `
-    <li class="skill">
 
+/* Case-study dialog */
+const isFigure = (v) => /^[\d.,%$+≥≤~ –—-]+[a-z%]{0,3}$/i.test(v.replace(/^(USD|PHP)\s/, ""));
+function openProject(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return;
+  const kind = p.category === "experiment" ? "Experiment" : "Case study";
+  $("#modal-content").innerHTML = `
+    <div class="modal__bar">
+      <p class="eyebrow">~/work/${esc(p.id)} · ${kind}</p>
+      <button class="icon-btn" type="button" data-close aria-label="Close case study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__hero">
       <div>
-        <p class="skill__name">${esc(s.name)}</p>
-        <p class="skill__desc">${esc(s.desc)}</p>
-        <small>${s.tools.map(esc).join(" · ")}</small>
+        <h2 id="modal-title" data-scramble>${esc(p.title)}</h2>
+        <p class="lead">${esc(p.subtitle)}</p>
+        <p>${esc(p.summary)}</p>
       </div>
-    </li>`,
-  ).join("");
+      <dl class="modal__facts">
+        <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
+        <div><dt>When</dt><dd>${esc(p.year)}</dd></div>
+        <div><dt>Context</dt><dd>${esc(p.context)}</dd></div>
+        ${p.team ? `<div><dt>Team</dt><dd>${esc(p.team)}</dd></div>` : ""}
+      </dl>
+    </div>
+    <div class="modal__art"><img src="${esc(p.image)}" alt="${esc(p.subtitle)}"></div>
+    <div class="modal__body">
+      <section><p class="eyebrow">Problem</p><p>${esc(p.problem)}</p></section>
+      <section><p class="eyebrow">Contribution &amp; decisions</p><ol class="steps">${p.process.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></section>
+    </div>
+    <p class="eyebrow">Outcome</p>
+    <div class="outcomes">${p.outcomes
+      .map((o) => `<div class="outcome"><strong class="${isFigure(o.value) ? "dot-figure dot-figure--sm" : ""}">${esc(o.value)}</strong><span>${esc(o.label)}</span></div>`)
+      .join("")}</div>
+    <p class="project__tags project__tags--all">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+    ${p.links.length ? `<div class="actions">${p.links.map((l) => `<a class="btn ${l === p.links[0] ? "btn--primary" : ""}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}`;
+  const modal = $("#project-modal");
+  modal.showModal();
+  modal.scrollTop = 0;
+  $$("[data-scramble]", modal).forEach((el) => scramble(el, { delay: 120 }));
 }
+$("#projects").addEventListener("click", (e) => {
+  const hit = e.target.closest("[data-project]");
+  if (hit) openProject(hit.dataset.project);
+});
 
+/* ==========================================================================
+   Experience and capabilities
+   ========================================================================== */
 function renderExperience() {
   $("#timeline").innerHTML = EXPERIENCE.map(
-    (e) => `
-    <li class="timeline__item${e.current ? " is-current" : ""}">
+    (e) => `<li class="timeline__item${e.current ? " is-current" : ""}">
+      <span class="timeline__node" aria-hidden="true"></span>
       <div>
-        <p class="timeline__role">${esc(e.role)}</p>
+        <p class="timeline__role">${esc(e.role)}${e.current ? ' <span class="pill"><i class="live-dot"></i>Now</span>' : ""}</p>
         <p class="timeline__org">${esc(e.org)}</p>
         ${e.note ? `<p class="timeline__note">${esc(e.note)}</p>` : ""}
       </div>
@@ -364,20 +475,39 @@ function renderExperience() {
   ).join("");
 }
 
+function renderSkills() {
+  $("#skills-list").innerHTML = SKILLS.map(
+    (s, i) => `<li class="skill">
+      <span class="skill__index" aria-hidden="true">${pad2(i + 1)}</span>
+      <div>
+        <p class="skill__name">${esc(s.name)}</p>
+        <p class="skill__desc">${esc(s.desc)}</p>
+        <p class="chips">${s.tools.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+      </div>
+    </li>`,
+  ).join("");
+}
+
 function renderFaq() {
   $("#pane-faq").innerHTML = FAQ.map(
-    (f, i) =>
-      `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`,
+    (f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`,
   ).join("");
 }
 
 /* ==========================================================================
-   Contact drawer
+   Dialogs, contact drawer and form
    ========================================================================== */
+$$("dialog").forEach((dialog) =>
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
+  }),
+);
+
 const drawer = $("#drawer");
 $$("[data-open-drawer]").forEach((btn) =>
   btn.addEventListener("click", () => {
-    openDialog(drawer);
+    drawer.showModal();
+    requestAnimationFrame(() => moveThumb($(".segmented", drawer)));
   }),
 );
 
@@ -389,22 +519,18 @@ function selectTab(tab) {
     t.tabIndex = on ? 0 : -1;
     $(`#${t.getAttribute("aria-controls")}`).hidden = !on;
   });
+  moveThumb(tab.closest(".segmented"));
 }
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => selectTab(tab));
   tab.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const next =
-      tabs[
-        (tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) %
-          tabs.length
-      ];
+    const next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
     next.focus();
     selectTab(next);
   });
 });
 
-/* ── Contact form → mailto ── */
 const form = $("#pane-message");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -413,23 +539,19 @@ form.addEventListener("submit", (e) => {
   const email = data.get("email").trim();
   const message = data.get("message").trim();
   const err = $("#form-error");
-
-  if (!name || !message || !form.elements.email.checkValidity() || !email) {
+  if (!name || !message || !email || !form.elements.email.checkValidity()) {
     err.hidden = false;
     return;
   }
   err.hidden = true;
-
   const subject = encodeURIComponent(`Portfolio message from ${name}`);
   const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-
   form.reset();
-  closeDialog(drawer);
+  drawer.close();
   toast("Opening your email app…");
 });
 
-/* ── Toast ── */
 let toastTimer;
 function toast(msg) {
   const el = $("#toast");
@@ -439,38 +561,245 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2600);
 }
 
+/* ==========================================================================
+   Sliding markers: the segmented thumbs and the nav markers
+   ========================================================================== */
+function moveThumb(group) {
+  if (!group) return;
+  const thumb = $(".segmented__thumb", group);
+  const on = $('[aria-pressed="true"], [aria-selected="true"]', group);
+  if (!thumb || !on) return;
+  thumb.style.width = `${on.offsetWidth}px`;
+  thumb.style.transform = `translateX(${on.offsetLeft}px)`;
+}
 
+function placeMarker(nav, marker, link) {
+  if (!link) {
+    marker.style.opacity = "0";
+    return;
+  }
+  marker.style.opacity = "1";
+  marker.style.width = `${link.offsetWidth}px`;
+  marker.style.transform = `translateX(${link.offsetLeft}px)`;
+}
+
+const sections = $$("main > section, main > .intro > section");
+const mast = $(".mast");
+function updateNav() {
+  let current = null;
+  for (const section of sections) if (section.getBoundingClientRect().top <= innerHeight * 0.4) current = section;
+  if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
+  const id = current && current.id !== "overview" ? current.id : null;
+  for (const [navSel, markSel] of [[".nav", ".nav__marker"], [".dock", ".dock__marker"]]) {
+    const nav = $(navSel);
+    let active = null;
+    $$("a", nav).forEach((a) => {
+      const on = id && a.hash === `#${id}`;
+      if (on) {
+        a.setAttribute("aria-current", "location");
+        active = a;
+      } else a.removeAttribute("aria-current");
+    });
+    placeMarker(nav, $(markSel, nav), active);
+  }
+  // The launch stays put while the profile slides over it, so the profile's edge is what counts.
+  const cover = $("#profile").getBoundingClientRect().top;
+  mast.dataset.over = cover > 72 ? "launch" : "page";
+  document.body.classList.toggle("is-past-launch", cover < innerHeight * 0.5);
+}
+let navFrame = 0;
+const queueNav = () => {
+  if (!navFrame) navFrame = requestAnimationFrame(() => ((navFrame = 0), updateNav()));
+};
+addEventListener("scroll", queueNav, { passive: true });
+addEventListener("resize", () => {
+  queueNav();
+  $$(".segmented").forEach(moveThumb);
+});
+
+/* ==========================================================================
+   Live clocks: Biñan, Laguna (Asia/Manila), in the Doto dot-matrix face
+   ========================================================================== */
+const manila = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+const spoken = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" });
+function tickClocks() {
+  const now = new Date();
+  const [h, m, s] = manila.format(now).split(":");
+  $$("[data-clock]").forEach((el) => {
+    const secs = el.hasAttribute("data-seconds");
+    el.setAttribute("aria-label", `${spoken.format(now)} in Biñan, Laguna`);
+    el.innerHTML = `<span aria-hidden="true">${h}</span><span class="dot-colon blink" aria-hidden="true"></span><span aria-hidden="true">${m}</span>${
+      secs ? `<span class="dot-colon" aria-hidden="true"></span><span aria-hidden="true">${s}</span>` : ""
+    }`;
+  });
+}
+tickClocks();
+setInterval(tickClocks, 1000);
+
+/* ==========================================================================
+   Arriving: things rise into place as they scroll in, one after another,
+   and their headings decode. Dot-matrix figures roll their digits.
+   ========================================================================== */
+function arrive(el) {
+  el.classList.add("is-in");
+  $$("[data-scramble]", el).forEach((s, i) => scramble(s, { delay: 140 + i * 120 }));
+  if (el.matches("[data-scramble]")) scramble(el, { delay: 140 });
+  $$(".dot-figure:not(:has([data-clock]))", el).forEach((f) => scramble(f, { delay: 220, step: 60, pool: DIGITS }));
+}
+const revealObserver =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            revealObserver.unobserve(entry.target);
+            arrive(entry.target);
+          }),
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      )
+    : null;
+function observeReveals(root = document) {
+  $$("[data-reveal]:not(.is-in)", root).forEach((el, i) => {
+    if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i % 6));
+    $$("[data-scramble]", el).forEach(prepareScramble);
+    $$(".dot-figure:not(:has([data-clock]))", el).forEach(prepareScramble);
+    if (revealObserver && !still()) revealObserver.observe(el);
+    else arrive(el);
+  });
+}
+
+/* ==========================================================================
+   A light that follows the pointer over tiles and project cards
+   ========================================================================== */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let last = null;
+  let frame = 0;
+  let ev = null;
+  addEventListener(
+    "pointermove",
+    (e) => {
+      ev = e;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const card = ev.target.closest?.(".tile, .project") ?? null;
+        if (last && last !== card) last.classList.remove("is-lit");
+        last = card;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
+        card.style.setProperty("--my", `${ev.clientY - r.top}px`);
+        card.classList.add("is-lit");
+      });
+    },
+    { passive: true },
+  );
+}
+
+/* ==========================================================================
+   The ring and the overview: two ways to look at the same projects
+   ========================================================================== */
+const work = $("#work");
+let ring = null;
+let pip = null;
+let currentView = "ring";
+try {
+  currentView = localStorage.getItem("lxs.work-view") === "grid" ? "grid" : "ring";
+} catch {}
+
+function setView(view, { focus = false } = {}) {
+  currentView = view;
+  try {
+    localStorage.setItem("lxs.work-view", view);
+  } catch {}
+  $$("[data-view-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.viewBtn === view)));
+  moveThumb($('.segmented[aria-label="View"]'));
+  const swap = () => {
+    work.dataset.view = view;
+    if (view === "grid") {
+      $$("#projects .project").forEach((el) => el.classList.remove("is-in"));
+      observeReveals($("#projects"));
+    } else ring?.refresh();
+  };
+  if (document.startViewTransition && !still()) document.startViewTransition(swap);
+  else swap();
+  if (focus && view === "ring") $(".ring__stage").focus({ preventScroll: true });
+}
+$('.segmented[aria-label="View"]').addEventListener("click", (e) => {
+  const b = e.target.closest("[data-view-btn]");
+  if (b && b.dataset.viewBtn !== currentView) setView(b.dataset.viewBtn);
+});
+
+function showRingProject(p, i, total) {
+  if (!p) return;
+  $("[data-ring-index]").textContent = pad2(PROJECTS.indexOf(p) + 1);
+  $("[data-ring-total]").textContent = `/ ${pad2(PROJECTS.length)}`;
+  $("[data-ring-kind]").textContent = p.category === "experiment" ? "Experiment" : "Case study";
+  $("[data-ring-year]").textContent = p.year;
+  $("[data-ring-sub]").textContent = p.subtitle;
+  const title = $("[data-ring-title]");
+  delete title.dataset.scrambleReady;
+  title.textContent = p.title;
+  scramble(title, { step: 18 });
+  pip?.announce(p);
+}
+
+/* ==========================================================================
+   Start
+   ========================================================================== */
+$('[data-count-projects]').textContent = pad2(PROJECTS.length);
 renderProjects("all");
 renderSkills();
 renderExperience();
 renderFaq();
 $("#year").textContent = new Date().getFullYear();
-const sections = $$("main > section");
-function updateNav() {
-  let current = sections[0];
-  for (const section of sections) if (section.getBoundingClientRect().top <= innerHeight * .35) current = section;
-  if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) current = sections.at(-1);
-  $$("nav a").forEach(a => a.hash === "#" + current.id ? a.setAttribute("aria-current","location") : a.removeAttribute("aria-current"));
-}
-addEventListener("scroll", updateNav, {passive:true});
-addEventListener("resize", updateNav);
+observeReveals();
+$$(".segmented").forEach(moveThumb);
 updateNav();
 
-// Draw a static isometric surface at the display's pixel density.
-function drawMesh() {
-  const canvas = $("#mesh"), ctx = canvas.getContext("2d");
-  const w = canvas.clientWidth, h = canvas.clientHeight, scale = devicePixelRatio;
-  canvas.width = w * scale; canvas.height = h * scale;
-  ctx.scale(scale, scale);
-  function point(x,y) {
-    const z = Math.exp(-((x-.15)**2*3+(y+.12)**2*3))*1.55 + .12*Math.sin(4*x+2*y);
-    return [w*(.5+.23*(x-y)), h*(.64+.14*(x+y)-.32*z)];
-  }
-  for(let j=0;j<30;j++) for(let i=0;i<30;i++) {
-    const x=i/15-1, y=j/15-1, step=1/15;
-    const corners=[point(x,y), point(x+step,y),point(x+step,y+step),point(x,y+step)];
-    ctx.beginPath(); corners.forEach(([a,b],k)=>k?ctx.lineTo(a,b):ctx.moveTo(a,b)); ctx.closePath();
-    ctx.fillStyle="#151515";ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle="#aaa";ctx.stroke();
-  }
+// The launch screen: the field, the signature decoding, and the action holding focus.
+const launch = $("#overview");
+const fieldCtl = window.LxsField?.mount(launch);
+
+/* The hand-off from the launch to the profile. The launch is sticky; as the
+   profile rises over it, the launch content drifts up and dissolves and the
+   field dims. --p runs from 0 (launch in full) to 1 (covered). Only opacity,
+   transform and filter change, so the browser composites it on the GPU. */
+{
+  let frame = 0;
+  let covered = false;
+  const update = () => {
+    frame = 0;
+    const p = Math.min(1, Math.max(0, scrollY / Math.max(1, launch.offsetHeight)));
+    launch.style.setProperty("--p", p.toFixed(4));
+    const now = p > 0.995;
+    if (now !== covered) {
+      covered = now;
+      launch.dataset.covered = now ? "1" : "0";
+      if (!now) fieldCtl?.wake?.();
+    }
+  };
+  addEventListener("scroll", () => frame || (frame = requestAnimationFrame(update)), { passive: true });
+  addEventListener("resize", update);
+  update();
 }
-new ResizeObserver(drawMesh).observe($("#mesh"));
+pip = window.LxsPengwy?.mount($(".ring__floor")) ?? null;
+ring =
+  window.LxsRing?.mount($("#ring"), PROJECTS, {
+    onOpen: (p) => openProject(p.id),
+    onChange: showRingProject,
+    onSpin: (v) => pip?.spin(v),
+  }) ?? null;
+$('[data-ring="prev"]').addEventListener("click", () => ring?.prev());
+$('[data-ring="next"]').addEventListener("click", () => ring?.next());
+$('[data-ring="open"]').addEventListener("click", () => ring && openProject(ring.current().id));
+setView(currentView);
+$$(".launch [data-scramble]").forEach((el, i) => scramble(el, { delay: 380 + i * 260, step: 34 }));
+if (!location.hash) $("[data-launch-action]").focus({ preventScroll: true });
+document.fonts?.ready.then(() => {
+  $$(".segmented").forEach(moveThumb);
+  updateNav();
+});
+
+/* LAXUS product showcases open the same case studies as the work section. */
+addEventListener("lx:open-project", (e) => openProject(e.detail));
