@@ -23,7 +23,8 @@ window.LAXUS = {
     gloss: "Complexity, given room.",
   },
 
-  /* Products. `media` is either a real screenshot or the product's own terminal. */
+  /* Products. `media` is either a real screenshot or the product's own terminal.
+     `wip: true` marks one still being built: it is counted and drawn as in progress. */
   products: [
     {
       code: "LXS-P-001",
@@ -58,7 +59,58 @@ window.LAXUS = {
       stack: ["PowerShell 7", "TypeScript", "Node.js", "Vitest"],
       media: { type: "terminal" },
     },
+    {
+      code: "LXS-P-004",
+      id: "studio",
+      name: "Studio",
+      kind: "Collaborative engineering workspace",
+      status: "Work in progress",
+      wip: true,
+      summary: "A collaborative engineering workspace that takes an idea from concept to validated prototype in one place.",
+      points: [
+        "System canvas, engineering notebook and research library in one project",
+        "Requirements traced to designs and tests, with stage gates that check the record",
+        "Risk analysis and engineering reports built from live project data",
+      ],
+      stack: ["React 19", "TypeScript", "React Flow", "Node.js"],
+      media: { type: "image", src: "assets/projects/images/laxus-studio.png", position: "left top", alt: "The LAXUS Studio demo portfolio: active projects, open deliverables, a stage pipeline and project cards with their progress." },
+    },
+    {
+      code: "LXS-P-005",
+      id: "lab",
+      name: "Lab",
+      kind: "Version control for physical builds",
+      status: "Work in progress",
+      wip: true,
+      summary:
+        "A version-controlled workspace for mechanical, electrical and firmware projects: what changed, what went into each build, and what happened when it was tested.",
+      points: [
+        "Immutable revisions that branch and compare, file by file",
+        "CAD, PCB, firmware and print settings kept together for every build",
+        "Print and test results logged against the revision that earned them",
+      ],
+      stack: ["React 19", "TypeScript", "Fastify", "PostgreSQL", "S3"],
+      media: { type: "image", src: "assets/projects/images/laxus-lab.png", position: "left top", alt: "A LAXUS Lab demo project: a revision tree for a printed pegboard shelf, its recommended build and the files that changed." },
+    },
   ],
+
+  /* How the line is engineered. `proof` names the product where each practice can be seen. */
+  method: {
+    title: "How it is engineered.",
+    lead: "I practise agentic engineering with Claude and Codex. I set the architecture, the data model and the acceptance criteria. The agents implement within them, and their work goes through tests and review before it ships.",
+    tools: [
+      { name: "Claude", use: "Architecture, planning, implementation" },
+      { name: "Codex", use: "Implementation, refactoring, fixes" },
+    ],
+    steps: [
+      { name: "System design", text: "Service boundaries, interfaces and trade-offs are settled first, and the decisions are written down.", proof: "Laxed Space · architecture and decision records" },
+      { name: "Database architecture", text: "Relational PostgreSQL schemas with foreign keys, check constraints, indexes and versioned migrations.", proof: "Lab · triggers keep saved revisions immutable" },
+      { name: "Agent orchestration", text: "Work is split into scoped tasks, with separate architect, implementer and reviewer roles.", proof: "CMD · Council runs Claude and Codex in one pipeline" },
+      { name: "Security", text: "Permissions are enforced on the server, backed by sessions, input validation and rate limits.", proof: "Laxed Space · role-based access control" },
+      { name: "Verification", text: "Automated tests cover contracts, permissions, concurrency and persistence.", proof: "Lab · integration tests on a real database" },
+      { name: "Delivery", text: "Continuous integration checks each change. Releases are versioned, with a changelog.", proof: "Laxed Space · GitHub Actions" },
+    ],
+  },
 
   /* Slots held for what comes next. They show as reserved, never as finished work. */
   reserved: [{ code: "LXS-P-003", name: "Embedded", kind: "Embedded technologies" }],

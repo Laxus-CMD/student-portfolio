@@ -214,7 +214,7 @@
       <span class="lx-corner lx-corner--end" aria-hidden="true">&#x2518;</span>`;
     $("[data-lx-statement]", root).textContent = L.statement;
     $("[data-lx-count]", root).textContent =
-      `${pad2(L.products.length)} products · ${pad2(agents.length)} agents · Gen ${L.generations.map((g) => g.id).join(", ")}`;
+      `${pad2(L.products.length)} products · ${pad2(L.products.filter((p) => p.wip).length)} in progress · ${pad2(agents.length)} agents · Gen ${L.generations.map((g) => g.id).join(", ")}`;
     $("[data-lx-philosophy]", root).innerHTML = L.philosophy
       .map((line, i) => `<span class="lx-phil__line" data-reveal style="--i:${i}"><span data-scramble>${esc(line)}</span></span>`)
       .join("");
@@ -321,7 +321,7 @@
           <article class="lx-product" id="lx-${esc(p.id)}" data-reveal>
             <header class="lx-product__head">
               <p class="eyebrow"><span class="index">${esc(p.code)}</span> ${esc(p.kind)}</p>
-              <p class="eyebrow lx-status"><span class="live-dot" aria-hidden="true"></span>${esc(p.status)}</p>
+              <p class="eyebrow lx-status${p.wip ? " lx-status--wip" : ""}"><span class="live-dot" aria-hidden="true"></span>${esc(p.status)}</p>
             </header>
             <h3 class="lx-product__name"><span class="lx-product__brand">LAXUS</span><span class="lx-product__bar" aria-hidden="true">|</span><span data-scramble>${esc(p.name)}</span></h3>
             ${media}
@@ -600,7 +600,7 @@
         ${node("core", "LAXUS <span>|</span> Unified Systems", "The product line", "lx-node--core")}
       </div>
       <div class="lx-eco__tier lx-eco__tier--products">
-        ${L.products.map((p) => node(p.id, `LAXUS <span>|</span> ${esc(p.name)}`, p.kind)).join("")}
+        ${L.products.map((p) => node(p.id, `LAXUS <span>|</span> ${esc(p.name)}`, p.wip ? p.status : p.kind, p.wip ? "lx-node--wip" : "")).join("")}
         ${L.reserved.map((r) => node(r.code, `LAXUS <span>|</span> ${esc(r.name)}`, "Reserved", "lx-node--reserved")).join("")}
       </div>
       <div class="lx-eco__council" data-node="council">
@@ -617,7 +617,7 @@
 
     const edges = [
       { from: "eng", to: "core", label: "engineers" },
-      ...L.products.map((p) => ({ from: "core", to: p.id })),
+      ...L.products.map((p) => ({ from: "core", to: p.id, dashed: p.wip })),
       ...L.reserved.map((r) => ({ from: "core", to: r.code, dashed: true })),
       { from: host.id, to: "council", label: "orchestrates" },
       ...gen.agents.slice(1).map((a, i) => ({ from: gen.agents[i].code, to: a.code })),
@@ -728,6 +728,33 @@
     queue();
   }
 
+  /* ========================================================================
+     6. The method: the engineering practices behind the line.
+     ======================================================================== */
+  function renderMethod() {
+    const m = L.method;
+    $("[data-lx-method]", root).innerHTML = `
+      <header class="lx-block__head">
+        <p class="eyebrow"><span class="index">04</span> Agentic engineering</p>
+        <h3 class="lx-block__title" data-scramble>${esc(m.title)}</h3>
+      </header>
+      <div class="lx-method__intro" data-reveal>
+        <p class="lx-method__lead">${esc(m.lead)}</p>
+        <dl class="pf-spec">${m.tools.map((t) => `<div><dt>${esc(t.name)}</dt><dd>${esc(t.use)}</dd></div>`).join("")}</dl>
+      </div>
+      <ol class="lx-method">${m.steps
+        .map(
+          (s, i) => `
+        <li data-reveal style="--i:${i % 3}">
+          <p class="pf-readout__label"><span>${pad2(i + 1)}</span></p>
+          <h4>${esc(s.name)}</h4>
+          <p class="lx-method__text">${esc(s.text)}</p>
+          <p class="lx-method__proof">${esc(s.proof)}</p>
+        </li>`,
+        )
+        .join("")}</ol>`;
+  }
+
   function renderPrinciple() {
     $("[data-lx-principle]", root).innerHTML = `
       <p class="lx-principle__a" data-reveal><span data-scramble>${esc(L.principle[0])}</span></p>
@@ -739,6 +766,7 @@
   renderProducts();
   const council = renderCouncil();
   renderEcosystem(council);
+  renderMethod();
   renderPrinciple();
   unveil($("[data-lx-unveil]", root));
 })();
