@@ -16,4 +16,4 @@ GitHub Pages serves the root of the main branch. [Open the portfolio](https://la
 
 ## LAXUS section
 
-The LAXUS product line (`#laxus`) is drawn entirely from `laxus-data.js` by `laxus.js`. To add a product, a reserved slot, an agent or a new agent generation, add an entry to `window.LAXUS` in `laxus-data.js`; the showroom, the council, the ecosystem diagram and the counts update on their own. Products use either a screenshot (`media: { type: "image", src }`) or the CMD terminal (`media: { type: "terminal" }`).
+The LAXUS product line (`#laxus`) is drawn entirely from `laxus-data.js` by `laxus.js`. To add a product, a reserved slot, an agent or a new agent generation, add an entry to `window.LAXUS` in `laxus-data.js`; the showroom, the council, the ecosystem diagram and the counts update on their own. Products use either a screenshot (`media: { type: "image", src }`) or the CMD terminal (`media: { type: "terminal" }`). Set `wip: true` on a product that is still being built.

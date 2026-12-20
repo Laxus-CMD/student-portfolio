@@ -199,6 +199,18 @@ const PROJECTS = [
 
 const SKILLS = [
   {
+    name: "Agentic Engineering",
+    desc: "Directing AI agents through system design, scoped implementation, testing and code review.",
+    tools: ["Claude", "Codex", "LAXUS CMD"],
+    icon: "layers",
+  },
+  {
+    name: "System & Database Architecture",
+    desc: "Relational data models, constraints, migrations, API boundaries and access control.",
+    tools: ["PostgreSQL", "SQL", "Express", "Fastify"],
+    icon: "database",
+  },
+  {
     name: "Back-End Engineering",
     desc: "Stateless services, careful money math, auditable data and tests that pin numbers down.",
     tools: ["Next.js", "Neon Postgres", "Vitest"],
@@ -276,6 +288,10 @@ const FAQ = [
   {
     q: "What kind of work do you do?",
     a: "Mostly back-end and full-stack TypeScript (Next.js, Postgres), React frontends, and embedded / signal-processing prototypes on ESP32.",
+  },
+  {
+    q: "How do you use AI in your work?",
+    a: "As agentic engineering. I set the system design, database architecture and acceptance criteria, direct Claude and Codex through scoped implementation, then verify the result with tests and code review.",
   },
   {
     q: "Where can I see your code?",
