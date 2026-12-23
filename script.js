@@ -250,14 +250,20 @@ const SKILLS = [
 
 const EXPERIENCE = [
   {
-    role: "Engineering Intern · Presenter & Designer",
-    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
-    date: "Jan 2025 — Now",
+    role: "Engineering Learnership · Back-End & Web Apps",
+    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna &",
+    date: "November 2026 — Now",
     current: true,
+    note: "Back-end and full-stack TypeScript (Next.js, Postgres) Integrated SaaS Softwares and the company website.",
+  },
+  {
+    role: "Engineering Cadetship · Presenter & Designer",
+    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
+    date: "June 2026 — Aug 2026",
     note: "Cadetship Onboarding Program. Built and presented the Notion re-launch briefing and the 30th PCPUG Technical Forum deck.",
   },
   {
-    role: "Secretariat Intern · US Business Trips",
+    role: "Intern · US Business Trips",
     org: "EISSSI with Curtiss-Wright & Airflow Sciences",
     date: "Jan 2025 · Jun 2026",
     note: "Recorded meeting minutes and handled flights, accommodation and transport for the delegation.",
