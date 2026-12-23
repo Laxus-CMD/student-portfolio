@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Education
+   ========================================================================== */
+.edu {
+  position: relative;
+  margin-top: clamp(56px, 7vw, 104px);
+}
+.edu-scene {
+  position: relative;
+  height: 92vh;
+  height: 92svh;
+  min-height: 560px;
+}
+.edu-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.edu-frame,
+.edu-window,
+.edu-pane,
+.edu-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Only the photograph on show, and the one wiping in over it, are drawn. */
+.edu-frame {
+  visibility: hidden;
+}
+.edu-frame.is-on {
+  visibility: visible;
+}
+.edu-frame.is-arriving {
+  z-index: 1;
+  visibility: visible;
+}
+.edu-window {
+  overflow: hidden;
+}
+.edu-frame.is-arriving :is(.edu-window, .edu-pane) {
+  will-change: transform;
+}
+.edu-frame img {
+  object-fit: cover;
+  object-position: 70% 72%;
+}
+.edu-frame--dusk img {
+  object-position: 50% 74%;
+}
+/* Set lower, so the lit sign clears the title. Its sky is black, so nothing shows above it. */
+.edu-frame--night .edu-pane:not(:has([hidden])) {
+  background: #000;
+}
+.edu-frame--night img {
+  inset: 14% 0 auto;
+  height: max(100%, 75vw);
+  object-position: 38% 0;
+}
+/* The night sky runs into the page above and below, so the scene has no edges. */
+.edu-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background:
+    linear-gradient(#000, rgb(0 0 0 / 0.55) 22%, transparent 48%),
+    linear-gradient(transparent 80%, #000);
+  pointer-events: none;
+}
+.edu-copy {
+  position: absolute;
+  z-index: 4;
+  inset: calc(var(--mast-h) + clamp(20px, 5svh, 56px)) 0 auto;
+}
+/* The switch: courtyard, dusk, night. */
+.edu-picks {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 clamp(28px, 5svh, 48px);
+}
+.edu-picks .segmented {
+  background: rgb(12 12 13 / 0.8);
+}
+.edu-picks .segmented > button:not([aria-pressed="true"]) {
+  color: var(--fg);
+}
+.edu-title {
+  font-size: clamp(42px, min(7.4vw, 13svh), 116px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.edu-copy .edu-title {
+  max-width: 11ch;
+  margin-top: 18px;
+}
+.edu-school {
+  margin-top: 20px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: var(--fg);
+}
+.edu-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font: 500 14px/1.5 var(--font-mono);
+  color: var(--fg);
+}
+
+/* Graduation: the portrait, with the sea of caps overlapping its corner. */
+.edu-grad {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  padding-top: clamp(40px, 5vw, 72px);
+}
+.edu-grad__copy {
+  grid-area: 1 / 1 / 2 / 6;
+  align-self: start;
+  z-index: 1;
+}
+.edu-grad .edu-school {
+  max-width: 22ch;
+}
+.edu-grad img {
+  height: auto;
+  border-radius: 24px;
+}
+.edu-grad__portrait {
+  grid-area: 1 / 5 / 2 / 13;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 58% 50%;
+}
+.edu-grad__caps {
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / 6;
+  width: 100%;
+  margin-bottom: clamp(24px, 4vw, 56px);
+  box-shadow: 0 0 0 10px #000;
+}
+
+@media (max-width: 860px) {
+  .edu-scene {
+    height: 82svh;
+  }
+  .edu-picks .segmented > button {
+    height: 40px;
+  }
+  .edu-picks .segmented__thumb {
+    height: 40px;
+  }
+  .edu-frame--dusk img {
+    object-position: 78% 100%;
+  }
+  .edu-frame--night img {
+    object-position: 24% 0;
+  }
+  .edu-frame--courtyard img {
+    object-position: 80% 50%;
+  }
+  .edu-grad__copy {
+    grid-area: 1 / 1 / 2 / -1;
+    margin-bottom: 28px;
+  }
+  .edu-grad__portrait {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .edu-grad__caps {
+    grid-area: 3 / 1 / 4 / 11;
+    margin: -40px 0 0;
+  }
+}

@@ -1,9 +1,9 @@
 /* ==========================================================================
    The ring: an endless carousel of projects on the inside of a cylinder.
 
-   You stand inside the ring. Cards near the middle sit far away and small,
-   cards at the edges swing in close and large. A white scan line runs down
-   the middle: left of it every card is drawn in ASCII, right of it in full
+   You stand inside the ring. The middle card faces you at its full size,
+   cards at the edges swing in closer and larger. A scan line runs down the
+   middle: left of it every card is drawn in ASCII, right of it in full
    colour, and a card that crosses the line is split exactly there.
 
    Scroll, drag, flick or use the arrow keys. There is no first or last card:
@@ -15,31 +15,54 @@
 
   const RAMP = " .,:-~=+*x#%@";
   const TAU = Math.PI * 2;
-  const MAX_ANGLE = 1.3; // radians either side of the middle before a card is gone
+  const MAX_ANGLE = 1.3; // radians either side of the middle, short of the camera plane
+  const EYE = 0.3; // how far in front of the ring's axis you stand, in radiuses
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
   const mod = (n, m) => ((n % m) + m) % m;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ── ASCII versions of the project images ─────────────────────────────── */
   const asciiCache = new Map();
+  /* Drawing one takes tens of milliseconds, so they take turns, and each hands the
+     main thread back every few milliseconds. Scrolling never waits for a picture. */
+  const SLICE = 5;
+  let turn = Promise.resolve();
+  const breathe = () => (window.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
 
-  /** Draws an image as characters, light on black, cropped like the card. Resolves to an object URL, or null. */
-  function asciiImage(src, position = "center") {
-    if (asciiCache.has(src)) return asciiCache.get(src);
+  // About square, for anyone who asks without a grid of their own.
+  const SQUARE = { W: 760, H: 680, cw: 7, ch: 12 };
+  /** A 16:10 grid for a card this wide: fewer, larger characters on small cards, so they stay readable. */
+  const cardGrid = (cardW) => {
+    const cols = cardW > 620 ? 120 : cardW > 400 ? 96 : 64;
+    return { W: cols * 12, H: cols * 7.5, cw: 12, ch: 20, lift: true };
+  };
+
+  /**
+   * Draws an image as characters, light on black, cropped to cover the grid's shape.
+   * grid.lift evens out the tones, so dark screenshots still read. Resolves to an object URL, or null.
+   */
+  function asciiImage(src, position = "center", grid = SQUARE) {
+    const { W, H, cw, ch, lift } = grid;
+    const key = `${src}|${position}|${W}`;
+    if (asciiCache.has(key)) return asciiCache.get(key);
     const job = new Promise((resolve) => {
       const img = new Image();
       img.decoding = "async";
       img.onload = async () => {
+        const before = turn;
+        let done;
+        turn = new Promise((r) => (done = r));
         try {
+          await img.decode().catch(() => {});
+          await before;
           if (document.fonts) await document.fonts.load("600 12px 'Geist Mono Variable'");
-          const W = 760, H = 680; // about square, drawn near 2x the card
-          const cw = 7, ch = 12;
           const cols = Math.floor(W / cw), rows = Math.floor(H / ch);
           // Sample the image into one pixel per cell, cropped to cover like the card.
           const sample = document.createElement("canvas");
           sample.width = cols;
           sample.height = rows;
           const sx = sample.getContext("2d", { willReadFrequently: true });
+          sx.imageSmoothingQuality = "high";
           const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
           const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
           const [px, py] = parsePosition(position);
@@ -55,7 +78,16 @@
             lo = Math.min(lo, l);
             hi = Math.max(hi, l);
           }
+          if (lift) lo *= 0.4; // keep flat dark panels faintly there, not black
           const span = Math.max(0.08, hi - lo);
+          // Bend the curve so the average tone lands mid-ramp, on dark and light screenshots alike.
+          let gamma = 0.9;
+          const dim = lift ? 112 : 70; // the grey of the faintest character
+          if (lift) {
+            let sum = 0;
+            for (const l of lum) sum += (l - lo) / span;
+            gamma = clamp(0.45, Math.log(0.42) / Math.log(clamp(0.02, sum / lum.length, 0.98)), 1.1);
+          }
           const out = document.createElement("canvas");
           out.width = W;
           out.height = H;
@@ -65,12 +97,17 @@
           ctx.font = `600 ${Math.round(ch * 0.92)}px 'Geist Mono Variable', Consolas, monospace`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
+          let since = performance.now();
           for (let y = 0; y < rows; y++) {
+            if (performance.now() - since > SLICE) {
+              await breathe();
+              since = performance.now();
+            }
             for (let x = 0; x < cols; x++) {
-              const v = Math.pow((lum[y * cols + x] - lo) / span, 0.9);
+              const v = Math.pow(clamp(0, (lum[y * cols + x] - lo) / span, 1), gamma);
               const g = Math.floor(v * (RAMP.length - 1));
               if (g <= 0) continue;
-              const tone = Math.round(70 + v * 185);
+              const tone = Math.round(dim + v * (255 - dim));
               ctx.fillStyle = `rgb(${tone} ${tone} ${Math.min(255, tone + 6)})`;
               ctx.fillText(RAMP[g], x * cw + cw / 2, y * ch + ch / 2 + 0.5);
             }
@@ -79,12 +116,14 @@
         } catch {
           // A page opened from file:// cannot read its own images back. The CSS dither stands in.
           resolve(null);
+        } finally {
+          done();
         }
       };
       img.onerror = () => resolve(null);
       img.src = src;
     });
-    asciiCache.set(src, job);
+    asciiCache.set(key, job);
     return job;
   }
 
@@ -106,7 +145,7 @@
     const stage = root.querySelector(".ring__stage");
     const track = root.querySelector(".ring__track");
     const scan = root.querySelector(".ring__scan");
-    const SLOTS = 17;
+    const SLOTS = 13;
     let list = projects.slice();
 
     const slots = Array.from({ length: SLOTS }, () => {
@@ -123,23 +162,30 @@
       return { el, card: el.firstElementChild, ascii: el.querySelector(".slot__ascii"), color: el.querySelector(".slot__color"), index: el.querySelector(".slot__index"), label: el.querySelector(".slot__label"), shows: null, abs: null };
     });
 
-    // Geometry, from the stage's size.
-    let W = 0, H = 0, R = 0, step = 0.2, cardW = 200;
+    // Geometry. The stylesheet sizes the card (--card-w); the ring is built around it.
+    let W = 0, R = 1000, step = 0.5, cardW = 600, grid = cardGrid(600);
     const measure = () => {
+      const w = slots[0].el.offsetWidth;
+      if (!w) return; // the overview is showing instead
       W = stage.clientWidth;
-      H = stage.clientHeight;
-      cardW = clamp(Math.min(210, W * 0.62), W * 0.235, 420);
-      const cardH = Math.min(cardW * 0.9, H * 0.66);
-      R = Math.max(W * 0.95, cardW * 4.4);
-      step = (cardW * 1.08) / R;
-      const P = Math.max(900, W * 0.78);
-      stage.style.setProperty("--card-w", `${cardW}px`);
-      stage.style.setProperty("--card-h", `${cardH}px`);
-      stage.style.perspective = `${P}px`;
-      // The cylinder's centre sits behind the screen, so the middle card is far and the edges come close.
-      track.style.transform = `translateZ(${R * 0.6}px)`;
+      cardW = w;
+      R = Math.max(cardW * 1.95, W * 0.62);
+      // Cards are flat and meet edge to edge around the wall, with a small gap.
+      step = 2 * Math.atan((cardW * 0.515) / R);
+      // The wall touches the screen in the middle, so the middle card is drawn at
+      // exactly its own size, sharp, and the rest of the ring curves towards you.
+      stage.style.perspective = `${R * (1 + EYE)}px`;
+      track.style.transform = `translateZ(${R}px)`;
+      const next = cardGrid(cardW);
+      if (next.W !== grid.W) {
+        grid = next;
+        for (const s of slots) s.shows = null; // redraw the ASCII at the new size
+      }
       dirty = true;
     };
+    /** Where a point on a card lands on screen, from the middle. x runs from the card's own centre. */
+    const project = (theta, x) =>
+      ((R * Math.sin(theta) + x * Math.cos(theta)) * (1 + EYE)) / (EYE + Math.cos(theta) - (x / R) * Math.sin(theta));
 
     // Motion state, in card units: offset 3.0 means card 3 is in the middle.
     let offset = 0;
@@ -170,8 +216,9 @@
       s.card.classList.remove("has-ascii");
       s.ascii.src = p.image;
       s.ascii.style.objectPosition = pos;
-      asciiImage(p.image, pos).then((url) => {
-        if (s.abs !== abs || s.shows !== list) return;
+      const drawn = grid;
+      asciiImage(p.image, pos, drawn).then((url) => {
+        if (s.abs !== abs || s.shows !== list || grid !== drawn) return;
         if (!url) return;
         s.ascii.src = url;
         s.ascii.style.objectPosition = "center";
@@ -184,14 +231,14 @@
     const layout = () => {
       const base = Math.round(offset);
       const half = Math.floor(SLOTS / 2);
-      const scanX = stage.getBoundingClientRect().left + W / 2;
       for (let i = 0; i < SLOTS; i++) {
         // Slot i always holds the card whose number is i modulo SLOTS, nearest the middle.
         const abs = base + mod(i - base + half, SLOTS) - half;
         const s = slots[i];
         assign(s, abs);
         const theta = (abs - offset) * step;
-        const off = Math.abs(theta) > MAX_ANGLE;
+        // Gone once its near edge has left the screen, so nothing large is drawn unseen.
+        const off = Math.abs(theta) > MAX_ANGLE || project(Math.abs(theta), -cardW / 2) > W / 2 + 8;
         s.el.style.visibility = off ? "hidden" : "visible";
         if (off) continue;
         // rotateY turns the card to face the centre; translateZ pushes it out to the wall.
@@ -199,9 +246,9 @@
         const edge = clamp(0, (Math.abs(theta) - (MAX_ANGLE - 0.32)) / 0.32, 1);
         s.el.style.opacity = String(1 - edge);
         s.el.classList.toggle("is-center", abs === base);
-        // The scan line: colour to its right, ASCII to its left.
-        const r = s.card.getBoundingClientRect();
-        const f = r.width ? clamp(0, (scanX - r.left) / r.width, 1) : 0;
+        // The scan line: colour to its right, ASCII to its left. The line cuts the
+        // turned card where its plane crosses the middle; the images sit inside a 1px border.
+        const f = clamp(0, 0.5 - (R * Math.tan(theta)) / (cardW - 2), 1);
         s.color.style.clipPath = `inset(0 0 0 ${(f * 100).toFixed(2)}%)`;
         s.card.style.setProperty("--split", f.toFixed(3));
         s.card.style.setProperty("--cut", f > 0.005 && f < 0.995 ? "1" : "0");
@@ -231,11 +278,12 @@
             const before = offset;
             offset += (target - offset) * k;
             velocity = (offset - before) / Math.max(dt, 0.001);
+            moving = true; // the arriving frame has to be drawn too
             if (Math.abs(target - offset) < 0.0008) {
               offset = target;
               target = null;
               velocity = 0;
-            } else moving = true;
+            }
           } else if (Math.abs(velocity) > 0.05) {
             // A flick keeps turning and slows down, then settles on the nearest card.
             offset += velocity * dt;
@@ -295,9 +343,9 @@
       const now = performance.now();
       const dx = e.clientX - lastX;
       moved += Math.abs(dx);
-      offset = downOffset - (e.clientX - downX) / (cardW * 1.15);
+      offset = downOffset - (e.clientX - downX) / (R * step); // the middle card stays under the pointer
       const dtm = Math.max(1, now - lastT);
-      velocity = 0.7 * velocity + 0.3 * (-(dx / (cardW * 1.15)) / (dtm / 1000));
+      velocity = 0.7 * velocity + 0.3 * (-(dx / (R * step)) / (dtm / 1000));
       lastX = e.clientX;
       lastT = now;
       dirty = true;
@@ -327,21 +375,26 @@
       touch();
     });
 
-    /* Input: the wheel and trackpads. Either direction turns the ring. */
+    /* Input: the wheel and trackpads. A sideways swipe turns the ring. Scrolling up
+       or down turns it too, but the page keeps scrolling, so nobody gets stuck here. */
+    const WHEEL = 1000; // pixels of scroll for one card, whatever its size
     let wheelTimer = 0;
     stage.addEventListener(
       "wheel",
       (e) => {
-        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (e.ctrlKey) return; // pinch zoom
+        const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+        const d = sideways ? e.deltaX : e.deltaY;
         if (!d) return;
-        e.preventDefault();
+        if (sideways) e.preventDefault();
         const px = e.deltaMode === 1 ? d * 32 : d;
-        target = null;
-        offset += px / (cardW * 2.4);
-        velocity = clamp(-30, (px / (cardW * 2.4)) * 60, 30);
-        dirty = true;
+        // Move where it is heading, not where it is, so each notch glides into the next.
+        target = (target ?? offset) + px / WHEEL;
         clearTimeout(wheelTimer);
-        wheelTimer = setTimeout(() => (target = Math.round(offset)), 140);
+        wheelTimer = setTimeout(() => {
+          if (!dragging) target = Math.round(target ?? offset);
+          wake();
+        }, 140);
         touch();
       },
       { passive: false },

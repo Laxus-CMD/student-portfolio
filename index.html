@@ -13,6 +13,9 @@
     <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="journey.css" />
+    <link rel="stylesheet" href="capabilities.css" />
+    <link rel="stylesheet" href="education.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -144,21 +147,49 @@
                 <p class="pf-readout__note">engineering intern at EISSSI since January</p>
               </li>
             </ol>
+          </div>
 
-            <div class="pf-edu" data-reveal>
-              <p class="pf-readout__label"><span>04</span> // EDUCATION</p>
-              <ol class="pf-ledger">
-                <li>
-                  <span class="pf-ledger__what"><b>BS Computer Engineering (BS CpE)</b><i>De La Salle University, Laguna Campus · Biñan, Laguna</i></span>
-                  <span class="pf-ledger__dots" aria-hidden="true"></span>
-                  <time>2026 — Now</time>
-                </li>
-                <li>
-                  <span class="pf-ledger__what"><b>Senior High School (STEM) &amp; Junior High School</b><i>Graduate</i></span>
-                  <span class="pf-ledger__dots" aria-hidden="true"></span>
-                  <time>2020 — 2026</time>
-                </li>
-              </ol>
+          <!-- Education: the campus from dusk to night (education.js), then graduation. -->
+          <div class="edu" id="education">
+            <div class="edu-scene">
+              <div class="edu-stage">
+                <div class="edu-frame edu-frame--courtyard is-on">
+                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-courtyard.webp" alt="The hall's courtyard side at night, its columns and curved balconies lit from within." loading="lazy" decoding="async" /></div></div>
+                </div>
+                <div class="edu-frame edu-frame--dusk">
+                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-dusk.webp" alt="The curved front of Enrique K. Razon Jr. Hall under a purple dusk sky." loading="lazy" decoding="async" /></div></div>
+                </div>
+                <div class="edu-frame edu-frame--night">
+                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-night.webp" alt="The hall at night, with De La Salle University Enrique K. Razon Jr. Hall lit in green." loading="lazy" decoding="async" /></div></div>
+                </div>
+                <div class="wrap edu-copy" data-reveal>
+                  <p class="pf-readout__label"><span>04</span> // EDUCATION</p>
+                  <h3 class="edu-title">BS Computer Engineering</h3>
+                  <p class="edu-school">De La Salle University, Laguna Campus</p>
+                  <p class="edu-when"><span class="live-dot" aria-hidden="true"></span> 2026 — Now</p>
+                </div>
+                <div class="wrap edu-picks">
+                  <div class="segmented" role="group" aria-label="Campus photo">
+                    <span class="segmented__thumb" aria-hidden="true"></span>
+                    <button type="button" aria-pressed="true">Courtyard</button>
+                    <button type="button" aria-pressed="false">Dusk</button>
+                    <button type="button" aria-pressed="false">Night</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wrap edu-grad">
+              <div class="edu-grad__copy" data-reveal>
+                <h3 class="edu-title">Graduated.</h3>
+                <p class="edu-school">Senior High School (STEM) &amp; Junior High School</p>
+                <p class="edu-when">2020 — 2026</p>
+              </div>
+              <img class="edu-grad__portrait" src="assets/education/graduation.webp" width="2000" height="1122" alt="Leo in a white and green graduation gown, looking toward the stage at the 9th DLSU Senior High School commencement exercises." loading="lazy" decoding="async" data-reveal />
+              <img class="edu-grad__caps" src="assets/education/graduation-caps.webp" width="1130" height="655" alt="Rows of white graduation caps seen from behind, facing the stage." loading="lazy" decoding="async" data-reveal />
             </div>
           </div>
         </section>
@@ -170,7 +201,7 @@
           <header class="section-head section-head--center" data-reveal>
             <p class="eyebrow"><span class="index">[02]</span> Selected work</p>
             <h2 id="work-title" data-scramble>Things I have built.</h2>
-            <p class="section-sub">Spin the ring: scroll, drag or use the arrow keys. It never runs out. Everything left of the line is ASCII.</p>
+            <p class="section-sub">Spin the ring: drag it, swipe it or use the arrow keys. It never runs out. Everything left of the line is ASCII.</p>
             <div class="work-controls">
               <div class="segmented segmented--icons" role="group" aria-label="View">
                 <span class="segmented__thumb" aria-hidden="true"></span>
@@ -238,8 +269,12 @@
             <div class="ring__now" aria-live="polite">
               <p class="ring__count"><span class="dot-figure dot-figure--sm" data-ring-index>01</span><span class="ring__total" data-ring-total>/ 07</span></p>
               <p class="project__meta"><span data-ring-kind>Case study</span><span data-ring-year></span></p>
-              <h3 class="ring__title" data-ring-title>—</h3>
-              <p class="ring__sub" data-ring-sub></p>
+              <div class="ring__name">
+                <h3 class="ring__title" data-ring-title>—</h3>
+                <p class="ring__sub" data-ring-sub></p>
+              </div>
+              <!-- Readable, but not announced on every turn. -->
+              <ul class="ring__tech" data-ring-tech role="list" aria-label="Built with" aria-live="off"></ul>
               <button class="launch-action launch-action--inline" type="button" data-ring="open">
                 <span class="launch-bracket" aria-hidden="true">[</span>
                 <span class="launch-label">Read case study</span>
@@ -308,16 +343,14 @@
             <p class="eyebrow"><span class="index">[04]</span> Experience</p>
             <h2 id="experience-title" data-scramble>Where I have worked.</h2>
           </header>
-          <div class="background">
-            <article class="tile" data-reveal>
-              <p class="eyebrow">Timeline</p>
-              <ol class="timeline" id="timeline"></ol>
-            </article>
-            <aside class="tile" data-reveal aria-labelledby="skills-title">
-              <p class="eyebrow" id="skills-title">Capabilities</p>
-              <ul class="skills" id="skills-list"></ul>
-            </aside>
-          </div>
+          <!-- Drawn by journey.js from EXPERIENCE in script.js. -->
+          <div class="journey" id="journey"></div>
+
+          <header class="section-head proof-head" data-reveal>
+            <h2 data-scramble>What I can do.</h2>
+          </header>
+          <!-- Drawn by capabilities.js from SKILLS in script.js. -->
+          <div class="proof" id="proof" data-reveal></div>
         </div>
       </section>
 
@@ -415,11 +448,15 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="assets/lxs/figure.js"></script>
+    <script src="tech.js"></script>
     <script src="field.js"></script>
     <script src="carousel.js"></script>
+    <script src="education.js"></script>
     <script src="penguin.js"></script>
     <script src="laxus-data.js"></script>
     <script src="laxus.js"></script>
+    <script src="journey.js"></script>
+    <script src="capabilities.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
