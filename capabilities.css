@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Capabilities: large names, and a stage for the work
+   ========================================================================== */
+.proof-head {
+  margin-top: var(--section);
+}
+.proof {
+  position: relative;
+}
+.proof__list {
+  position: relative;
+  z-index: 1;
+  min-height: 672px;
+}
+/* The white pill slides to the chosen skill, like the one in the menu. */
+.proof__pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 18px;
+  background: var(--bright);
+  transition: transform var(--dur-3) var(--ease-out), height var(--dur-3) var(--ease-out);
+}
+.skill__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 46%;
+  min-height: 72px;
+  margin-bottom: 8px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  font: 600 clamp(19px, 2.1vw, 30px) / 1.1 var(--font-sans);
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: var(--fg);
+  touch-action: manipulation;
+  transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out), scale var(--dur-2) var(--ease-out);
+}
+.skill__arrow {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transition: translate var(--dur-2) var(--ease-out), rotate var(--dur-3) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+@media (hover: hover) {
+  .skill:not(.is-on) .skill__name:hover {
+    background: var(--hover);
+    color: var(--bright);
+  }
+  .skill__name:hover .skill__arrow {
+    translate: 4px 0;
+    color: inherit;
+  }
+}
+.skill__name:active {
+  scale: 0.985;
+}
+.stage {
+  position: absolute;
+  inset: 0 0 auto 50%;
+}
+.stage__desc {
+  max-width: 52ch;
+  min-height: 3.1em;
+  margin-bottom: 14px;
+  font-size: 16.5px;
+  color: var(--fg);
+}
+.stage__works {
+  display: grid;
+}
+.work {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Changing picture: the new one fades in on top of the old, which stays solid
+   underneath until it is covered. The words swap faster, so they never overlap. */
+.work {
+  visibility: hidden;
+  transition: visibility 0s var(--dur-3);
+}
+.work.is-on {
+  z-index: 1;
+  visibility: inherit;
+  transition-delay: 0s;
+}
+.work .work__art {
+  opacity: 0;
+  transition: opacity 0s var(--dur-3);
+}
+.work.is-on .work__art {
+  opacity: 1;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.work figcaption {
+  opacity: 0;
+  transition: opacity 60ms linear;
+}
+.work.is-on figcaption {
+  opacity: 1;
+  transition: opacity var(--dur-2) var(--ease-out) 60ms;
+}
+@media (min-width: 861px) {
+  .stage {
+    visibility: hidden;
+    transition: visibility 0s var(--dur-3);
+  }
+  .skill.is-on .stage {
+    z-index: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .skill:not(.is-on) .work.is-on .work__art {
+    opacity: 0;
+    transition: opacity 0s var(--dur-3);
+  }
+  .skill:not(.is-on) :is(.stage__desc, figcaption, .reel, .stage__tools) {
+    opacity: 0;
+    transition: opacity 60ms linear;
+  }
+  .skill.is-on :is(.stage__desc, .reel, .stage__tools) {
+    transition: opacity var(--dur-2) var(--ease-out) 60ms;
+  }
+  .skill.is-on .skill__name {
+    color: var(--ink);
+  }
+  .skill.is-on .skill__arrow {
+    color: var(--ink);
+  }
+}
+.work__art {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--edge-strong);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.work__art img,
+.reel__pick img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+/* Work without a picture shows its name instead. */
+.work__name {
+  place-self: center;
+  font: 900 clamp(40px, 6vw, 84px) / 1 var(--font-dot);
+  font-variation-settings: "ROND" 100;
+  color: var(--bright);
+}
+.work figcaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 24px;
+  align-items: start;
+  min-height: 72px;
+  margin-top: 16px;
+}
+.work__title {
+  font-weight: 600;
+  color: var(--bright);
+}
+.work__wip {
+  margin-left: 8px;
+  font: 400 12px/1 var(--font-mono);
+  color: var(--subtle);
+}
+.work__text {
+  grid-column: 1;
+  font-size: 15px;
+  color: var(--subtle);
+}
+.work__open {
+  grid-area: 1 / 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.reel {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.reel__pick {
+  display: grid;
+  width: 84px;
+  height: 52px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  opacity: 0.5;
+  transition: opacity var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+.reel__pick .work__name {
+  font-size: 13px;
+}
+.reel__pick:hover {
+  opacity: 0.85;
+}
+.reel__pick[aria-pressed="true"] {
+  border-color: var(--bright);
+  opacity: 1;
+}
+.stage__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--fg);
+}
+.stage__tools li {
+  display: flex;
+}
+.stage__tools .tech {
+  gap: 9px;
+}
+.stage__tools .tech__logo {
+  width: 25px;
+  height: 25px;
+  color: var(--bright);
+}
+
+@media (max-width: 860px) {
+  .proof__list {
+    min-height: 0;
+  }
+  .proof__pill {
+    display: none;
+  }
+  .skill__name {
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 18px;
+    font-size: clamp(19px, 5.4vw, 28px);
+  }
+  .skill.is-on .skill__name {
+    background: var(--bright);
+    color: var(--ink);
+  }
+  .skill.is-on .skill__arrow {
+    rotate: 90deg;
+    translate: none;
+    color: inherit;
+  }
+  .skill__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--dur-4) var(--ease-out), visibility 0s var(--dur-4);
+  }
+  .skill.is-on .skill__body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .stage {
+    position: static;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .stage__desc {
+    min-height: 0;
+    padding-top: 12px;
+  }
+  .stage__tools {
+    padding-bottom: 28px;
+  }
+  .work figcaption {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 4px;
+  }
+  .work__open {
+    grid-area: auto;
+    justify-self: start;
+    min-height: 40px;
+  }
+  .reel {
+    flex-wrap: wrap;
+  }
+  .reel__pick {
+    width: 72px;
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill__name:active {
+    scale: none;
+  }
+}

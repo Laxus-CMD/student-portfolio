@@ -197,92 +197,164 @@ const PROJECTS = [
   },
 ];
 
+/* `proof` is the work shown for each skill, best piece first. `in` is a project id
+   from PROJECTS, or a product id from laxus-data.js; its picture comes from there.
+   Only list work that really shows the skill. */
 const SKILLS = [
   {
     name: "Agentic Engineering",
     desc: "Directing AI agents through system design, scoped implementation, testing and code review.",
     tools: ["Claude", "Codex", "LAXUS CMD"],
     icon: "layers",
+    proof: [
+      { in: "laxed-space", text: "Architecture and decision records behind the agents' work." },
+      { in: "cmd", text: "Council runs Claude and Codex as one pipeline." },
+      { in: "lab", text: "Integration tests on a real database check what the agents build." },
+    ],
   },
   {
     name: "System & Database Architecture",
     desc: "Relational data models, constraints, migrations, API boundaries and access control.",
     tools: ["PostgreSQL", "SQL", "Express", "Fastify"],
     icon: "database",
+    proof: [
+      { in: "amarra", text: "Tamper-evident Postgres: SHA-256 dataset hashes and append-only audit logs." },
+      { in: "eisss-crm", text: "Document approval kept separate from posting, with finance data limited by role." },
+      { in: "laxed-space", text: "Role-based access control enforced on the server." },
+      { in: "lab", text: "Database triggers keep saved revisions immutable." },
+    ],
   },
   {
     name: "Back-End Engineering",
     desc: "Stateless services, careful money math, auditable data and tests that pin numbers down.",
     tools: ["Next.js", "Neon Postgres", "Vitest"],
     icon: "database",
+    proof: [
+      { in: "eisss-crm", text: "Tax and journals calculated on the server in whole centavos." },
+      { in: "amarra", text: "A costing engine in integer cents, checked by golden-number tests." },
+      { in: "laxed-space", text: "Account sync that recovers interrupted saves and skips delayed requests." },
+    ],
   },
   {
     name: "Frontend Development",
     desc: "Offline-first, keyboard-friendly React apps.",
     tools: ["React", "Tailwind CSS", "Zustand", "Vite"],
     icon: "layers",
+    proof: [
+      { in: "eisss-website", text: "A technology showroom with category filters and search." },
+      { in: "laxed-space", text: "Three views of one task list: Classic, Flow and Workload." },
+      { in: "eisss-crm", text: "A read-only demo where reviewers switch roles and inspect the workflow." },
+      { in: "hinigram", text: "A live dashboard with seat-level alerts and an event log." },
+    ],
   },
   {
     name: "Embedded & Signal Processing",
     desc: "Sensing prototypes from ESP32 hardware to filtered signals.",
     tools: ["ESP32", "WiFi CSI", "Hampel", "FastICA", "Butterworth"],
     icon: "chip",
+    proof: [
+      { in: "hinigram", text: "Breathing read from WiFi signals on 4 ESP32 nodes, for up to 3 people at once." },
+    ],
   },
   {
     name: "Programming Languages",
     desc: "Comfortable across typed, scripting and systems languages.",
     tools: ["Python", "Java", "JavaScript", "TypeScript", "C++", "HTML", "CSS"],
     icon: "code",
+    proof: [
+      { in: "hinigram", text: "A Python signal pipeline." },
+      { in: "amarra", text: "A TypeScript costing engine." },
+      { in: "laxed-space", text: "TypeScript on both the React and Express sides." },
+      { in: "eisss-crm", text: "TypeScript with PostgreSQL." },
+      { in: "eisss-website", text: "HTML, CSS and JavaScript." },
+      { in: "cmd", text: "PowerShell 7 and TypeScript." },
+    ],
   },
   {
     name: "CI/CD & Deployment",
     desc: "Automated lint, test and build pipelines with continuous deploys.",
     tools: ["GitHub Actions", "Vercel"],
     icon: "deploy",
+    proof: [
+      { in: "laxed-space", text: "GitHub Actions checks each change. Live at laxed.space." },
+      { in: "eisss-website", text: "Live on GitHub Pages." },
+    ],
   },
   {
     name: "Design & Presentation",
     desc: "Turning data and workflows into clear decks and dashboards.",
     tools: ["Notion", "Figma", "Canva", "TinkerCAD", "Fusion 360"],
     icon: "pen",
+    proof: [
+      { in: "pcpug-forum", text: "Philippine energy data turned into dashboards for the 30th PCPUG forum." },
+      { in: "notion-relaunch", text: "Four company workflows mapped into Notion and presented company-wide." },
+    ],
   },
 ];
 
+/* Each entry is a chapter, shown in this order. `headline` is the line people should
+   remember. With an `image` it becomes a large card; `photo: true` lets a real
+   photograph fill the card. Without one it is set in type alone. `figure` adds a
+   giant dot-matrix number, and `project` links to a case study in PROJECTS. */
 const EXPERIENCE = [
   {
+    headline: "Building software for EISSSI.",
     role: "Engineering Learnership · Back-End & Web Apps",
-    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna &",
-    date: "November 2026 — Now",
+    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna",
+    date: "Nov 2026 — Now",
     current: true,
-    note: "Back-end and full-stack TypeScript (Next.js, Postgres) Integrated SaaS Softwares and the company website.",
+    note: "Back-end and full-stack TypeScript (Next.js, Postgres) for integrated SaaS software and the company website.",
+    image: "assets/projects/images/eisss-crm.jpg",
+    alt: "The EISSS CRM demo dashboard.",
+    project: "eisss-crm",
   },
   {
+    figure: "3rd",
+    headline: "of 18 international teams.",
+    role: "3rd Place · LaSalle Port Innovation 2026",
+    org: "International Hackathon — TISUR Industry Challenge",
+    date: "Nov 2026",
+    note: "Amarra, a port labour audit that traced USD 9,595 in shift wages.",
+    image: "assets/projects/images/amarra.jpg",
+    alt: "The Amarra port labour cost dashboard.",
+    position: "right center",
+    project: "amarra",
+  },
+  {
+    headline: "Reading breath from WiFi.",
+    role: "Participant · PJDSC ’26",
+    org: "Public Health Analytics — Team Gengineers",
+    date: "Sep 2026",
+    note: "Hinigram, a prototype that follows the breathing of up to three people without touching them.",
+    image: "assets/projects/images/hinigram.jpg",
+    alt: "The Hinigram title screen: Hinigram reads breathing from Wi-Fi signals.",
+    position: "center",
+    project: "hinigram",
+  },
+  {
+    headline: "Presenting to a room of power-plant engineers.",
     role: "Engineering Cadetship · Presenter & Designer",
     org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
-    date: "June 2026 — Aug 2026",
-    note: "Cadetship Onboarding Program. Built and presented the Notion re-launch briefing and the 30th PCPUG Technical Forum deck.",
+    date: "Jun — Aug 2026",
+    note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion re-launch briefing.",
+    image: "assets/projects/images/pcpug-forum.jpg",
+    alt: "The EISSS presentation on a large screen in front of a seated audience.",
+    photo: true,
+    project: "pcpug-forum",
   },
   {
+    headline: "Idaho and Detroit.",
+    role: "Invited Guest · Nuclear Engineering Symposium",
+    org: "Curtiss-Wright · Idaho, USA | SAS Global & Airflow Sciences · Detroit, USA",
+    date: "Jun 2026 · 3 days",
+    note: "Joined site visits with Airflow Sciences and SAS Global and helped prepare EISSSI’s presentation on the Philippine energy industry.",
+  },
+  {
+    headline: "Two US business trips.",
     role: "Intern · US Business Trips",
     org: "EISSSI with Curtiss-Wright & Airflow Sciences",
     date: "Jan 2025 · Jun 2026",
     note: "Recorded meeting minutes and handled flights, accommodation and transport for the delegation.",
-  },
-  {
-    role: "Invited Guest · Nuclear Engineering Symposium",
-    org: "Curtiss-Wright · Idaho, USA | SAS Global & Airflow Sciences · Detroit, USA",
-    date: "3-day symposium",
-    note: "Joined site visits with Airflow Sciences and SAS Global and helped prepare EISSSI’s presentation on the Philippine energy industry.",
-  },
-  {
-    role: "3rd Place · LaSalle Port Innovation 2026",
-    org: "International Hackathon — TISUR Industry Challenge",
-    date: "Nov 2026",
-  },
-  {
-    role: "Participant · PJDSC ’26",
-    org: "Public Health Analytics — Team Gengineers",
-    date: "2026",
   },
 ];
 
@@ -391,7 +463,7 @@ function projectCard(p, i) {
       <h3>${esc(p.title)}</h3>
       <p class="project__sub">${esc(p.subtitle)}</p>
       <p class="project__caption">${esc(p.caption)}</p>
-      <p class="project__tags">${p.tags.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+      <p class="project__tags">${p.tags.slice(0, 4).map(LxsTech.tag).join("")}</p>
       <span class="project__cta" aria-hidden="true">Read case study <i>↗</i></span>
     </div>
   </article>`;
@@ -468,7 +540,7 @@ function openProject(id) {
     <div class="outcomes">${p.outcomes
       .map((o) => `<div class="outcome"><strong class="${isFigure(o.value) ? "dot-figure dot-figure--sm" : ""}">${esc(o.value)}</strong><span>${esc(o.label)}</span></div>`)
       .join("")}</div>
-    <p class="project__tags project__tags--all">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
+    <p class="project__tags project__tags--all">${p.tags.map(LxsTech.tag).join("")}</p>
     ${p.links.length ? `<div class="actions">${p.links.map((l) => `<a class="btn ${l === p.links[0] ? "btn--primary" : ""}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}`;
   const modal = $("#project-modal");
   modal.showModal();
@@ -484,30 +556,11 @@ $("#projects").addEventListener("click", (e) => {
    Experience and capabilities
    ========================================================================== */
 function renderExperience() {
-  $("#timeline").innerHTML = EXPERIENCE.map(
-    (e) => `<li class="timeline__item${e.current ? " is-current" : ""}">
-      <span class="timeline__node" aria-hidden="true"></span>
-      <div>
-        <p class="timeline__role">${esc(e.role)}${e.current ? ' <span class="pill"><i class="live-dot"></i>Now</span>' : ""}</p>
-        <p class="timeline__org">${esc(e.org)}</p>
-        ${e.note ? `<p class="timeline__note">${esc(e.note)}</p>` : ""}
-      </div>
-      <span class="timeline__date">${esc(e.date)}</span>
-    </li>`,
-  ).join("");
+  window.LxsJourney?.mount($("#journey"), EXPERIENCE, { projects: PROJECTS, onOpen: openProject });
 }
 
 function renderSkills() {
-  $("#skills-list").innerHTML = SKILLS.map(
-    (s, i) => `<li class="skill">
-      <span class="skill__index" aria-hidden="true">${pad2(i + 1)}</span>
-      <div>
-        <p class="skill__name">${esc(s.name)}</p>
-        <p class="skill__desc">${esc(s.desc)}</p>
-        <p class="chips">${s.tools.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
-      </div>
-    </li>`,
-  ).join("");
+  window.LxsProof?.mount($("#proof"), SKILLS, { projects: PROJECTS, products: window.LAXUS?.products ?? [], onOpen: openProject });
 }
 
 function renderFaq() {
@@ -607,11 +660,18 @@ function placeMarker(nav, marker, link) {
 
 const sections = $$("main > section, main > .intro > section");
 const mast = $(".mast");
-function updateNav() {
+function updateNav(force = false) {
   let current = null;
   for (const section of sections) if (section.getBoundingClientRect().top <= innerHeight * 0.4) current = section;
   if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
   const id = current && current.id !== "overview" ? current.id : null;
+  // The launch stays put while the profile slides over it, so the profile's edge is what counts.
+  const cover = $("#profile").getBoundingClientRect().top;
+  const over = cover > 72 ? "launch" : "page";
+  if (mast.dataset.over !== over) mast.dataset.over = over;
+  document.body.classList.toggle("is-past-launch", cover < innerHeight * 0.5);
+  if (!force && navAt === id) return; // everything is measured above and written below, once per section
+  navAt = id;
   for (const [navSel, markSel] of [[".nav", ".nav__marker"], [".dock", ".dock__marker"]]) {
     const nav = $(navSel);
     let active = null;
@@ -624,18 +684,15 @@ function updateNav() {
     });
     placeMarker(nav, $(markSel, nav), active);
   }
-  // The launch stays put while the profile slides over it, so the profile's edge is what counts.
-  const cover = $("#profile").getBoundingClientRect().top;
-  mast.dataset.over = cover > 72 ? "launch" : "page";
-  document.body.classList.toggle("is-past-launch", cover < innerHeight * 0.5);
 }
 let navFrame = 0;
+let navAt; // the section the menus show now
 const queueNav = () => {
   if (!navFrame) navFrame = requestAnimationFrame(() => ((navFrame = 0), updateNav()));
 };
 addEventListener("scroll", queueNav, { passive: true });
 addEventListener("resize", () => {
-  queueNav();
+  updateNav(true);
   $$(".segmented").forEach(moveThumb);
 });
 
@@ -759,9 +816,14 @@ function showRingProject(p, i, total) {
   $("[data-ring-kind]").textContent = p.category === "experiment" ? "Experiment" : "Case study";
   $("[data-ring-year]").textContent = p.year;
   $("[data-ring-sub]").textContent = p.subtitle;
+  $("[data-ring-tech]").innerHTML = p.tags
+    .filter(LxsTech.has)
+    .map((t) => `<li class="tech" title="${esc(t)}">${LxsTech.icon(t)}<span class="ring__tech-name">${esc(t)}</span></li>`)
+    .join("");
   const title = $("[data-ring-title]");
   delete title.dataset.scrambleReady;
   title.textContent = p.title;
+  title.style.setProperty("--chars", p.title.length);
   scramble(title, { step: 18 });
   pip?.announce(p);
 }
@@ -777,7 +839,7 @@ renderFaq();
 $("#year").textContent = new Date().getFullYear();
 observeReveals();
 $$(".segmented").forEach(moveThumb);
-updateNav();
+updateNav(true);
 
 // The launch screen: the field, the signature decoding, and the action holding focus.
 const launch = $("#overview");
@@ -790,9 +852,12 @@ const fieldCtl = window.LxsField?.mount(launch);
 {
   let frame = 0;
   let covered = false;
+  let was = -1;
   const update = () => {
     frame = 0;
     const p = Math.min(1, Math.max(0, scrollY / Math.max(1, launch.offsetHeight)));
+    if (p === was) return;
+    was = p;
     launch.style.setProperty("--p", p.toFixed(4));
     const now = p > 0.995;
     if (now !== covered) {
@@ -820,7 +885,7 @@ $$(".launch [data-scramble]").forEach((el, i) => scramble(el, { delay: 380 + i *
 if (!location.hash) $("[data-launch-action]").focus({ preventScroll: true });
 document.fonts?.ready.then(() => {
   $$(".segmented").forEach(moveThumb);
-  updateNav();
+  updateNav(true);
 });
 
 /* LAXUS product showcases open the same case studies as the work section. */

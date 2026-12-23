@@ -10,6 +10,21 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 - The palette, typography, spacing scale and responsive layouts live in `styles.css`. It follows the LXS design system: black canvas, hairline edges, white as the only accent, Geist / Geist Mono / Doto (fonts in `assets/fonts/`, SIL OFL).
 - The launch screen is the LXS ASCII field: a WebGL2 shader in `field.js` that forms the artwork in `assets/lxs/figure.js` out of characters and ripples under the pointer. Without WebGL2 it falls back to a still dot grid; with reduced motion it draws one still frame.
 
+## Experience and capabilities
+
+Both are drawn from the arrays in `script.js`.
+
+- **Experience** (`journey.js`, `journey.css`): each `EXPERIENCE` entry is a chapter with a `headline`. Entries with an `image` become large cards that stack on scroll; the rest are set in type.
+- **Capabilities** (`capabilities.js`, `capabilities.css`): each `SKILLS` entry lists the work that shows it in `proof`, best piece first. Pictures come from the project or LAXUS product.
+
+## Education
+
+The campus opens on the courtyard, and a switch wipes to the other photos behind a band of ASCII (`education.js`, `education.css`). Markup is in `index.html`; photos are in `assets/education/`. Faces of other people are already blurred in those files, so keep the originals out of the repository.
+
+## Technology logos
+
+`tech.js` holds the logos for the tools and languages named on the site, from [Simple Icons](https://simpleicons.org/) (CC0; the marks belong to their owners). A logo appears wherever its name is listed in `tags`, `tools` or `stack`. To add one, put its path and name in `tech.js`; names without a logo show as plain text.
+
 ## Deployment
 
 GitHub Pages serves the root of the main branch. [Open the portfolio](https://laxus-cmd.github.io/student-portfolio/).

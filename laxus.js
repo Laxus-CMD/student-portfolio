@@ -19,6 +19,8 @@
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  /** A technology by name, with its logo where there is one (tech.js). */
+  const tech = (s) => window.LxsTech?.tag(s) ?? `<span>${esc(s)}</span>`;
   const pad2 = (n) => String(n).padStart(2, "0");
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
   const agents = L.generations.flatMap((g) => g.agents.map((a) => ({ ...a, gen: g.id })));
@@ -329,7 +331,7 @@
               <p class="lx-product__summary">${esc(p.summary)}</p>
               <ul class="lx-product__points">${p.points.map((t, j) => `<li><span aria-hidden="true">${pad2(j + 1)}</span>${esc(t)}</li>`).join("")}</ul>
               <div class="lx-product__side">
-                <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
+                <div class="chips">${p.stack.map(tech).join("")}</div>
                 ${p.link ? `<a class="launch-action launch-action--inline" href="${esc(p.link.href)}" target="_blank" rel="noopener"><span class="launch-bracket" aria-hidden="true">[</span><span class="launch-label">${esc(p.link.label)}</span><span class="launch-bracket" aria-hidden="true">]</span></a>` : ""}
                 ${p.project ? `<button class="text-link lx-case" type="button" data-lx-case="${esc(p.project)}">Read the case study <span aria-hidden="true">↗</span></button>` : ""}
               </div>
@@ -740,7 +742,7 @@
       </header>
       <div class="lx-method__intro" data-reveal>
         <p class="lx-method__lead">${esc(m.lead)}</p>
-        <dl class="pf-spec">${m.tools.map((t) => `<div><dt>${esc(t.name)}</dt><dd>${esc(t.use)}</dd></div>`).join("")}</dl>
+        <dl class="pf-spec">${m.tools.map((t) => `<div><dt>${tech(t.name)}</dt><dd>${esc(t.use)}</dd></div>`).join("")}</dl>
       </div>
       <ol class="lx-method">${m.steps
         .map(

@@ -83,10 +83,24 @@
       if (art.textContent !== text) art.textContent = text;
     };
 
+    // Measured when it changes, not on every frame.
+    let width = floor.clientWidth || 1;
+    new ResizeObserver(([e]) => (width = e.contentRect.width || 1)).observe(floor);
+    let raf = 0;
+    let visible = false;
+    const wake = () => {
+      if (!raf && visible) raf = requestAnimationFrame(loop);
+    };
+    // Pengwy only moves while someone can see it.
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      wake();
+    }).observe(floor);
+
     const loop = (now) => {
+      raf = 0;
       const dt = Math.min(0.05, (now - lastT) / 1000);
       lastT = now;
-      const width = floor.clientWidth || 1;
       const still = reduce.matches;
 
       if (!still && Math.abs(spin) > 2.4) {
@@ -125,12 +139,12 @@
       draw(name);
       pip.style.setProperty("--x", `${(x * 100).toFixed(2)}%`);
       pip.dataset.mode = mode;
-      trail.textContent = mode === "slide" ? (left ? "  ~~~" : "~~~  ") : "";
+      const trace = mode === "slide" ? (left ? "  ~~~" : "~~~  ") : "";
+      if (trail.textContent !== trace) trail.textContent = trace;
       trail.dataset.side = left ? "right" : "left";
-      requestAnimationFrame(loop);
+      wake();
     };
     draw("stand");
-    requestAnimationFrame(loop);
 
     pip.querySelector(".pip__body").addEventListener("click", () => {
       waveUntil = performance.now() + 1400;
