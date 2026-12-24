@@ -49,6 +49,66 @@ const PROJECTS = [
     tags: ["TypeScript", "PostgreSQL"], links: []
   },
   {
+    id: "laxus-studio",
+    caption: "A workspace that takes an engineering project from concept to validated prototype, with must-have requirements checked against tests.",
+    imagePosition: "left top",
+    image: "assets/projects/images/laxus-studio.png",
+    title: "LAXUS Studio",
+    subtitle: "Collaborative Engineering Workspace",
+    category: "case-study",
+    role: "Creator & Sole Developer",
+    year: "In development",
+    context: "Part of the LAXUS product line",
+    team: "Solo",
+    summary:
+      "Diagrams, calculations, requirements, reviews and test results sit in one project record, so a team can see what still has to be proven before moving on.",
+    tags: ["React 19", "TypeScript", "React Flow", "Node.js", "Neon Postgres"],
+    problem:
+      "Engineering teams often keep requirements, diagrams and test results in separate files. It becomes hard to tell whether a design still meets its requirements, or whether it is ready for the next stage.",
+    process: [
+      "Built a system canvas, an engineering notebook with live calculations and a research library around a shared project record.",
+      "Let teams link each requirement to its design blocks and tests. Each test run updates the verification status of the requirements it covers.",
+      "Made stage gates check the record. The app will not advance a project past Prototype until every must-have requirement has a linked test.",
+      "Wrote a rule-based risk engine that names the evidence and next action for each risk, and a report builder that works from live project data.",
+      "Added version checks to online saves, so a second device cannot silently overwrite newer work.",
+    ],
+    outcomes: [
+      { value: "7 stages", label: "from concept to release, with exit checks between them" },
+      { value: "Traceable", label: "requirements linked to designs and tests" },
+    ],
+    links: [],
+  },
+  {
+    id: "laxus-lab",
+    caption: "Version control for physical builds: what changed, what went into each one and how it tested.",
+    imagePosition: "left top",
+    image: "assets/projects/images/laxus-lab.png",
+    title: "LAXUS Lab",
+    subtitle: "Version Control for Physical Builds",
+    category: "case-study",
+    role: "Creator & Sole Developer",
+    year: "In development",
+    context: "Part of the LAXUS product line",
+    team: "Solo",
+    summary:
+      "Each revision keeps the CAD and PCB files, firmware files or commit, and print settings behind a build together with its print and test results.",
+    tags: ["React 19", "TypeScript", "Fastify", "PostgreSQL", "S3"],
+    problem:
+      "A physical prototype depends on CAD files, board files, firmware and print settings that change separately. Weeks later, it is hard to say exactly which versions went into the part that worked.",
+    process: [
+      "Modelled each revision as a fixed snapshot of files and build settings. PostgreSQL triggers reject later changes to it.",
+      "Let revisions branch, and compare any two to see which files were added, removed or replaced. Files are checked by SHA-256 hash, so uploading an identical file again at the same path does not count as a change.",
+      "Logged print and test results against the revision they came from, and let the team mark one revision as the recommended build.",
+      "Checked permissions on the server for revisions, files, previews and exports.",
+      "Wrote integration tests for permissions, uploads, concurrency and persistence that run on a real PostgreSQL database.",
+    ],
+    outcomes: [
+      { value: "Immutable", label: "revisions, enforced by the database" },
+      { value: "One ZIP", label: "exports a revision's original files with a manifest" },
+    ],
+    links: [],
+  },
+  {
     id: "amarra",
     caption: "A port labour audit that traced $9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
     image: "assets/projects/images/amarra.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
@@ -447,7 +507,7 @@ function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
 /* ==========================================================================
    Projects
    ========================================================================== */
-const FEATURED = ["college-hub", "eisss-crm"];
+const FEATURED = ["college-hub", "eisss-crm", "laxus-studio", "laxus-lab"];
 let currentFilter = "all";
 
 function projectCard(p, i) {

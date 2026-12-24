@@ -74,6 +74,7 @@ window.LAXUS = {
       ],
       stack: ["React 19", "TypeScript", "React Flow", "Node.js"],
       media: { type: "image", src: "assets/projects/images/laxus-studio.png", position: "left top", alt: "The LAXUS Studio demo portfolio: active projects, open deliverables, a stage pipeline and project cards with their progress." },
+      project: "laxus-studio",
     },
     {
       code: "LXS-P-005",
@@ -91,6 +92,7 @@ window.LAXUS = {
       ],
       stack: ["React 19", "TypeScript", "Fastify", "PostgreSQL", "S3"],
       media: { type: "image", src: "assets/projects/images/laxus-lab.png", position: "left top", alt: "A LAXUS Lab demo project: a revision tree for a printed pegboard shelf, its recommended build and the files that changed." },
+      project: "laxus-lab",
     },
   ],
 
