@@ -109,6 +109,36 @@ const PROJECTS = [
     links: [],
   },
   {
+    id: "laxus-ai",
+    caption: "A private AI assistant that runs on one PC, remembers what you approve and quotes its sources.",
+    imagePosition: "center",
+    image: "assets/projects/images/laxus-ai.png",
+    title: "LAXUS AI",
+    subtitle: "Local AI Assistant & Research",
+    category: "case-study",
+    role: "Creator & Sole Developer",
+    year: "In development",
+    context: "Part of the LAXUS product line",
+    team: "Solo",
+    summary:
+      "An open-weight language model, a memory, a document library and a set of tools behind one chat page, all running offline on a home graphics card.",
+    tags: ["Python", "PyTorch", "Transformers", "SQLite", "JavaScript"],
+    problem:
+      "Most AI assistants run on someone else's servers, and it is hard to see what they remember or where an answer came from. I wanted one I could run, inspect and measure myself.",
+    process: [
+      "Built autograd, a tokenizer and a small GPT from scratch first, then trained a 5.2 million parameter model to learn how the parts work.",
+      "Set up a local runtime around an open 2B model. It works offline on an 8 GB graphics card, and a model can be swapped or rolled back.",
+      "Made memory wait for approval. Nothing is remembered until the owner accepts it, and it can be listed or forgotten later.",
+      "Added a library with keyword and vector search, so answers can point to the source they came from.",
+      "Fine-tuned with LoRA and set the tests before reading the results. The original model still answers in chat until a trained one proves better.",
+    ],
+    outcomes: [
+      { value: "Offline", label: "the model, memory and library stay on one PC" },
+      { value: "5.2M", label: "parameters in a GPT written and trained from scratch" },
+    ],
+    links: [],
+  },
+  {
     id: "amarra",
     caption: "A port labour audit that traced $9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
     image: "assets/projects/images/amarra.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
