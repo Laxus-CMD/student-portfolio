@@ -3,13 +3,12 @@
    ========================================================================== */
 .edu {
   position: relative;
-  margin-top: clamp(56px, 7vw, 104px);
+  margin-top: clamp(32px, 4vw, 56px);
 }
 .edu-scene {
   position: relative;
-  height: 92vh;
-  height: 92svh;
-  min-height: 560px;
+  height: clamp(440px, 64vh, 680px);
+  height: clamp(440px, 64svh, 680px);
 }
 .edu-stage {
   position: relative;
@@ -66,20 +65,20 @@
   z-index: 3;
   inset: 0;
   background:
-    linear-gradient(#000, rgb(0 0 0 / 0.55) 22%, transparent 48%),
+    linear-gradient(#000, rgb(0 0 0 / 0.62) 30%, rgb(0 0 0 / 0.3) 60%, transparent 80%),
     linear-gradient(transparent 80%, #000);
   pointer-events: none;
 }
 .edu-copy {
   position: absolute;
   z-index: 4;
-  inset: calc(var(--mast-h) + clamp(20px, 5svh, 56px)) 0 auto;
+  inset: clamp(24px, 6svh, 64px) 0 auto;
 }
 /* The switch: courtyard, dusk, night. */
 .edu-picks {
   position: absolute;
   z-index: 4;
-  inset: auto 0 clamp(28px, 5svh, 48px);
+  inset: auto 0 32px;
 }
 .edu-picks .segmented {
   background: rgb(12 12 13 / 0.8);
@@ -88,14 +87,13 @@
   color: var(--fg);
 }
 .edu-title {
-  font-size: clamp(42px, min(7.4vw, 13svh), 116px);
+  font-size: clamp(34px, min(5vw, 9svh), 76px);
   line-height: 0.95;
   letter-spacing: -0.055em;
   text-wrap: balance;
 }
 .edu-copy .edu-title {
-  max-width: 11ch;
-  margin-top: 18px;
+  max-width: 13ch;
 }
 .edu-school {
   margin-top: 20px;
@@ -116,7 +114,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
-  padding-top: clamp(40px, 5vw, 72px);
+  padding-top: clamp(32px, 4vw, 56px);
 }
 .edu-grad__copy {
   grid-area: 1 / 1 / 2 / 6;
@@ -128,32 +126,24 @@
 }
 .edu-grad img {
   height: auto;
-  border-radius: 24px;
+  border-radius: 12px;
 }
 .edu-grad__portrait {
-  grid-area: 1 / 5 / 2 / 13;
+  grid-area: 1 / 6 / 2 / 13;
   width: 100%;
   aspect-ratio: 5 / 4;
   object-fit: cover;
-  object-position: 58% 50%;
+  object-position: 58% 40%;
 }
 .edu-grad__caps {
   z-index: 1;
   grid-area: 1 / 1 / 2 / 6;
-  width: 100%;
-  margin-bottom: clamp(24px, 4vw, 56px);
-  box-shadow: 0 0 0 10px #000;
+  width: calc(100% - 24px);
 }
 
 @media (max-width: 860px) {
   .edu-scene {
-    height: 82svh;
-  }
-  .edu-picks .segmented > button {
-    height: 40px;
-  }
-  .edu-picks .segmented__thumb {
-    height: 40px;
+    height: clamp(420px, 64svh, 560px);
   }
   .edu-frame--dusk img {
     object-position: 78% 100%;
@@ -173,6 +163,8 @@
   }
   .edu-grad__caps {
     grid-area: 3 / 1 / 4 / 11;
+    width: 100%;
     margin: -40px 0 0;
+    box-shadow: 0 0 0 8px #000;
   }
 }

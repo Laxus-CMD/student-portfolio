@@ -1,7 +1,7 @@
 /* ==========================================================================
    Experience, as a timeline: newest first, one marker per entry. A clock marks
    the current role and a check a finished one. The pictures beside it come from
-   the same entries. Everything comes from EXPERIENCE in script.js.
+   the same entries. Everything comes from EXPERIENCE in content.js.
    ========================================================================== */
 (() => {
   "use strict";

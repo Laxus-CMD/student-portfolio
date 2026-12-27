@@ -67,7 +67,12 @@
           const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
           const [px, py] = parsePosition(position);
           const ox = (W - dw) * px, oy = (H - dh) * py;
-          sx.drawImage(img, (ox / W) * cols, (oy / H) * rows, (dw / W) * cols, (dh / H) * rows);
+          // Shrinking a full screenshot is the slow part, so the browser does it aside where it can.
+          const small = await window
+            .createImageBitmap?.(img, Math.round(-ox / scale), Math.round(-oy / scale), Math.round(W / scale), Math.round(H / scale), { resizeWidth: cols, resizeHeight: rows, resizeQuality: "medium" })
+            .catch(() => null);
+          if (small) sx.drawImage(small, 0, 0);
+          else sx.drawImage(img, (ox / W) * cols, (oy / H) * rows, (dw / W) * cols, (dh / H) * rows);
           const data = sx.getImageData(0, 0, cols, rows).data;
           // Stretch the contrast so every screenshot uses the whole ramp.
           let lo = 1, hi = 0;
@@ -138,7 +143,7 @@
 
   /**
    * Mounts the ring in `root`. Returns { setProjects, next, prev, current }.
-   * hooks.onOpen(project) opens a case study, hooks.onChange(project, index, total)
+   * hooks.onOpen(project) opens a case study, hooks.onChange(project, index, total, byItself)
    * follows the card in the middle, hooks.onSpin(velocity) reports how fast it turns.
    */
   function mount(root, projects, hooks = {}) {
@@ -196,6 +201,7 @@
     let lastInput = performance.now() - 10000;
     let drift = 0; // the carousel's own slow turn, in cards a second
     const DRIFT = 0.13;
+    let auto = true; // false once the visitor pauses it
     let raf = 0;
     let visible = true;
     let dirty = true;
@@ -259,7 +265,8 @@
       const idx = mod(base, list.length);
       if (idx !== shownIndex) {
         shownIndex = idx;
-        hooks.onChange?.(list[idx], idx, list.length);
+        // The last argument says whether the ring turned by itself.
+        hooks.onChange?.(list[idx], idx, list.length, !dragging && target === null && Math.abs(velocity) <= 0.05);
       }
     };
 
@@ -290,10 +297,10 @@
             velocity *= Math.exp(-dt * 2.6);
             moving = true;
             if (Math.abs(velocity) < 1.1) target = Math.round(offset + velocity * 0.25);
-          } else if (!still && (drift > 0.004 || (!hovering && now - lastInput > 1800))) {
+          } else if (!still && (drift > 0.004 || (auto && !hovering && now - lastInput > 1800))) {
             // By default the ring turns slowly by itself, like a carousel. It
             // eases to a stop under the pointer and picks up again after input.
-            const want = !hovering && now - lastInput > 1800 ? DRIFT : 0;
+            const want = auto && !hovering && now - lastInput > 1800 ? DRIFT : 0;
             drift += (want - drift) * (1 - Math.exp(-dt * 1.6));
             if (want === 0 && drift < 0.02) {
               drift = 0;
@@ -310,7 +317,7 @@
           layout();
           dirty = false;
         }
-        if ((moving || !still) && visible && !document.hidden) raf = requestAnimationFrame(tick);
+        if ((moving || (auto && !still)) && visible && !document.hidden) raf = requestAnimationFrame(tick);
       };
     })();
     const wake = () => {
@@ -356,7 +363,7 @@
       dragging = false;
       stage.classList.remove("is-dragging");
       if (performance.now() - lastT > 90) velocity = 0;
-      if (moved < 6) {
+      if (moved < 6 && e.type === "pointerup") {
         // A click: the middle card opens, any other card turns to the middle.
         const hit = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList?.contains("slot__card"));
         const s = hit && slots.find((x) => x.card === hit);
@@ -364,7 +371,7 @@
           if (s.abs === Math.round(offset)) hooks.onOpen?.(list[mod(s.abs, list.length)]);
           else target = s.abs;
         }
-      } else if (Math.abs(velocity) < 1.1) target = Math.round(offset);
+      } else if (e.type === "pointercancel" || Math.abs(velocity) < 1.1) target = Math.round(offset);
       touch();
     };
     stage.addEventListener("pointerup", release);
@@ -439,6 +446,11 @@
         root.classList.add("is-reloading");
         setTimeout(() => root.classList.remove("is-reloading"), 420);
         touch();
+      },
+      /** Stops or restarts the ring's own slow turn. */
+      setAuto(on) {
+        auto = on;
+        wake();
       },
       refresh() {
         measure();

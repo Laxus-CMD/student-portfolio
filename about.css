@@ -1,0 +1,65 @@
+/* ==========================================================================
+   About: who, and a spec block between two corner marks
+   ========================================================================== */
+.pf-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: start;
+  gap: 40px clamp(40px, 7vw, 112px);
+}
+.pf-about {
+  display: grid;
+  gap: 22px;
+}
+.pf-lead {
+  max-width: 46ch;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.42;
+  letter-spacing: -0.022em;
+  color: var(--fg);
+}
+.pf-lead--soft {
+  color: var(--muted);
+}
+/* The card: a spec block between two corner marks, like the Latin entry. */
+.pf-card {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  font-family: var(--font-mono);
+}
+.pf-spec {
+  display: grid;
+  margin: 0;
+}
+.pf-spec > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.pf-spec dt {
+  color: var(--faint);
+}
+.pf-spec dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--fg);
+}
+.pf-clock {
+  display: grid;
+  gap: 12px;
+}
+.pf-clock .dot-figure {
+  font-size: clamp(40px, 4.2vw, 58px);
+}
+
+@media (max-width: 860px) {
+  .pf-body {
+    grid-template-columns: 1fr;
+  }
+}

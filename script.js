@@ -1,477 +1,4 @@
 /* ==========================================================================
-   Portfolio content — edit these arrays to update the site.
-   ========================================================================== */
-const CONTACT_EMAIL = "Leoandrei0222@gmail.com";
-
-const PROJECTS = [
-  {
-    id: "college-hub",
-    caption: "A workspace for DLSU students to plan the week around classes, Canvas deadlines and study time.",
-    imagePosition: "left top",
-    image: "assets/projects/images/college-hub.png", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
-    title: "Laxed Space",
-    subtitle: "College Hub · Student Academic Dashboard",
-    category: "case-study",
-    role: "Creator & Sole Developer",
-    year: "Oct 2026 — Now",
-    context: "Personal project for DLSU students",
-    team: "Solo",
-    summary:
-      "DLSU students can import Canvas deadlines, plan around classes and exams, and see which courses need the most study time.",
-    tags: ["React 19", "TypeScript", "Zustand", "Express", "PostgreSQL", "Vitest"],
-    problem:
-      "A deadline list tells students what is due, but planning a week also means finding time between classes and deciding which assignments to start first.",
-    process: [
-      "Connected Canvas calendar imports to the academic calendar so students can see classes, exams and deadlines together.",
-      "Built three views of the same tasks. Classic groups work by urgency, Flow tracks progress on a board, and Workload shows open tasks and estimated hours by day and course.",
-      "Linked tasks to Pomodoro sessions in Focus Space and built a what-if grade calculator for planning the rest of the term.",
-      "Added account sync and recovery for interrupted saves. The server tracks save order per tab so a delayed request can be recognized and skipped.",
-    ],
-    outcomes: [
-      { value: "3 views", label: "of one task list" },
-      { value: "Cross-device", label: "sync for signed-in students" },
-    ],
-    links: [
-      { label: "Open College Hub", href: "https://laxed.space/" },
-      { label: "Source on GitHub", href: "https://github.com/Laxus-CMD/Laxed-College-Hub" },
-    ],
-  },
-  {
-    image: "assets/projects/images/eisss-crm.jpg",
-    id: "eisss-crm", title: "EISSS CRM", subtitle: "CRM & accounting redesign",
-    role: "CRM redesign", year: "In development", category: "case-study",
-    context: "Energy Integrated Systems and Support Services Inc.",
-    caption: "An account workspace that connects sales activity, invoices and outstanding balances.",
-    summary: "A read-only demo brings sales and finance into one customer record using synthetic data.",
-    problem: "Sales and finance need to follow the same account while keeping financial information within the right roles.",
-    process: ["Grouped deals and activities around the customer account. Receivables appear alongside them for people with permission to read them.", "Separated document approval from posting and calculated tax and journals on the server using whole centavos.", "Built a read-only demo with invented records so reviewers can switch roles and inspect the workflow."],
-    outcomes: [{value:"Customer 360", label:"deals, activities and receivables in one view"}, {value:"Read-only demo", label:"synthetic data throughout"}],
-    tags: ["TypeScript", "PostgreSQL"], links: []
-  },
-  {
-    id: "laxus-studio",
-    caption: "A workspace that takes an engineering project from concept to validated prototype, with must-have requirements checked against tests.",
-    imagePosition: "left top",
-    image: "assets/projects/images/laxus-studio.png",
-    title: "LAXUS Studio",
-    subtitle: "Collaborative Engineering Workspace",
-    category: "case-study",
-    role: "Creator & Sole Developer",
-    year: "In development",
-    context: "Part of the LAXUS product line",
-    team: "Solo",
-    summary:
-      "Diagrams, calculations, requirements, reviews and test results sit in one project record, so a team can see what still has to be proven before moving on.",
-    tags: ["React 19", "TypeScript", "React Flow", "Node.js", "Neon Postgres"],
-    problem:
-      "Engineering teams often keep requirements, diagrams and test results in separate files. It becomes hard to tell whether a design still meets its requirements, or whether it is ready for the next stage.",
-    process: [
-      "Built a system canvas, an engineering notebook with live calculations and a research library around a shared project record.",
-      "Let teams link each requirement to its design blocks and tests. Each test run updates the verification status of the requirements it covers.",
-      "Made stage gates check the record. The app will not advance a project past Prototype until every must-have requirement has a linked test.",
-      "Wrote a rule-based risk engine that names the evidence and next action for each risk, and a report builder that works from live project data.",
-      "Added version checks to online saves, so a second device cannot silently overwrite newer work.",
-    ],
-    outcomes: [
-      { value: "7 stages", label: "from concept to release, with exit checks between them" },
-      { value: "Traceable", label: "requirements linked to designs and tests" },
-    ],
-    links: [],
-  },
-  {
-    id: "laxus-lab",
-    caption: "Version control for physical builds: what changed, what went into each one and how it tested.",
-    imagePosition: "left top",
-    image: "assets/projects/images/laxus-lab.png",
-    title: "LAXUS Lab",
-    subtitle: "Version Control for Physical Builds",
-    category: "case-study",
-    role: "Creator & Sole Developer",
-    year: "In development",
-    context: "Part of the LAXUS product line",
-    team: "Solo",
-    summary:
-      "Each revision keeps the CAD and PCB files, firmware files or commit, and print settings behind a build together with its print and test results.",
-    tags: ["React 19", "TypeScript", "Fastify", "PostgreSQL", "S3"],
-    problem:
-      "A physical prototype depends on CAD files, board files, firmware and print settings that change separately. Weeks later, it is hard to say exactly which versions went into the part that worked.",
-    process: [
-      "Modelled each revision as a fixed snapshot of files and build settings. PostgreSQL triggers reject later changes to it.",
-      "Let revisions branch, and compare any two to see which files were added, removed or replaced. Files are checked by SHA-256 hash, so uploading an identical file again at the same path does not count as a change.",
-      "Logged print and test results against the revision they came from, and let the team mark one revision as the recommended build.",
-      "Checked permissions on the server for revisions, files, previews and exports.",
-      "Wrote integration tests for permissions, uploads, concurrency and persistence that run on a real PostgreSQL database.",
-    ],
-    outcomes: [
-      { value: "Immutable", label: "revisions, enforced by the database" },
-      { value: "One ZIP", label: "exports a revision's original files with a manifest" },
-    ],
-    links: [],
-  },
-  {
-    id: "laxus-ai",
-    caption: "A private AI assistant that runs on one PC, remembers what you approve and quotes its sources.",
-    imagePosition: "center",
-    image: "assets/projects/images/laxus-ai.png",
-    title: "LAXUS AI",
-    subtitle: "Local AI Assistant & Research",
-    category: "case-study",
-    role: "Creator & Sole Developer",
-    year: "In development",
-    context: "Part of the LAXUS product line",
-    team: "Solo",
-    summary:
-      "An open-weight language model, a memory, a document library and a set of tools behind one chat page, all running offline on a home graphics card.",
-    tags: ["Python", "PyTorch", "Transformers", "SQLite", "JavaScript"],
-    problem:
-      "Most AI assistants run on someone else's servers, and it is hard to see what they remember or where an answer came from. I wanted one I could run, inspect and measure myself.",
-    process: [
-      "Built autograd, a tokenizer and a small GPT from scratch first, then trained a 5.2 million parameter model to learn how the parts work.",
-      "Set up a local runtime around an open 2B model. It works offline on an 8 GB graphics card, and a model can be swapped or rolled back.",
-      "Made memory wait for approval. Nothing is remembered until the owner accepts it, and it can be listed or forgotten later.",
-      "Added a library with keyword and vector search, so answers can point to the source they came from.",
-      "Fine-tuned with LoRA and set the tests before reading the results. The original model still answers in chat until a trained one proves better.",
-    ],
-    outcomes: [
-      { value: "Offline", label: "the model, memory and library stay on one PC" },
-      { value: "5.2M", label: "parameters in a GPT written and trained from scratch" },
-    ],
-    links: [],
-  },
-  {
-    id: "amarra",
-    caption: "A port labour audit that traced $9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
-    image: "assets/projects/images/amarra.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
-    title: "Amarra",
-    subtitle: "Port Labour Cost & Auditing Platform",
-    category: "case-study",
-    role: "Back-End Developer",
-    year: "Nov 2026",
-    context: "LaSalle Port Innovation 2026 Hackathon",
-    team: "Hackathon team",
-    summary:
-      "3rd of 18 international teams. A costing and auditing engine that closed a 41.4% unallocated labour-cost blind spot for a Peruvian port terminal.",
-    tags: [
-      "TypeScript",
-      "Next.js",
-      "Neon Postgres",
-      "Vitest",
-      "Vercel AI SDK",
-      "Gemini",
-    ],
-    problem:
-      "TISUR Industry Challenge: a real port logistics problem for Terminal Internacional del Sur S.A. (Peru). USD 9,595 of USD 23,158 in shift wages (jornal) couldn’t be traced to the vessels they were spent on.",
-    process: [
-      "Engineered a stateless TypeScript costing engine with integer-cent arithmetic and half-up rounding to allocate shift wages to vessels.",
-      "Built a 6-tier assignment cascade with confidence scoring and fuzzy matching (Jaro-Winkler and Naive Bayes) to parse Spanish free-text field logs, routing low-confidence entries to supervisor review.",
-      "Implemented anomaly detection (Isolation Forest on wage-to-headcount discrepancies) and pre-berth crew and cost forecasting, with Google Gemini via Vercel AI Gateway for cross-table auditing.",
-      "Designed a tamper-evident Neon Postgres architecture: SHA-256 dataset hashing, append-only audit logs, segregation of duties, OIDC/PKCE SSO, scrypt password hashing and encrypted hourly backups.",
-      "Wrote Vitest golden-number test suites for cent-level reconciliation across imports, API mutations and report exports.",
-    ],
-    outcomes: [
-      { value: "3rd", label: "of 18 international teams" },
-      { value: "41.4%", label: "unallocated labour cost addressed" },
-      { value: "USD 9,595", label: "of 23,158 previously untraced" },
-    ],
-    links: [],
-  },
-  {
-    id: "eisss-website",
-    caption: "An engineering services directory and searchable technology showroom for Philippine power plants.",
-    imagePosition: "64% center",
-    image: "assets/projects/images/eisss-website.jpg",
-    title: "EISSS Website",
-    subtitle: "Engineering Services & Technology Showroom",
-    category: "case-study",
-    role: "Web Developer",
-    year: "Dec 2026",
-    context: "Energy Integrated Systems and Support Services Inc.",
-    team: "EISSS",
-    summary:
-      "A power plant operator can explore six engineering disciplines, look up a manufacturer and inspect its product lines in the technology showroom.",
-    tags: ["HTML", "CSS", "JavaScript", "JSON"],
-    problem:
-      "Plant teams may arrive with a service need, a product name or a manufacturer in mind. The site needed an entry point for each.",
-    process: [
-      "Reorganized the homepage around engineering services, industries and technology partners.",
-      "Added product detail panels so visitors can inspect a line without losing their place on the page.",
-      "Built a showroom from a shared catalog with category filters and search by product name or manufacturer.",
-    ],
-    outcomes: [
-      { value: "6 disciplines", label: "in the services directory" },
-      { value: "Showroom", label: "searchable by name or manufacturer" },
-    ],
-    links: [
-      { label: "Visit EISSS", href: "https://laxus-cmd.github.io/eisss-website/" },
-    ],
-  },
-  {
-    id: "hinigram",
-    caption: "A contactless triage prototype that uses WiFi signals to read breathing patterns from up to three people.",
-    image: "assets/projects/images/hinigram.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
-    title: "Hinigram",
-    subtitle: "Contactless Respiratory Triage System",
-    category: "experiment",
-    role: "Co-designer · Team Gengineers",
-    year: "2026",
-    context: "PJDSC ’26 — Public Health Analytics",
-    team: "Team Gengineers",
-    summary:
-      "Reads breathing from WiFi Channel State Information on 4 ESP32 nodes, separating up to 3 people at once without touching them.",
-    tags: ["Python", "ESP32", "WiFi CSI", "FastICA", "Signal Processing"],
-    problem:
-      "Respiratory triage usually needs contact sensors or staff time. Hinigram explores whether ordinary WiFi signals can flag irregular breathing for several seated people at once.",
-    process: [
-      "Co-designed a contactless triage system reading breathing from WiFi Channel State Information on 4 ESP32 nodes.",
-      "Built a Python signal pipeline (Hampel filter, FastICA, 0.2–0.5 Hz Butterworth bandpass) that separates breathing for up to 3 people at once.",
-      "Used Hopf oscillator phase-locking to flag irregular breathing.",
-      "Developed a live dashboard with seat-level alerts and an event log.",
-    ],
-    outcomes: [
-      { value: "4", label: "ESP32 sensing nodes" },
-      { value: "Up to 3", label: "people separated at once" },
-      { value: "≥90%", label: "sensitivity (design target)" },
-      { value: "≤2 s", label: "alert latency (design target)" },
-    ],
-    links: [],
-  },
-  {
-    id: "pcpug-forum",
-    caption: "A technical forum presentation on the Philippine energy mix, plant capacity and unit efficiency.",
-    image: "assets/projects/images/pcpug-forum.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
-    title: "Digital Transformation in Coal-Fired Plants",
-    subtitle: "30th PCPUG Technical Forum",
-    category: "case-study",
-    role: "Presenter & Designer",
-    year: "EISSSI",
-    context: "30th PCPUG Technical Forum",
-    team: "EISSSI",
-    summary:
-      "Designed and built the forum presentation, turning Philippine energy mix, plant capacity and unit efficiency data into dashboards.",
-    tags: ["Data Visualization", "Presentation Design", "Energy"],
-    problem:
-      "The forum’s audience of power-plant engineers needed a clear, data-backed picture of where digital transformation fits in coal-fired generation in the Philippines.",
-    process: [
-      "Gathered Philippine energy mix, plant capacity and unit efficiency data.",
-      "Turned the data into dashboards that anchor the narrative of the talk.",
-      "Designed and built the full presentation for EISSSI.",
-    ],
-    outcomes: [{ value: "30th", label: "PCPUG Technical Forum" }],
-    links: [],
-  },
-  {
-    id: "notion-relaunch",
-    caption: "Four company workflows translated into Notion databases and live dashboards for a product relaunch.",
-    image: "assets/projects/images/notion-relaunch.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
-    title: "Notion Workspace Briefing",
-    subtitle: "EISSSI Product Re-launch",
-    category: "case-study",
-    role: "Presenter",
-    year: "EISSSI",
-    context: "Company-wide product re-launch",
-    team: "EISSSI",
-    summary:
-      "A company-wide briefing positioning Notion against Salesforce, Microsoft 365 and Asana, with four core workflows mapped into databases and live dashboards.",
-    tags: ["Notion", "Workflow Design", "Dashboards"],
-    problem:
-      "For EISSSI’s product re-launch, the company needed to see how Notion compares with the tools teams already know, and what their own workflows would look like inside it.",
-    process: [
-      "Positioned Notion against Salesforce, Microsoft 365 and Asana.",
-      "Mapped four core company workflows into Notion databases.",
-      "Built live dashboards on top of those databases and presented them company-wide.",
-    ],
-    outcomes: [
-      { value: "4", label: "core workflows mapped to databases & dashboards" },
-    ],
-    links: [],
-  },
-];
-
-/* `proof` is the work shown for each skill, best piece first. `in` is a project id
-   from PROJECTS, or a product id from laxus-data.js; its picture comes from there.
-   Only list work that really shows the skill. */
-const SKILLS = [
-  {
-    name: "Agentic Engineering",
-    desc: "Directing AI agents through system design, scoped implementation, testing and code review.",
-    tools: ["Claude", "Codex", "LAXUS CMD"],
-    icon: "layers",
-    proof: [
-      { in: "laxed-space", text: "Architecture and decision records behind the agents' work." },
-      { in: "cmd", text: "Council runs Claude and Codex as one pipeline." },
-      { in: "lab", text: "Integration tests on a real database check what the agents build." },
-    ],
-  },
-  {
-    name: "System & Database Architecture",
-    desc: "Relational data models, constraints, migrations, API boundaries and access control.",
-    tools: ["PostgreSQL", "SQL", "Express", "Fastify"],
-    icon: "database",
-    proof: [
-      { in: "amarra", text: "Tamper-evident Postgres: SHA-256 dataset hashes and append-only audit logs." },
-      { in: "eisss-crm", text: "Document approval kept separate from posting, with finance data limited by role." },
-      { in: "laxed-space", text: "Role-based access control enforced on the server." },
-      { in: "lab", text: "Database triggers keep saved revisions immutable." },
-    ],
-  },
-  {
-    name: "Back-End Engineering",
-    desc: "Stateless services, careful money math, auditable data and tests that pin numbers down.",
-    tools: ["Next.js", "Neon Postgres", "Vitest"],
-    icon: "database",
-    proof: [
-      { in: "eisss-crm", text: "Tax and journals calculated on the server in whole centavos." },
-      { in: "amarra", text: "A costing engine in integer cents, checked by golden-number tests." },
-      { in: "laxed-space", text: "Account sync that recovers interrupted saves and skips delayed requests." },
-    ],
-  },
-  {
-    name: "Frontend Development",
-    desc: "Offline-first, keyboard-friendly React apps.",
-    tools: ["React", "Tailwind CSS", "Zustand", "Vite"],
-    icon: "layers",
-    proof: [
-      { in: "eisss-website", text: "A technology showroom with category filters and search." },
-      { in: "laxed-space", text: "Three views of one task list: Classic, Flow and Workload." },
-      { in: "eisss-crm", text: "A read-only demo where reviewers switch roles and inspect the workflow." },
-      { in: "hinigram", text: "A live dashboard with seat-level alerts and an event log." },
-    ],
-  },
-  {
-    name: "Embedded & Signal Processing",
-    desc: "Sensing prototypes from ESP32 hardware to filtered signals.",
-    tools: ["ESP32", "WiFi CSI", "Hampel", "FastICA", "Butterworth"],
-    icon: "chip",
-    proof: [
-      { in: "hinigram", text: "Breathing read from WiFi signals on 4 ESP32 nodes, for up to 3 people at once." },
-    ],
-  },
-  {
-    name: "Programming Languages",
-    desc: "Comfortable across typed, scripting and systems languages.",
-    tools: ["Python", "Java", "JavaScript", "TypeScript", "C++", "HTML", "CSS"],
-    icon: "code",
-    proof: [
-      { in: "hinigram", text: "A Python signal pipeline." },
-      { in: "amarra", text: "A TypeScript costing engine." },
-      { in: "laxed-space", text: "TypeScript on both the React and Express sides." },
-      { in: "eisss-crm", text: "TypeScript with PostgreSQL." },
-      { in: "eisss-website", text: "HTML, CSS and JavaScript." },
-      { in: "cmd", text: "PowerShell 7 and TypeScript." },
-    ],
-  },
-  {
-    name: "CI/CD & Deployment",
-    desc: "Automated lint, test and build pipelines with continuous deploys.",
-    tools: ["GitHub Actions", "Vercel"],
-    icon: "deploy",
-    proof: [
-      { in: "laxed-space", text: "GitHub Actions checks each change. Live at laxed.space." },
-      { in: "eisss-website", text: "Live on GitHub Pages." },
-    ],
-  },
-  {
-    name: "Design & Presentation",
-    desc: "Turning data and workflows into clear decks and dashboards.",
-    tools: ["Notion", "Figma", "Canva", "TinkerCAD", "Fusion 360"],
-    icon: "pen",
-    proof: [
-      { in: "pcpug-forum", text: "Philippine energy data turned into dashboards for the 30th PCPUG forum." },
-      { in: "notion-relaunch", text: "Four company workflows mapped into Notion and presented company-wide." },
-    ],
-  },
-];
-
-/* The timeline, newest first. `current: true` swaps the check for a clock and
-   `project` links to a case study in PROJECTS. An entry with an `image` also puts
-   that picture, with its `caption`, under the heading: `wide` gives it the full
-   column, and `photo` marks a real photograph, the only kind shown on phones. */
-const EXPERIENCE = [
-  {
-    role: "Engineering Learnership · Back-End & Web Apps",
-    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna",
-    date: "Nov 2026 — Now",
-    current: true,
-    note: "Back-end and full-stack TypeScript (Next.js, Postgres) for integrated SaaS software and the company website.",
-    image: "assets/projects/images/eisss-crm.jpg",
-    alt: "The EISSS CRM demo dashboard.",
-    caption: "EISSS CRM, demo data",
-    wide: true,
-    project: "eisss-crm",
-  },
-  {
-    role: "3rd Place · LaSalle Port Innovation 2026",
-    org: "International Hackathon — TISUR Industry Challenge",
-    date: "Nov 2026",
-    note: "Amarra, a port labour audit that traced USD 9,595 in shift wages.",
-    image: "assets/projects/images/amarra.jpg",
-    alt: "The Amarra port labour cost dashboard.",
-    caption: "Amarra",
-    position: "right center",
-    project: "amarra",
-  },
-  {
-    role: "Participant · PJDSC ’26",
-    org: "Public Health Analytics — Team Gengineers",
-    date: "Sep 2026",
-    note: "Hinigram, a prototype that follows the breathing of up to three people without touching them.",
-    image: "assets/projects/images/hinigram.jpg",
-    alt: "The Hinigram title screen: Hinigram reads breathing from Wi-Fi signals.",
-    caption: "Hinigram",
-    position: "center",
-    project: "hinigram",
-  },
-  {
-    role: "Engineering Cadetship · Presenter & Designer",
-    org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
-    date: "Jun — Aug 2026",
-    note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion re-launch briefing.",
-    image: "assets/projects/images/pcpug-forum.jpg",
-    alt: "The EISSS presentation on a large screen in front of a seated audience.",
-    caption: "30th PCPUG Technical Forum",
-    position: "center",
-    wide: true,
-    photo: true,
-    project: "pcpug-forum",
-  },
-  {
-    role: "Invited Guest · Nuclear Engineering Symposium",
-    org: "Curtiss-Wright · Idaho, USA | SAS Global & Airflow Sciences · Detroit, USA",
-    date: "Jun 2026 · 3 days",
-    note: "Joined site visits with Airflow Sciences and SAS Global and helped prepare EISSSI’s presentation on the Philippine energy industry.",
-  },
-  {
-    role: "Intern · US Business Trips",
-    org: "EISSSI with Curtiss-Wright & Airflow Sciences",
-    date: "Jan 2025 · Jun 2026",
-    note: "Recorded meeting minutes and handled flights, accommodation and transport for the delegation.",
-  },
-];
-
-const FAQ = [
-  {
-    q: "What are you studying?",
-    a: "BS Computer Engineering at De La Salle University, Laguna Campus in Biñan, Laguna (2026 to present).",
-  },
-  {
-    q: "What kind of work do you do?",
-    a: "Mostly back-end and full-stack TypeScript (Next.js, Postgres), React frontends, and embedded / signal-processing prototypes on ESP32.",
-  },
-  {
-    q: "How do you use AI in your work?",
-    a: "As agentic engineering. I set the system design, database architecture and acceptance criteria, direct Claude and Codex through scoped implementation, then verify the result with tests and code review.",
-  },
-  {
-    q: "Where can I see your code?",
-    a: "My code is on GitHub at github.com/Laxus-CMD. Open the Laxed Space or EISSS Website case study above for a link to the live site.",
-  },
-  {
-    q: "What’s the best way to reach you?",
-    a: "Send a quick message from this panel, or email Leoandrei0222@gmail.com directly.",
-  },
-];
-
-/* ==========================================================================
    Helpers
    ========================================================================== */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -509,6 +36,8 @@ function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
     return;
   }
   const chars = [...text];
+  // A long heading settles as fast as a short one.
+  step = Math.min(step, 420 / Math.max(1, chars.length));
   const settleAt = chars.map((_, i) => i * step + Math.random() * step * 3);
   const end = Math.max(0, ...settleAt) + step;
   const start = performance.now() + delay;
@@ -537,34 +66,51 @@ function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
 /* ==========================================================================
    Projects
    ========================================================================== */
-const FEATURED = ["college-hub", "eisss-crm", "laxus-studio", "laxus-lab"];
 let currentFilter = "all";
+const shownProjects = () => PROJECTS.filter((p) => currentFilter === "all" || p.category === currentFilter);
+const kindOf = (p) => (p.category === "experiment" ? "Experiment" : "Case study");
 
 function projectCard(p, i) {
-  const kind = p.category === "experiment" ? "Experiment" : "Case study";
-  return `<article class="project${FEATURED.includes(p.id) ? " project--feature" : ""}" style="--i:${i};view-transition-name:p-${esc(p.id)}" data-reveal>
-    <button class="project__hit" type="button" data-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} case study"></button>
-    <div class="project__art">
-      <img src="${esc(p.image)}" alt="${esc(p.subtitle)}" loading="lazy" style="object-position:${esc(p.imagePosition || "center")}">
+  return `<article class="project" style="--i:${i % 3};view-transition-name:p-${esc(p.id)}"${i < 3 ? "" : " data-reveal"}>
+    <header class="project__head">
       <span class="project__index" aria-hidden="true">${pad2(PROJECTS.indexOf(p) + 1)}</span>
+      <h3>${esc(p.title)}</h3>
+      <button class="project__open" type="button" data-project="${esc(p.id)}" aria-label="Read case study: ${esc(p.title)}"><span aria-hidden="true">[</span> Read <span aria-hidden="true">]</span></button>
+      <p class="project__sub">${esc(p.subtitle)}</p>
+    </header>
+    <div class="project__art">
+      <img src="${esc(p.image)}" alt="" width="1600" height="1000" ${i < 3 ? "" : 'loading="lazy" '}decoding="async" style="object-position:${esc(p.imagePosition || "center")}">
     </div>
     <div class="project__copy">
-      <p class="project__meta"><span>${kind}</span><span>${esc(p.year)}</span></p>
-      <h3>${esc(p.title)}</h3>
-      <p class="project__sub">${esc(p.subtitle)}</p>
       <p class="project__caption">${esc(p.caption)}</p>
-      <p class="project__tags">${p.tags.slice(0, 4).map(LxsTech.tag).join("")}</p>
-      <span class="project__cta" aria-hidden="true">Read case study <i>↗</i></span>
+      <p class="project__meta"><span>${kindOf(p)}</span><span>${esc(p.year)}</span></p>
     </div>
   </article>`;
 }
 
-function renderProjects(filter) {
-  const list = PROJECTS.filter((p) => filter === "all" || p.category === filter);
-  $("#projects").innerHTML = list.map(projectCard).join("");
-  $("#projects-status").textContent = `${list.length} ${list.length === 1 ? "project" : "projects"} shown`;
-  observeReveals($("#projects"));
+/* Rows of three. When that would strand a card or two, the last row is set in fours or halves. */
+function lastRow(n) {
+  if (n < 4 || n % 3 === 0) return "";
+  return n % 3 === 1 ? "four" : "two";
 }
+
+const projectsBox = $("#projects");
+const moreButton = $("#projects-more");
+const FEW = 4; // on a phone, how many show before "Show all"
+function renderProjects() {
+  const list = shownProjects();
+  projectsBox.innerHTML = list.map(projectCard).join("");
+  projectsBox.dataset.lastRow = lastRow(list.length);
+  projectsBox.classList.toggle("is-short", list.length > FEW);
+  moreButton.hidden = list.length <= FEW;
+  moreButton.textContent = `Show all ${list.length} projects`;
+  observeReveals(projectsBox);
+}
+moreButton.addEventListener("click", () => {
+  projectsBox.classList.remove("is-short");
+  moreButton.hidden = true;
+  $$(".project__open", projectsBox)[FEW]?.focus();
+});
 
 function setFilter(button) {
   const filter = button.dataset.filter;
@@ -572,71 +118,101 @@ function setFilter(button) {
   currentFilter = filter;
   $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
   moveThumb(button.closest(".segmented"));
-  ring?.setProjects(PROJECTS.filter((p) => filter === "all" || p.category === filter));
-  if (currentView === "ring") {
-    renderProjects(filter);
-    return;
-  }
+  const n = shownProjects().length;
+  $("#projects-status").textContent = `${n} ${n === 1 ? "project" : "projects"} shown`;
+  ring?.setProjects(shownProjects());
+  if (currentView === "ring") return renderProjects();
   // Cards that stay morph to their new places; the others fade.
   if (document.startViewTransition && !still()) {
     document.documentElement.classList.add("is-filtering");
     const vt = document.startViewTransition(() => {
-      renderProjects(filter);
-      $$("#projects .project").forEach((el) => el.classList.add("is-in"));
+      renderProjects();
+      $$(".project", projectsBox).forEach((el) => el.classList.add("is-in"));
     });
     vt.finished.finally(() => document.documentElement.classList.remove("is-filtering"));
-  } else {
-    renderProjects(filter);
-  }
+  } else renderProjects();
 }
-
 $('.segmented[aria-label="Filter projects"]').addEventListener("click", (e) => {
   const button = e.target.closest("[data-filter]");
   if (button) setFilter(button);
 });
 
+/* Pointing at a card, or tabbing to it, sends one band of ASCII across the picture.
+   At rest the screenshot is always in full colour, so it can be read. */
+async function sweep(card) {
+  if (still() || card.dataset.sweeping) return;
+  card.dataset.sweeping = "1";
+  const art = $(".project__art", card);
+  let ascii = $(".project__ascii", art);
+  if (!ascii) {
+    const img = $("img", art);
+    const url = await window.LxsRing?.asciiImage(img.getAttribute("src"), img.style.objectPosition, { W: 768, H: 480, cw: 12, ch: 20, lift: true });
+    if (url) {
+      ascii = document.createElement("img");
+      ascii.className = "project__ascii";
+      ascii.alt = "";
+      ascii.src = url;
+      await ascii.decode().catch(() => {});
+      art.append(ascii);
+    }
+  }
+  await ascii
+    ?.animate([{ clipPath: "inset(0 100% 0 -30%)" }, { clipPath: "inset(0 -30% 0 100%)" }], { duration: 900, easing: "cubic-bezier(0.45, 0, 0.15, 1)" })
+    .finished.catch(() => {});
+  delete card.dataset.sweeping;
+}
+projectsBox.addEventListener("pointerover", (e) => {
+  const card = e.pointerType === "mouse" && e.target.closest(".project");
+  if (card && !card.contains(e.relatedTarget)) sweep(card);
+});
+projectsBox.addEventListener("focusin", (e) => e.target.matches(":focus-visible") && sweep(e.target.closest(".project")));
+
 /* Case-study dialog */
 const isFigure = (v) => /^[\d.,%$+≥≤~ –—-]+[a-z%]{0,3}$/i.test(v.replace(/^(USD|PHP)\s/, ""));
-function openProject(id) {
-  const p = PROJECTS.find((x) => x.id === id);
-  if (!p) return;
-  const kind = p.category === "experiment" ? "Experiment" : "Case study";
+const modal = $("#project-modal");
+let openIndex = 0;
+function showProject(p) {
+  openIndex = PROJECTS.indexOf(p);
+  $("#modal-count").innerHTML = `<span aria-hidden="true">${pad2(openIndex + 1)} / ${pad2(PROJECTS.length)}</span><span class="sr-only">${esc(p.title)}, project ${openIndex + 1} of ${PROJECTS.length}</span>`;
   $("#modal-content").innerHTML = `
-    <div class="modal__bar">
-      <p class="eyebrow">~/work/${esc(p.id)} · ${kind}</p>
-      <button class="icon-btn" type="button" data-close aria-label="Close case study">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
     <div class="modal__hero">
       <div>
-        <h2 id="modal-title" data-scramble>${esc(p.title)}</h2>
+        <h2 id="modal-title" tabindex="-1">${esc(p.title)}</h2>
         <p class="lead">${esc(p.subtitle)}</p>
         <p>${esc(p.summary)}</p>
+        ${p.links.length ? `<div class="actions">${p.links.map((l, i) => `<a class="btn ${i ? "" : "btn--primary"}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</div>` : ""}
       </div>
       <dl class="modal__facts">
+        <div><dt>Type</dt><dd>${kindOf(p)}</dd></div>
         <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
         <div><dt>When</dt><dd>${esc(p.year)}</dd></div>
         <div><dt>Context</dt><dd>${esc(p.context)}</dd></div>
         ${p.team ? `<div><dt>Team</dt><dd>${esc(p.team)}</dd></div>` : ""}
       </dl>
     </div>
-    <div class="modal__art"><img src="${esc(p.image)}" alt="${esc(p.subtitle)}"></div>
+    <div class="modal__art"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}"></div>
     <div class="modal__body">
-      <section><p class="eyebrow">Problem</p><p>${esc(p.problem)}</p></section>
-      <section><p class="eyebrow">Contribution &amp; decisions</p><ol class="steps">${p.process.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></section>
+      <section><h3>Problem</h3><p>${esc(p.problem)}</p></section>
+      <section><h3>Contribution and decisions</h3><ol class="steps">${p.process.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></section>
     </div>
-    <p class="eyebrow">Outcome</p>
-    <div class="outcomes">${p.outcomes
-      .map((o) => `<div class="outcome"><strong class="${isFigure(o.value) ? "dot-figure dot-figure--sm" : ""}">${esc(o.value)}</strong><span>${esc(o.label)}</span></div>`)
-      .join("")}</div>
-    <p class="project__tags project__tags--all">${p.tags.map(LxsTech.tag).join("")}</p>
-    ${p.links.length ? `<div class="actions">${p.links.map((l) => `<a class="btn ${l === p.links[0] ? "btn--primary" : ""}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}`;
-  const modal = $("#project-modal");
-  modal.showModal();
+    <section>
+      <h3>Outcome</h3>
+      <dl class="outcomes">${p.outcomes.map((o) => `<div class="outcome"><dt class="${isFigure(o.value) ? "dot-figure dot-figure--sm" : ""}">${esc(o.value)}</dt><dd>${esc(o.label)}</dd></div>`).join("")}</dl>
+    </section>
+    <p class="project__tags">${p.tags.map(LxsTech.tag).join("")}</p>`;
   modal.scrollTop = 0;
-  $$("[data-scramble]", modal).forEach((el) => scramble(el, { delay: 120 }));
 }
+function openProject(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return;
+  showProject(p);
+  modal.showModal(); // the browser gives the focus back to the opener on close
+  $("#modal-title").focus({ preventScroll: true });
+}
+modal.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-step]");
+  if (b) showProject(PROJECTS[(openIndex + Number(b.dataset.step) + PROJECTS.length) % PROJECTS.length]);
+});
 $("#projects").addEventListener("click", (e) => {
   const hit = e.target.closest("[data-project]");
   if (hit) openProject(hit.dataset.project);
@@ -660,62 +236,21 @@ function renderFaq() {
 }
 
 /* ==========================================================================
-   Dialogs, contact drawer and form
+   Dialogs and the menu
    ========================================================================== */
-$$("dialog").forEach((dialog) =>
+$$("dialog").forEach((dialog) => {
+  // Only a press that starts on the backdrop closes it, so selecting text and letting go outside does not.
+  let pressed = false;
+  dialog.addEventListener("pointerdown", (e) => (pressed = e.target === dialog));
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
-  }),
-);
-
-const drawer = $("#drawer");
-$$("[data-open-drawer]").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    drawer.showModal();
-    requestAnimationFrame(() => moveThumb($(".segmented", drawer)));
-  }),
-);
-
-const tabs = $$('[role="tab"]', drawer);
-function selectTab(tab) {
-  tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", String(on));
-    t.tabIndex = on ? 0 : -1;
-    $(`#${t.getAttribute("aria-controls")}`).hidden = !on;
-  });
-  moveThumb(tab.closest(".segmented"));
-}
-tabs.forEach((tab) => {
-  tab.addEventListener("click", () => selectTab(tab));
-  tab.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const next = tabs[(tabs.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
-    next.focus();
-    selectTab(next);
+    if ((pressed && e.target === dialog) || e.target.closest("[data-close]")) dialog.close();
   });
 });
 
-const form = $("#pane-message");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const data = new FormData(form);
-  const name = data.get("name").trim();
-  const email = data.get("email").trim();
-  const message = data.get("message").trim();
-  const err = $("#form-error");
-  if (!name || !message || !email || !form.elements.email.checkValidity()) {
-    err.hidden = false;
-    return;
-  }
-  err.hidden = true;
-  const subject = encodeURIComponent(`Portfolio message from ${name}`);
-  const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  form.reset();
-  drawer.close();
-  toast("Opening your email app…");
-});
+const menu = $("#menu");
+$("[data-open-menu]").addEventListener("click", () => menu.showModal());
+menu.addEventListener("click", (e) => e.target.closest("a") && menu.close());
+matchMedia("(min-width: 961px)").addEventListener("change", (e) => e.matches && menu.close());
 
 let toastTimer;
 function toast(msg) {
@@ -735,7 +270,7 @@ function moveThumb(group) {
   const on = $('[aria-pressed="true"], [aria-selected="true"]', group);
   if (!thumb || !on) return;
   thumb.style.width = `${on.offsetWidth}px`;
-  thumb.style.transform = `translateX(${on.offsetLeft}px)`;
+  thumb.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop - thumb.offsetTop}px)`;
 }
 
 function placeMarker(nav, marker, link) {
@@ -748,32 +283,26 @@ function placeMarker(nav, marker, link) {
   marker.style.transform = `translateX(${link.offsetLeft}px)`;
 }
 
-const sections = $$("main > section, main > .intro > section");
+const sections = $$("main > section");
 const mast = $(".mast");
+const introName = $("#intro-name");
 function updateNav(force = false) {
   let current = null;
   for (const section of sections) if (section.getBoundingClientRect().top <= innerHeight * 0.4) current = section;
   if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
-  const id = current && current.id !== "overview" ? current.id : null;
-  // The launch stays put while the profile slides over it, so the profile's edge is what counts.
-  const cover = $("#profile").getBoundingClientRect().top;
-  const over = cover > 72 ? "launch" : "page";
+  // Clear at the top, solid once the large name slides under it, and holding the name once that is gone.
+  const name = introName.getBoundingClientRect();
+  const over = name.bottom <= mast.offsetHeight ? "page" : scrollY > 8 ? "name" : "launch";
   if (mast.dataset.over !== over) mast.dataset.over = over;
-  document.body.classList.toggle("is-past-launch", cover < innerHeight * 0.5);
-  if (!force && navAt === id) return; // everything is measured above and written below, once per section
+  const id = current && current.id !== "overview" ? current.id : null;
+  if (!force && navAt === id) return; // measured above, written below, once per section
   navAt = id;
-  for (const [navSel, markSel] of [[".nav", ".nav__marker"], [".dock", ".dock__marker"]]) {
-    const nav = $(navSel);
-    let active = null;
-    $$("a", nav).forEach((a) => {
-      const on = id && a.hash === `#${id}`;
-      if (on) {
-        a.setAttribute("aria-current", "location");
-        active = a;
-      } else a.removeAttribute("aria-current");
-    });
-    placeMarker(nav, $(markSel, nav), active);
-  }
+  $$(".nav a, .menu__links a").forEach((a) => {
+    if (id && a.hash === `#${id}`) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
+  });
+  const nav = $(".nav");
+  placeMarker(nav, $(".nav__marker"), $("a[aria-current]", nav));
 }
 let navFrame = 0;
 let navAt; // the section the menus show now
@@ -791,15 +320,20 @@ addEventListener("resize", () => {
    ========================================================================== */
 const manila = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
 const spoken = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" });
+const pair = (n) => `<span>${n}</span>`;
 function tickClocks() {
   const now = new Date();
   const [h, m, s] = manila.format(now).split(":");
+  const said = `${spoken.format(now)} in Biñan, Laguna`;
   $$("[data-clock]").forEach((el) => {
     const secs = el.hasAttribute("data-seconds");
-    el.setAttribute("aria-label", `${spoken.format(now)} in Biñan, Laguna`);
-    el.innerHTML = `<span aria-hidden="true">${h}</span><span class="dot-colon blink" aria-hidden="true"></span><span aria-hidden="true">${m}</span>${
-      secs ? `<span class="dot-colon" aria-hidden="true"></span><span aria-hidden="true">${s}</span>` : ""
-    }`;
+    const shows = secs ? h + m + s : h + m;
+    if (el.dataset.shows === shows) return;
+    el.dataset.shows = shows;
+    el.dateTime = `${h}:${m}`;
+    el.innerHTML = `<span class="sr-only">${said}</span><span class="dot-clock__digits" aria-hidden="true">${pair(h)}<span class="dot-colon blink"></span>${pair(m)}${
+      secs ? `<span class="dot-colon"></span>${pair(s)}` : ""
+    }</span>`;
   });
 }
 tickClocks();
@@ -811,9 +345,9 @@ setInterval(tickClocks, 1000);
    ========================================================================== */
 function arrive(el) {
   el.classList.add("is-in");
-  $$("[data-scramble]", el).forEach((s, i) => scramble(s, { delay: 140 + i * 120 }));
-  if (el.matches("[data-scramble]")) scramble(el, { delay: 140 });
-  $$(".dot-figure:not(:has([data-clock]))", el).forEach((f) => scramble(f, { delay: 220, step: 60, pool: DIGITS }));
+  $$("[data-scramble]", el).forEach((s, i) => scramble(s, { delay: i * 60 }));
+  if (el.matches("[data-scramble]")) scramble(el);
+  $$(".dot-figure:not(:has([data-clock]))", el).forEach((f) => scramble(f, { step: 60, pool: DIGITS }));
 }
 const revealObserver =
   "IntersectionObserver" in window
@@ -824,12 +358,12 @@ const revealObserver =
             revealObserver.unobserve(entry.target);
             arrive(entry.target);
           }),
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        { rootMargin: "0px 0px -4% 0px" },
       )
     : null;
 function observeReveals(root = document) {
   $$("[data-reveal]:not(.is-in)", root).forEach((el, i) => {
-    if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i % 6));
+    if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i % 3));
     $$("[data-scramble]", el).forEach(prepareScramble);
     $$(".dot-figure:not(:has([data-clock]))", el).forEach(prepareScramble);
     if (revealObserver && !still()) revealObserver.observe(el);
@@ -838,72 +372,69 @@ function observeReveals(root = document) {
 }
 
 /* ==========================================================================
-   A light that follows the pointer over tiles and project cards
-   ========================================================================== */
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let last = null;
-  let frame = 0;
-  let ev = null;
-  addEventListener(
-    "pointermove",
-    (e) => {
-      ev = e;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const card = ev.target.closest?.(".tile, .project") ?? null;
-        if (last && last !== card) last.classList.remove("is-lit");
-        last = card;
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
-        card.style.setProperty("--my", `${ev.clientY - r.top}px`);
-        card.classList.add("is-lit");
-      });
-    },
-    { passive: true },
-  );
-}
-
-/* ==========================================================================
    The ring and the overview: two ways to look at the same projects
    ========================================================================== */
 const work = $("#work");
 let ring = null;
 let pip = null;
-let currentView = "ring";
-try {
-  currentView = localStorage.getItem("lxs.work-view") === "grid" ? "grid" : "ring";
-} catch {}
+let currentView = "grid";
+let ringPaused = false;
+const VIEW_KEY = "lxs.view"; // written only when the visitor picks a view
 
-function setView(view, { focus = false } = {}) {
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+function hintFor(view) {
+  if (view !== "ring") return "";
+  return finePointer.matches
+    ? "Drag the ring, or use the arrow keys. Everything left of the line is ASCII."
+    : "Swipe the ring, or use the arrow buttons. Everything left of the line is ASCII.";
+}
+
+/* The ring draws thirteen cards and their ASCII, so it is built the first time someone opens it. */
+function buildRing() {
+  if (ring) return;
+  pip = window.LxsPengwy?.mount($(".ring__floor"), { onSpeak: (line) => ($("#projects-status").textContent = line) }) ?? null;
+  ring =
+    window.LxsRing?.mount($("#ring"), PROJECTS, {
+      onOpen: (p) => openProject(p.id),
+      onChange: showRingProject,
+      onSpin: (v) => pip?.spin(v),
+    }) ?? null;
+  if (currentFilter !== "all") ring?.setProjects(shownProjects());
+}
+
+function setView(view, { instant = false } = {}) {
   currentView = view;
-  try {
-    localStorage.setItem("lxs.work-view", view);
-  } catch {}
   $$("[data-view-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.viewBtn === view)));
   moveThumb($('.segmented[aria-label="View"]'));
   const swap = () => {
     work.dataset.view = view;
-    if (view === "grid") {
-      $$("#projects .project").forEach((el) => el.classList.remove("is-in"));
-      observeReveals($("#projects"));
-    } else ring?.refresh();
+    const hint = $("#work-hint");
+    hint.textContent = hintFor(view);
+    hint.hidden = !hint.textContent;
+    if (view === "ring") {
+      buildRing();
+      ring?.refresh();
+    }
   };
-  if (document.startViewTransition && !still()) document.startViewTransition(swap);
+  if (!instant && document.startViewTransition && !still()) document.startViewTransition(swap);
   else swap();
-  if (focus && view === "ring") $(".ring__stage").focus({ preventScroll: true });
 }
 $('.segmented[aria-label="View"]').addEventListener("click", (e) => {
   const b = e.target.closest("[data-view-btn]");
-  if (b && b.dataset.viewBtn !== currentView) setView(b.dataset.viewBtn);
+  if (!b || b.dataset.viewBtn === currentView) return;
+  setView(b.dataset.viewBtn);
+  try {
+    localStorage.setItem(VIEW_KEY, currentView);
+  } catch {}
 });
 
-function showRingProject(p, i, total) {
+function showRingProject(p, i, total, byItself) {
   if (!p) return;
+  // Announced when the visitor turns the ring, not while it drifts.
+  if (!byItself) $("#projects-status").textContent = `${p.title}, ${p.subtitle}`;
   $("[data-ring-index]").textContent = pad2(PROJECTS.indexOf(p) + 1);
   $("[data-ring-total]").textContent = `/ ${pad2(PROJECTS.length)}`;
-  $("[data-ring-kind]").textContent = p.category === "experiment" ? "Experiment" : "Case study";
+  $("[data-ring-kind]").textContent = kindOf(p);
   $("[data-ring-year]").textContent = p.year;
   $("[data-ring-sub]").textContent = p.subtitle;
   $("[data-ring-tech]").innerHTML = p.tags
@@ -921,58 +452,34 @@ function showRingProject(p, i, total) {
 /* ==========================================================================
    Start
    ========================================================================== */
-$('[data-count-projects]').textContent = pad2(PROJECTS.length);
-renderProjects("all");
+$("[data-count-projects]").textContent = PROJECTS.length;
+renderProjects();
 renderSkills();
 renderExperience();
 renderFaq();
 $("#year").textContent = new Date().getFullYear();
+let savedView = null;
+try {
+  savedView = localStorage.getItem(VIEW_KEY);
+} catch {}
+if (savedView === "ring") setView("ring", { instant: true });
 observeReveals();
 $$(".segmented").forEach(moveThumb);
 updateNav(true);
 
-// The launch screen: the field, the signature decoding, and the action holding focus.
-const launch = $("#overview");
-const fieldCtl = window.LxsField?.mount(launch);
+window.LxsField?.mount($("#overview"));
+$$(".launch [data-scramble]").forEach((el) => scramble(el));
 
-/* The hand-off from the launch to the profile. The launch is sticky; as the
-   profile rises over it, the launch content drifts up and dissolves and the
-   field dims. --p runs from 0 (launch in full) to 1 (covered). Only opacity,
-   transform and filter change, so the browser composites it on the GPU. */
-{
-  let frame = 0;
-  let covered = false;
-  let was = -1;
-  const update = () => {
-    frame = 0;
-    const p = Math.min(1, Math.max(0, scrollY / Math.max(1, launch.offsetHeight)));
-    if (p === was) return;
-    was = p;
-    launch.style.setProperty("--p", p.toFixed(4));
-    const now = p > 0.995;
-    if (now !== covered) {
-      covered = now;
-      launch.dataset.covered = now ? "1" : "0";
-      if (!now) fieldCtl?.wake?.();
-    }
-  };
-  addEventListener("scroll", () => frame || (frame = requestAnimationFrame(update)), { passive: true });
-  addEventListener("resize", update);
-  update();
-}
-pip = window.LxsPengwy?.mount($(".ring__floor")) ?? null;
-ring =
-  window.LxsRing?.mount($("#ring"), PROJECTS, {
-    onOpen: (p) => openProject(p.id),
-    onChange: showRingProject,
-    onSpin: (v) => pip?.spin(v),
-  }) ?? null;
 $('[data-ring="prev"]').addEventListener("click", () => ring?.prev());
 $('[data-ring="next"]').addEventListener("click", () => ring?.next());
 $('[data-ring="open"]').addEventListener("click", () => ring && openProject(ring.current().id));
-setView(currentView);
-$$(".launch [data-scramble]").forEach((el, i) => scramble(el, { delay: 380 + i * 260, step: 34 }));
-if (!location.hash) $("[data-launch-action]").focus({ preventScroll: true });
+$('[data-ring="pause"]').addEventListener("click", (e) => {
+  ringPaused = !ringPaused;
+  ring?.setAuto(!ringPaused);
+  e.currentTarget.textContent = ringPaused ? "Let the ring turn" : "Pause the ring";
+});
+$("[data-parade]").addEventListener("click", () => window.LxsPengwy?.parade());
+
 document.fonts?.ready.then(() => {
   $$(".segmented").forEach(moveThumb);
   updateNav(true);
