@@ -382,13 +382,12 @@ const SKILLS = [
   },
 ];
 
-/* Each entry is a chapter, shown in this order. `headline` is the line people should
-   remember. With an `image` it becomes a large card; `photo: true` lets a real
-   photograph fill the card. Without one it is set in type alone. `figure` adds a
-   giant dot-matrix number, and `project` links to a case study in PROJECTS. */
+/* The timeline, newest first. `current: true` swaps the check for a clock and
+   `project` links to a case study in PROJECTS. An entry with an `image` also puts
+   that picture, with its `caption`, under the heading: `wide` gives it the full
+   column, and `photo` marks a real photograph, the only kind shown on phones. */
 const EXPERIENCE = [
   {
-    headline: "Building software for EISSSI.",
     role: "Engineering Learnership · Back-End & Web Apps",
     org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna",
     date: "Nov 2026 — Now",
@@ -396,51 +395,52 @@ const EXPERIENCE = [
     note: "Back-end and full-stack TypeScript (Next.js, Postgres) for integrated SaaS software and the company website.",
     image: "assets/projects/images/eisss-crm.jpg",
     alt: "The EISSS CRM demo dashboard.",
+    caption: "EISSS CRM, demo data",
+    wide: true,
     project: "eisss-crm",
   },
   {
-    figure: "3rd",
-    headline: "of 18 international teams.",
     role: "3rd Place · LaSalle Port Innovation 2026",
     org: "International Hackathon — TISUR Industry Challenge",
     date: "Nov 2026",
     note: "Amarra, a port labour audit that traced USD 9,595 in shift wages.",
     image: "assets/projects/images/amarra.jpg",
     alt: "The Amarra port labour cost dashboard.",
+    caption: "Amarra",
     position: "right center",
     project: "amarra",
   },
   {
-    headline: "Reading breath from WiFi.",
     role: "Participant · PJDSC ’26",
     org: "Public Health Analytics — Team Gengineers",
     date: "Sep 2026",
     note: "Hinigram, a prototype that follows the breathing of up to three people without touching them.",
     image: "assets/projects/images/hinigram.jpg",
     alt: "The Hinigram title screen: Hinigram reads breathing from Wi-Fi signals.",
+    caption: "Hinigram",
     position: "center",
     project: "hinigram",
   },
   {
-    headline: "Presenting to a room of power-plant engineers.",
     role: "Engineering Cadetship · Presenter & Designer",
     org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
     date: "Jun — Aug 2026",
     note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion re-launch briefing.",
     image: "assets/projects/images/pcpug-forum.jpg",
     alt: "The EISSS presentation on a large screen in front of a seated audience.",
+    caption: "30th PCPUG Technical Forum",
+    position: "center",
+    wide: true,
     photo: true,
     project: "pcpug-forum",
   },
   {
-    headline: "Idaho and Detroit.",
     role: "Invited Guest · Nuclear Engineering Symposium",
     org: "Curtiss-Wright · Idaho, USA | SAS Global & Airflow Sciences · Detroit, USA",
     date: "Jun 2026 · 3 days",
     note: "Joined site visits with Airflow Sciences and SAS Global and helped prepare EISSSI’s presentation on the Philippine energy industry.",
   },
   {
-    headline: "Two US business trips.",
     role: "Intern · US Business Trips",
     org: "EISSSI with Curtiss-Wright & Airflow Sciences",
     date: "Jan 2025 · Jun 2026",
@@ -646,7 +646,7 @@ $("#projects").addEventListener("click", (e) => {
    Experience and capabilities
    ========================================================================== */
 function renderExperience() {
-  window.LxsJourney?.mount($("#journey"), EXPERIENCE, { projects: PROJECTS, onOpen: openProject });
+  window.LxsJourney?.mount($("#journey"), EXPERIENCE, { shots: $("#journey-shots"), onOpen: openProject });
 }
 
 function renderSkills() {

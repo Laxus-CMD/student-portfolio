@@ -14,7 +14,7 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 
 Both are drawn from the arrays in `script.js`.
 
-- **Experience** (`journey.js`, `journey.css`): each `EXPERIENCE` entry is a chapter with a `headline`. Entries with an `image` become large cards that stack on scroll; the rest are set in type.
+- **Experience** (`journey.js`, `journey.css`): each `EXPERIENCE` entry is a step in the timeline, newest first. Entries with an `image` also show it under the heading. Phones show only the ones marked `photo: true`.
 - **Capabilities** (`capabilities.js`, `capabilities.css`): each `SKILLS` entry lists the work that shows it in `proof`, best piece first. Pictures come from the project or LAXUS product.
 
 ## Education
