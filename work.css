@@ -1,0 +1,643 @@
+/* ==========================================================================
+   Selected work: the overview and the ring
+   ========================================================================== */
+.section--work {
+  --section: 8px; /* it follows the introduction directly, so the first projects show at once */
+}
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 26px;
+}
+.work-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  max-width: 100%;
+}
+.work-hint {
+  flex-basis: 100%;
+  font-size: 15px;
+}
+.section--work[data-view="ring"] .overview,
+.section--work[data-view="grid"] .ring {
+  display: none;
+}
+
+/* ── The overview ─────────────────────────────────────────────────────── */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+/* Title, picture and words share their rows across a line of cards, so pictures line up. */
+.project {
+  position: relative;
+  grid-column: span 4;
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 14px;
+}
+@media (min-width: 1101px) {
+  .projects[data-last-row="four"] .project:nth-last-child(-n + 4) {
+    grid-column: span 3;
+  }
+  .projects[data-last-row="two"] .project:nth-last-child(-n + 2) {
+    grid-column: span 6;
+  }
+}
+.project__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: start;
+  align-content: start; /* the subtitle stays under a short title */
+}
+.project__index {
+  font: 900 24px/23px var(--font-dot);
+  font-variation-settings: "ROND" 100;
+  color: var(--bright);
+}
+.project h3 {
+  line-height: 23px;
+  text-wrap: balance;
+}
+.project__sub {
+  grid-column: 2 / -1;
+  margin-top: 3px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+/* The button covers its whole card, so the picture opens the project too. */
+.project__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 14px/23px var(--font-mono);
+  white-space: nowrap;
+  color: var(--bright);
+}
+.project__open span {
+  color: var(--muted);
+  transition: color var(--dur-1) var(--ease-out);
+}
+.project__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.project__open:focus-visible {
+  outline: none;
+}
+.project:has(.project__open:focus-visible) {
+  outline: 2px solid var(--bright);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+.project__art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--raised);
+}
+.project__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* An inset edge, so dark screenshots do not melt into the page. */
+.project__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--edge-strong);
+  border-radius: inherit;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.project__art .project__ascii {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+}
+@media (hover: hover) {
+  .project:hover .project__open {
+    background: var(--bright);
+    color: var(--ink);
+    box-shadow: 0 0 0 3px var(--bright);
+  }
+  .project:hover .project__open span {
+    color: var(--ink);
+  }
+  .project:hover .project__art::after {
+    border-color: rgb(255 255 255 / 0.5);
+  }
+}
+.project__copy {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.project__caption {
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font: 500 12.5px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.projects-more {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .projects {
+    gap: 40px 20px;
+  }
+  .project {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 640px) {
+  .projects {
+    gap: 40px 0;
+  }
+  .project {
+    grid-column: 1 / -1;
+  }
+  .projects.is-short .project:nth-child(n + 5) {
+    display: none;
+  }
+  .projects-more:not([hidden]) {
+    display: flex;
+    width: 100%;
+    margin-top: 32px;
+  }
+}
+
+/* A technology: its logo and its name. The logo follows the text's size and colour. */
+.tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+.tech__logo {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.project__tags span,
+.chips span {
+  padding: 3px 9px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  font: 400 12px/1.5 var(--font-mono);
+  color: var(--subtle);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Filtering: cards that stay morph to their new places. */
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+.icon-btn--lg {
+  width: 46px;
+  height: 46px;
+}
+.section--work[data-view="ring"] .overview,
+.section--work[data-view="grid"] .ring {
+  display: none;
+}
+
+/* ── The ring ─────────────────────────────────────────────────────────── */
+.ring {
+  position: relative;
+}
+.ring__stage {
+  /* 16:10, like most of the screenshots: 80% of a phone, about 40% of a desktop,
+     and short enough to leave the project name on screen. carousel.js builds the ring around it. */
+  --card-w: min(max(41vw, min(80vw, 132px + 44.8vw, 525px)), max(240px, 58svh), 1000px);
+  --card-h: calc(var(--card-w) * 0.625);
+  /* Room above and below for the arrows, and for cards swinging closer. */
+  --band: 68px;
+  position: relative;
+  height: calc(var(--card-h) + var(--band) * 2);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  /* The ring fades out at both sides of the screen. */
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.ring__stage.is-dragging {
+  cursor: grabbing;
+}
+.ring__stage:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 8px 12%;
+  border: 1px dashed rgb(255 255 255 / 0.35);
+  border-radius: 24px;
+  pointer-events: none;
+}
+.ring__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 40% at 50% 50%, rgb(255 255 255 / 0.09), transparent 72%);
+}
+.ring__track {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: opacity 400ms var(--ease-out), filter 400ms var(--ease-out);
+}
+.ring.is-reloading .ring__track {
+  opacity: 0.2;
+  filter: blur(6px);
+}
+.slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+  will-change: transform;
+}
+.slot__card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: clamp(14px, calc(var(--card-w) * 0.03), 26px);
+  background: #000;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
+  transition: border-color var(--dur-3) var(--ease-out);
+}
+.slot.is-center .slot__card {
+  border-color: rgb(255 255 255 / 0.35);
+}
+.slot__ascii,
+.slot__color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* Before the ASCII version is drawn, or from file://, a halftone stands in. */
+.slot__card:not(.has-ascii) .slot__ascii {
+  filter: grayscale(1) contrast(1.7) brightness(0.75);
+}
+.slot__card:not(.has-ascii)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle, transparent 0.9px, #000 1.5px) 0 0 / 5px 5px;
+  opacity: 0.8;
+}
+.slot__color {
+  z-index: 2;
+}
+.slot__index {
+  position: absolute;
+  top: clamp(10px, calc(var(--card-w) * 0.022), 20px);
+  left: clamp(10px, calc(var(--card-w) * 0.022), 20px);
+  z-index: 4;
+  padding: 0.28em 0.4em 0.17em;
+  border-radius: 0.4em;
+  background: rgb(0 0 0 / 0.8);
+  font: 900 clamp(18px, calc(var(--card-w) * 0.036), 32px)/1 var(--font-dot);
+  font-variation-settings: "ROND" 100;
+  color: #fff;
+}
+.slot__label {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  padding: 3.2em 1.3em 1.1em;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  font: 500 clamp(11px, calc(var(--card-w) * 0.019), 16px)/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity var(--dur-3) var(--ease-out), translate var(--dur-3) var(--ease-out);
+}
+.slot.is-center .slot__label {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ASCII arrows above and below the centre. --heat rises as a card settles. */
+.ring__scan {
+  --heat: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ring__arrow {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  font: 700 12px/1.1 var(--font-mono);
+  white-space: pre;
+  color: #fff;
+  opacity: calc(0.45 + var(--heat) * 0.55);
+  text-shadow: 0 0 calc(4px + var(--heat) * 10px) rgb(255 255 255 / calc(0.3 + var(--heat) * 0.5));
+  translate: -50% 0;
+}
+.ring__arrow--top {
+  bottom: calc(50% + var(--card-h) / 2 + 9px);
+  animation: arrow-bob 1.6s var(--ease-out) infinite alternate;
+}
+.ring__arrow--bottom {
+  top: calc(50% + var(--card-h) / 2 + 9px);
+  animation: arrow-bob 1.6s var(--ease-out) infinite alternate-reverse;
+}
+@keyframes arrow-bob {
+  from { translate: -50% -4px; }
+  to { translate: -50% 4px; }
+}
+
+/* ── Pengwy on the ice ───────────────────────────────────────────────────── */
+.ring__floor {
+  position: relative;
+  z-index: 3;
+  height: 128px;
+  margin-top: -36px;
+  /* Clip sideways only, so Pengwy's bubble can rise above the floor. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.ice {
+  position: absolute;
+  inset: auto 0 12px;
+  height: 18px;
+  overflow: hidden;
+  font: 400 12px/18px var(--font-mono);
+  white-space: pre;
+  color: var(--faint);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  animation: ice-drift 60s linear infinite;
+}
+@keyframes ice-drift {
+  to { text-indent: -400px; }
+}
+.pip {
+  position: absolute;
+  bottom: 26px;
+  left: var(--x, 30%);
+  translate: -50% 0;
+}
+.pip__body {
+  position: relative;
+  display: block;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bright);
+  cursor: pointer;
+}
+.pip__body:hover .pip__art {
+  text-shadow: 0 0 12px rgb(255 255 255 / 0.6);
+}
+.pip__art {
+  margin: 0;
+  font: 600 13px/1.02 var(--font-mono);
+  letter-spacing: 0;
+  white-space: pre;
+  user-select: none;
+}
+.pip[data-mode="slide"] .pip__art {
+  rotate: -2deg;
+}
+.pip__trail {
+  position: absolute;
+  bottom: 6px;
+  font: 600 13px/1 var(--font-mono);
+  color: var(--muted);
+  white-space: pre;
+}
+.pip__trail[data-side="left"] { right: 100%; }
+.pip__trail[data-side="right"] { left: 100%; }
+.pip.is-hopping .pip__body {
+  animation: hop 520ms var(--ease-out);
+}
+@keyframes hop {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -18px; }
+  70% { translate: 0 0; scale: 1.06 0.94; }
+}
+.pip__bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 12px;
+  background: rgb(12 12 13 / 0.92);
+  font: 500 12px/1.45 var(--font-mono);
+  color: var(--bright);
+  white-space: normal;
+  opacity: 0;
+  translate: -50% 6px;
+  scale: 0.96;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out), translate var(--dur-3) var(--ease-spring), scale var(--dur-3) var(--ease-spring);
+}
+.pip__bubble.is-on {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+.pip__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-right: 1px solid rgb(255 255 255 / 0.3);
+  border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(12 12 13 / 0.92);
+  rotate: 45deg;
+}
+
+/* ── The line under the ring ──────────────────────────────────────────── */
+.ring__caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  margin-top: 8px;
+}
+.ring__now {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.ring__now .project__meta {
+  gap: 18px;
+}
+.ring__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.ring__total {
+  font: 500 12px/1 var(--font-mono);
+  color: var(--muted);
+}
+/* Same height for every project, so nothing below moves as the ring turns:
+   a long title is set smaller instead of taking a second line. */
+.ring__name {
+  --title: clamp(26px, 3vw, 40px);
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  container-type: inline-size;
+}
+.ring__title {
+  display: grid;
+  align-content: center;
+  min-height: calc(var(--title) * 1.15);
+  font-size: min(var(--title), max(20px, 180cqi / var(--chars, 1)));
+  letter-spacing: -0.035em;
+}
+.ring__sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+/* One line, always there: a project without logos leaves the button where it was. */
+.ring__tech {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--subtle);
+}
+
+/* ── The parade ───────────────────────────────────────── */
+.parade {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 70;
+  height: 150px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.parade__pip {
+  position: absolute;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 0;
+  margin: 0;
+  font: 600 12px/1.05 var(--font-mono);
+  white-space: pre;
+  color: #fff;
+  text-shadow: 0 0 10px rgb(0 0 0);
+  translate: -200px 0;
+  animation: march 7.5s linear var(--d) forwards;
+}
+@keyframes march {
+  to { translate: calc(100vw + 40px) 0; }
+}
+
+@media (max-width: 860px) {
+  .ring__stage {
+    mask-image: none;
+  }
+  .ring__floor {
+    height: 136px;
+    margin-top: -20px;
+  }
+  /* Pengwy's bubble lands here on a narrow screen. */
+  .ring__arrow--bottom {
+    display: none;
+  }
+  .ring__caption {
+    gap: 10px;
+  }
+  /* Room for a two-line title or subtitle. */
+  .ring__name {
+    min-height: 85px;
+  }
+  /* Logos alone on a narrow screen; the names stay for screen readers. */
+  .ring__tech {
+    font-size: 15px;
+  }
+  .ring__tech-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .icon-btn--lg {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring__arrow,
+  .ice {
+    animation: none;
+  }
+  .ring__pause {
+    display: none;
+  }
+  .parade__pip {
+    animation: none;
+    translate: calc(16px + var(--n) * 90px) 0;
+  }
+  .ice {
+    display: none;
+  }
+}

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Capabilities, as a showcase: a list of skills, and a stage that shows the
    work behind the chosen one. On narrow screens the stage opens under its
-   skill. Everything comes from SKILLS in script.js.
+   skill. Everything comes from SKILLS in content.js.
    ========================================================================== */
 (() => {
   "use strict";
@@ -57,7 +57,7 @@
                 <p class="work__text">${esc(p.text)}</p>
                 ${p.work.open
                   ? `<button class="text-link work__open" type="button" data-open="${esc(p.work.open)}">Read case study <span aria-hidden="true">↗</span></button>`
-                  : `<a class="text-link work__open" href="#laxus">See it in LAXUS <span aria-hidden="true">↑</span></a>`}
+                  : `<a class="text-link work__open" href="#laxus">See it in LAXUS <span aria-hidden="true">↓</span></a>`}
               </figcaption>
             </figure>`)
             .join("")}</div>

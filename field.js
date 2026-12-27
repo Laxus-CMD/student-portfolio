@@ -7,9 +7,8 @@
    the artwork's luminance, quiet zones behind the text and the pointer's
    ripples. Under the pointer the characters change.
 
-   Everything in the launch section sits on the same character grid: the
-   field publishes the cell size (--cw, --ch) and where the content starts
-   (--col, --row) as CSS variables on the section.
+   The field publishes its cell size (--cw, --ch) as CSS variables on the
+   section, and keeps the characters quiet behind the text.
    ========================================================================== */
 (() => {
   "use strict";
@@ -20,7 +19,6 @@
   const MAX_RIPPLES = 6;
   const MAX_FIELD_PIXELS = 5_200_000;
   const FIGURE_SCALE = 1.15;
-  const MARK_ASPECT = 662 / 194;
   const RIPPLE_LIFE = 1500;
   const RIPPLE_REACH = 210;
   const INTRO_MS = 1100;
@@ -47,30 +45,6 @@
   /** A cell rounded to whole canvas pixels, so every character lands on the pixel grid. */
   function snapCell(cell, scale) {
     return { w: Math.max(4, Math.round(cell.w * scale)) / scale, h: Math.max(6, Math.round(cell.h * scale)) / scale };
-  }
-
-  /** Where the mark, signature, action and caption sit, counted in cells. */
-  function launchGrid(view, cell) {
-    const { w: cw, h: ch } = cell;
-    const narrow = view.w < 720;
-    const markRows = Math.max(3, Math.round(clamp(narrow ? 44 : 60, Math.min(view.w * (narrow ? 0.15 : 0.086), view.h * 0.18), 200) / ch));
-    const markW = markRows * ch * MARK_ASPECT;
-    const textScale = cw <= 7 ? 1.5 : 1;
-    const line = Math.ceil(textScale);
-    const rows = Math.floor(view.h / ch);
-    const block = markRows + 1 + line * (narrow ? 2 : 1) + 3 + line;
-    const col = Math.round(clamp(narrow ? 20 : 40, view.w * 0.086, 300) / cw);
-    // Phones: the text sits in the upper part and the figure rises below it.
-    const row = narrow
-      ? Math.max(Math.ceil(96 / ch), Math.round(rows * 0.2))
-      : Math.max(Math.ceil(88 / ch), Math.round((rows - block) / 2) - 1);
-    const edge = clamp(24, view.w * 0.026, 44);
-    const captionRows = line + 2;
-    return {
-      cw, ch, col, row, markRows, markW, textScale, line,
-      captionCol: Math.round(edge / cw),
-      captionRow: rows - captionRows - Math.max(1, Math.round(edge / ch)),
-    };
   }
 
   /**
@@ -408,13 +382,10 @@ void main() {
     const publishGrid = () => {
       const v = view();
       const scale = fieldScale(v.w, v.h, devicePixelRatio || 1);
-      const g = launchGrid(v, snapCell(cellSize(v.w, v.h), scale));
-      const vars = {
-        "--cw": `${g.cw}px`, "--ch": `${g.ch}px`, "--col": g.col, "--row": g.row, "--mark-rows": g.markRows,
-        "--mark-w": `${g.markW}px`, "--ts": g.textScale, "--line": g.line, "--cap-col": g.captionCol, "--cap-row": g.captionRow,
-      };
-      for (const [k, v2] of Object.entries(vars)) section.style.setProperty(k, String(v2));
-      return g;
+      const cell = snapCell(cellSize(v.w, v.h), scale);
+      section.style.setProperty("--cw", `${cell.w}px`);
+      section.style.setProperty("--ch", `${cell.h}px`);
+      return cell;
     };
     publishGrid();
 
@@ -443,9 +414,8 @@ void main() {
 
     const relayout = () => {
       const v = view();
-      const g = publishGrid();
+      const cell = publishGrid();
       field.resize(v.w, v.h, devicePixelRatio || 1);
-      const cell = { w: g.cw, h: g.ch };
       const text = rel(content);
       const cap = caption && caption.offsetParent ? rel(caption) : null;
       const figure = art ? placeFigure(v, text, art) : null;
@@ -476,13 +446,12 @@ void main() {
     }
     const loop = (now) => {
       raf = 0;
-      // Covered by the profile sliding over it: nothing to see, so nothing to draw.
-      if (still || !visible || document.hidden || section.dataset.covered === "1") return;
+      if (still || !visible || document.hidden) return;
       draw(now, false);
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (!raf && !still && visible && !document.hidden && section.dataset.covered !== "1") {
+      if (!raf && !still && visible && !document.hidden) {
         lastTick = performance.now();
         raf = requestAnimationFrame(loop);
       }
@@ -538,10 +507,17 @@ void main() {
       if (still) draw(performance.now(), true); else start();
     });
 
+    // The graphics driver can drop the canvas. The CSS dots stand in, and nothing else breaks.
+    canvas.addEventListener("webglcontextlost", () => {
+      still = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      section.dataset.rendering = "fallback";
+    });
+
     section.dataset.rendering = still ? "still" : "running";
     relayout();
     start();
-    return { wake: start };
   }
 
   window.LxsField = { mount };

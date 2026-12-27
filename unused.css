@@ -1,0 +1,102 @@
+/* Not linked from index.html. Rules left over from an earlier layout, kept here until
+   the owner says they can go. */
+/* Tiles, with a light that follows the pointer. Painted with layered
+   backgrounds, so they need no extra element and never change layout. */
+.tile,
+.project {
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-tile);
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+}
+.tile.is-lit,
+.project.is-lit {
+  border-color: transparent;
+  background:
+    radial-gradient(520px circle at var(--mx) var(--my), rgb(255 255 255 / 0.045), transparent 55%) padding-box,
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    radial-gradient(240px circle at var(--mx) var(--my), rgb(255 255 255 / 0.4), transparent 70%) border-box,
+    linear-gradient(var(--edge), var(--edge)) border-box;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(22px, 2.4vw, 32px);
+}
+.tile__foot {
+  margin-top: auto;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Profile: a bento of tiles. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile--bio { grid-column: span 7; grid-row: span 2; justify-content: space-between; }
+.tile--bio p:not(.eyebrow, .lead) { max-width: 52ch; font-size: 16px; }
+.tile--bio .lead { max-width: 20ch; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -0.04em; }
+.tile--clock { grid-column: span 5; }
+.tile--clock .dot-figure { font-size: clamp(48px, 5.4vw, 76px); }
+.tile--stat { grid-column: span 6; min-height: 220px; }
+.tile--stat:nth-of-type(3) { grid-column: span 5; }
+.tile--edu { grid-column: span 12; }
+.tile--stat .dot-figure { margin-top: 4px; }
+
+.list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--edge);
+}
+.list__title {
+  color: var(--bright);
+  font-weight: 600;
+}
+.list__sub {
+  font-size: 14px;
+  color: var(--muted);
+}
+.list__date {
+  font: 400 12.5px/1.6 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  font: 500 10.5px/1.6 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bright);
+  vertical-align: 3px;
+}
+
+.section-head--split {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 32px;
+}
+
+
+/* From the old responsive block */
+  .tile--bio { grid-column: span 12; grid-row: auto; }
+  .tile--clock { grid-column: span 12; }
+  .tile--stat,
+  .tile--stat:nth-of-type(3) { grid-column: span 4; }
+  .tile--stat,
+  .tile--stat:nth-of-type(3) { grid-column: span 12; min-height: 0; }
+  .tile--stat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 20px; }
+  .tile--stat .eyebrow { grid-column: 1 / -1; }
+  .tile--stat .tile__foot { margin: 0; padding-bottom: 6px; }

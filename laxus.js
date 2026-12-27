@@ -77,17 +77,25 @@
       for (let i = 0; i < seed.length; i++) seed[i] = Math.random();
       if (!logo) return;
       // The mark sits high in the panel, about four fifths of the width.
-      const markCols = Math.round(cols * (w < 560 ? 0.9 : 0.78));
+      const fits = (0.4 * h * 662) / 194 / cw; // never taller than two fifths of the panel
+      const markCols = Math.round(w < 860 ? cols * 0.88 : Math.min(cols * 0.78, fits));
       const markRows = Math.max(4, Math.round(((markCols * cw) / 662) * 194 / ch));
       const off = document.createElement("canvas");
       off.width = markCols;
       off.height = markRows;
       const o = off.getContext("2d", { willReadFrequently: true });
       o.drawImage(logo, 0, 0, markCols, markRows);
-      const data = o.getImageData(0, 0, markCols, markRows).data;
+      let data;
+      try {
+        data = o.getImageData(0, 0, markCols, markRows).data;
+      } catch {
+        // Opened from file://, the browser will not let a page read its own images: show the mark as drawn.
+        $(".lx-unveil__logo", box).hidden = false;
+        return;
+      }
       const left = Math.floor((cols - markCols) / 2);
       // Narrow screens stack the text under the mark, so its place can't depend on the height.
-      const top = w < 860 ? Math.ceil(84 / ch) : Math.max(2, Math.round(rows * 0.2));
+      const top = w < 860 ? Math.ceil(48 / ch) : Math.max(2, Math.round(rows * 0.09));
       box.style.setProperty("--mark-bottom", `${(top + markRows) * ch}px`);
       for (let y = 0; y < markRows; y++)
         for (let x = 0; x < markCols; x++) {
@@ -223,7 +231,7 @@
   }
 
   /* ========================================================================
-     3. The products: one full-width showcase each.
+     3. The products: a list, and a showcase for the chosen one.
      ======================================================================== */
   const ESC = String.fromCharCode(0);
   function terminalLines() {
@@ -303,89 +311,152 @@
     );
   }
 
-  function renderProducts() {
-    const box = $("[data-lx-products]", root);
-    box.innerHTML =
-      L.products
-        .map((p, i) => {
-          const media =
-            p.media.type === "image"
-              ? `<div class="lx-media lx-media--shot" data-lx-shot>
-                   <img class="lx-media__ascii" src="${esc(p.media.src)}" alt="" style="object-position:${esc(p.media.position || "center")}" loading="lazy" draggable="false">
-                   <img class="lx-media__color" src="${esc(p.media.src)}" alt="${esc(p.media.alt || p.name)}" style="object-position:${esc(p.media.position || "center")}" loading="lazy" draggable="false">
-                   <span class="lx-media__readout" aria-hidden="true">RENDER <b data-lx-readout>000</b>%</span>
-                 </div>`
-              : `<div class="lx-media lx-media--term" data-lx-term>
-                   <div class="lx-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>LAXUS Command — pwsh</span></div>
-                   <pre class="lx-term" role="img" aria-label="The LAXUS CMD startup screen, followed by a Council run: PRIME plans, BARBATOS builds, VIDAR reviews and AEON tags the release."></pre>
-                 </div>`;
-          return `
-          <article class="lx-product" id="lx-${esc(p.id)}" data-reveal>
-            <header class="lx-product__head">
-              <p class="eyebrow"><span class="index">${esc(p.code)}</span> ${esc(p.kind)}</p>
-              <p class="eyebrow lx-status${p.wip ? " lx-status--wip" : ""}"><span class="live-dot" aria-hidden="true"></span>${esc(p.status)}</p>
-            </header>
-            <h3 class="lx-product__name"><span class="lx-product__brand">LAXUS</span><span class="lx-product__bar" aria-hidden="true">|</span><span data-scramble>${esc(p.name)}</span></h3>
-            ${media}
-            <div class="lx-product__body">
-              <p class="lx-product__summary">${esc(p.summary)}</p>
-              <ul class="lx-product__points">${p.points.map((t, j) => `<li><span aria-hidden="true">${pad2(j + 1)}</span>${esc(t)}</li>`).join("")}</ul>
-              <div class="lx-product__side">
-                <div class="chips">${p.stack.map(tech).join("")}</div>
-                ${p.link ? `<a class="launch-action launch-action--inline" href="${esc(p.link.href)}" target="_blank" rel="noopener"><span class="launch-bracket" aria-hidden="true">[</span><span class="launch-label">${esc(p.link.label)}</span><span class="launch-bracket" aria-hidden="true">]</span></a>` : ""}
-                ${p.project ? `<button class="text-link lx-case" type="button" data-lx-case="${esc(p.project)}">Read the case study <span aria-hidden="true">↗</span></button>` : ""}
-              </div>
-            </div>
-            <span class="lx-product__num" aria-hidden="true">${pad2(i + 1)}</span>
-          </article>`;
-        })
-        .join("") +
-      L.reserved
-        .map(
-          (r) => `
-          <div class="lx-reserved" data-reveal>
-            <p class="eyebrow"><span class="index">${esc(r.code)}</span> Reserved</p>
-            <p class="lx-reserved__name">LAXUS <span aria-hidden="true">|</span> ${esc(r.name)}</p>
-            <p class="lx-reserved__kind">${esc(r.kind)} · in development</p>
-          </div>`,
-        )
-        .join("");
+  function productCard(p, i) {
+    const pos = esc(p.media.position || "center");
+    const media =
+      p.media.type === "image"
+        ? `<div class="lx-media lx-media--shot" data-lx-shot>
+             <img class="lx-media__ascii" src="${esc(p.media.src)}" alt="" style="object-position:${pos}" loading="lazy" draggable="false">
+             <img class="lx-media__color" src="${esc(p.media.src)}" alt="${esc(p.media.alt || p.name)}" style="object-position:${pos}" loading="lazy" draggable="false">
+             <span class="lx-media__readout" aria-hidden="true">RENDER <b data-lx-readout>000</b>%</span>
+           </div>`
+        : `<div class="lx-media lx-media--term" data-lx-term>
+             <div class="lx-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>LAXUS Command — pwsh</span></div>
+             <pre class="lx-term" role="img" aria-label="The LAXUS CMD startup screen, followed by a Council run: PRIME plans, BARBATOS builds, VIDAR reviews and AEON tags the release."></pre>
+           </div>`;
+    return `
+      <article class="lx-product" id="lx-${esc(p.id)}" role="tabpanel" aria-labelledby="lx-pick-${esc(p.id)}"${i ? " hidden" : ""}>
+        <header class="lx-product__head">
+          <h3 class="lx-product__name"><span class="lx-product__brand">LAXUS</span><span class="lx-product__bar" aria-hidden="true">|</span><span>${esc(p.name)}</span></h3>
+          <p class="lx-product__kind">${esc(p.kind)}</p>
+        </header>
+        ${media}
+        <div class="lx-product__body">
+          <p class="lx-product__summary">${esc(p.summary)}</p>
+          <ul class="lx-product__points">${p.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <div class="lx-product__side">
+            <div class="chips">${p.stack.map(tech).join("")}</div>
+            ${p.link ? `<a class="launch-action launch-action--inline" href="${esc(p.link.href)}" target="_blank" rel="noopener"><span class="launch-bracket" aria-hidden="true">[</span><span class="launch-label">${esc(p.link.label)}</span><span class="launch-bracket" aria-hidden="true">]</span><span class="sr-only"> (opens in a new tab)</span></a>` : ""}
+            ${p.project ? `<button class="text-link lx-case" type="button" data-lx-case="${esc(p.project)}" aria-label="Read the case study: ${esc(p.name)}">Read the case study <span aria-hidden="true">↗</span></button>` : ""}
+          </div>
+        </div>
+      </article>`;
+  }
 
-    $$("[data-lx-term]", box).forEach(terminal);
-
-    // Screenshots arrive in ASCII and resolve into colour as they scroll in.
-    const shots = $$("[data-lx-shot]", box);
-    shots.forEach((shot) => {
-      const a = $(".lx-media__ascii", shot);
-      const src = a.getAttribute("src");
-      window.LxsRing?.asciiImage?.(src, a.style.objectPosition)?.then((url) => {
+  /** A screenshot starts in ASCII and resolves into colour, once, the first time it is seen. */
+  function resolveShot(shot) {
+    const ascii = $(".lx-media__ascii", shot);
+    const readout = $("[data-lx-readout]", shot);
+    const show = (p) => {
+      shot.style.setProperty("--reveal", p.toFixed(4));
+      readout.textContent = String(Math.round(p * 100)).padStart(3, "0");
+      shot.classList.toggle("is-done", p === 1); // the counter leaves the picture
+    };
+    if (still()) return show(1);
+    let seen = false;
+    whileVisible(
+      shot,
+      async () => {
+        if (seen) return;
+        seen = true;
+        const url = await window.LxsRing?.asciiImage?.(ascii.getAttribute("src"), ascii.style.objectPosition);
         if (url) {
-          a.src = url;
-          a.style.objectPosition = "center";
+          ascii.src = url;
+          ascii.style.objectPosition = "center";
           shot.classList.add("has-ascii");
         }
-      });
-    });
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      for (const shot of shots) {
-        const r = shot.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) continue;
-        const p = still() ? 1 : clamp(0, (innerHeight * 0.92 - r.top) / (r.height * 0.95 + innerHeight * 0.25), 1);
-        shot.style.setProperty("--reveal", p.toFixed(4));
-        $("[data-lx-readout]", shot).textContent = String(Math.round(p * 100)).padStart(3, "0");
-      }
-    };
-    const queue = () => frame || (frame = requestAnimationFrame(update));
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
-    update();
+        const from = performance.now() + 250;
+        const step = (now) => {
+          const t = clamp(0, (now - from) / 900, 1);
+          show(1 - (1 - t) ** 3);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+      () => {},
+    );
+  }
 
+  /** Arrow keys, Home and End in a list of tabs. `select(i, true)` also moves the focus. */
+  function tabKeys(list, tabs, select) {
+    list.addEventListener("keydown", (e) => {
+      const at = tabs.indexOf(document.activeElement);
+      if (at < 0) return;
+      const n = tabs.length;
+      const to = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      select((to + n) % n, true);
+    });
+  }
+  const markTabs = (tabs, i, focus) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", String(j === i));
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    if (focus) tabs[i].focus();
+  };
+
+  function renderProducts() {
+    const box = $("[data-lx-products]", root);
+    box.innerHTML = `
+      <div class="lx-council">
+        <div class="lx-council__list">
+          <div class="lx-council__tabs" role="tablist" aria-label="Products" aria-orientation="vertical">
+            ${L.products
+              .map(
+                (p, i) => `
+              <button class="lx-agent-tab" type="button" role="tab" id="lx-pick-${esc(p.id)}" aria-controls="lx-${esc(p.id)}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">
+                <span class="lx-agent-tab__code">${esc(p.code)}</span>
+                <span class="lx-agent-tab__name">${esc(p.name)}</span>
+                <span class="lx-agent-tab__role">${esc(p.wip ? "In progress" : p.status)}</span>
+              </button>`,
+              )
+              .join("")}
+          </div>
+          ${L.reserved
+            .map(
+              (r) => `
+            <p class="lx-agent-tab lx-agent-tab--reserved">
+              <span class="lx-agent-tab__code">${esc(r.code)}</span>
+              <span class="lx-agent-tab__name">${esc(r.name)}</span>
+              <span class="lx-agent-tab__role">Reserved</span>
+            </p>`,
+            )
+            .join("")}
+        </div>
+        <div class="lx-products">${L.products.map(productCard).join("")}</div>
+      </div>`;
+
+    const tabs = $$("[role=tab]", box);
+    const cards = $$(".lx-product", box);
+    const select = (i, focus = false) => {
+      markTabs(tabs, i, focus);
+      cards.forEach((c, j) => (c.hidden = j !== i));
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+    tabKeys($("[role=tablist]", box), tabs, select);
+
+    $$("[data-lx-term]", box).forEach(terminal);
+    $$("[data-lx-shot]", box).forEach(resolveShot);
     box.addEventListener("click", (e) => {
       const b = e.target.closest("[data-lx-case]");
       if (b) window.dispatchEvent(new CustomEvent("lx:open-project", { detail: b.dataset.lxCase }));
     });
+  }
+
+  /** The four parts of the line share one place; the tabs choose which one shows. */
+  function mountPanels() {
+    const list = $(".lx-tabs", root);
+    const tabs = $$("[role=tab]", list);
+    const select = (i, focus = false) => {
+      markTabs(tabs, i, focus);
+      tabs.forEach((t, j) => (document.getElementById(t.getAttribute("aria-controls")).hidden = j !== i));
+      window.moveThumb?.(list);
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+    tabKeys(list, tabs, select);
+    return { show: (name) => select(tabs.findIndex((t) => t.id === `lx-show-${name}`)) };
   }
 
   /* ========================================================================
@@ -464,16 +535,16 @@
     const gen = L.generations[0];
     box.innerHTML = `
       <div class="lx-council__head">
-        <p class="eyebrow"><span class="index">02</span> Agents · Generation ${esc(gen.id)}</p>
-        <h3 class="lx-council__title" data-scramble>${esc(gen.name)}</h3>
+        <h3 class="lx-council__title">${esc(gen.name)}</h3>
         <p class="lx-council__note">${esc(gen.note)}</p>
       </div>
-      <div class="lx-council" data-reveal>
-        <div class="lx-council__list" role="tablist" aria-label="Agents" aria-orientation="vertical">
+      <div class="lx-council">
+        <div class="lx-council__list">
+          <div class="lx-council__tabs" role="tablist" aria-label="Agents" aria-orientation="vertical">
           ${gen.agents
             .map(
               (a, i) => `
-            <button class="lx-agent-tab" role="tab" id="lx-tab-${a.sigil}" aria-controls="lx-agent" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-agent="${i}" style="--accent:${a.accent}">
+            <button class="lx-agent-tab" type="button" role="tab" id="lx-tab-${a.sigil}" aria-controls="lx-agent" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-agent="${i}" style="--accent:${a.accent}">
               <span class="lx-agent-tab__code">${esc(a.code)}</span>
               <span class="lx-agent-tab__name">${esc(a.name)}</span>
               <span class="lx-agent-tab__role">${esc(a.role)}</span>
@@ -481,13 +552,14 @@
             </button>`,
             )
             .join("")}
-          <div class="lx-agent-tab lx-agent-tab--reserved" aria-hidden="true">
+          </div>
+          <p class="lx-agent-tab lx-agent-tab--reserved">
             <span class="lx-agent-tab__code">${esc(gen.next.code)}</span>
             <span class="lx-agent-tab__name">${esc(gen.next.label)}</span>
-            <span class="lx-agent-tab__role">soon</span>
-          </div>
+            <span class="lx-agent-tab__role">Reserved</span>
+          </p>
         </div>
-        <article class="lx-agent" id="lx-agent" role="tabpanel" tabindex="0" aria-live="polite"></article>
+        <article class="lx-agent" id="lx-agent" role="tabpanel"></article>
       </div>`;
 
     const panel = $(".lx-agent", box);
@@ -512,11 +584,7 @@
       const n = gen.agents.length;
       const from = gen.agents[(i - 1 + n) % n];
       const to = gen.agents[(i + 1) % n];
-      tabs.forEach((t, j) => {
-        t.setAttribute("aria-selected", String(j === i));
-        t.tabIndex = j === i ? 0 : -1;
-      });
-      if (focus) tabs[i].focus();
+      markTabs(tabs, i, focus);
       panel.setAttribute("aria-labelledby", tabs[i].id);
       box.style.setProperty("--accent", a.accent);
       const swap = () => {
@@ -555,16 +623,7 @@
     }
 
     tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
-    $(".lx-council__list", box).addEventListener("keydown", (e) => {
-      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (e.key === "Home" || e.key === "End") {
-        e.preventDefault();
-        return select(e.key === "Home" ? 0 : tabs.length - 1, true);
-      }
-      if (!k) return;
-      e.preventDefault();
-      select((current + k + tabs.length) % tabs.length, true);
-    });
+    tabKeys($("[role=tablist]", box), tabs, select);
     select(0);
     whileVisible(
       box,
@@ -586,7 +645,7 @@
   /* ========================================================================
      5. The ecosystem: products, agents and the loop they work in.
      ======================================================================== */
-  function renderEcosystem(council) {
+  function renderEcosystem(council, panels) {
     const box = $("[data-lx-eco]", root);
     const gen = L.generations[0];
     const host = L.products.find((p) => p.id === "cmd") || L.products.at(-1);
@@ -660,6 +719,7 @@
     }
 
     function wire() {
+      if (!box.clientWidth) return; // its panel is closed; opening it resizes the box
       svg.replaceChildren();
       packets.forEach((p) => p.remove());
       packets = [];
@@ -677,9 +737,11 @@
         if (e.label) {
           const at = path.getPointAtLength(len / 2);
           const text = document.createElementNS(NS, "text");
-          const leftSide = e.kind === "up" && at.x > 70;
+          // Stacked agents: the loop runs down the right edge, so its label sits inside, between two agents.
+          const inside = e.kind === "back" && at.x > box.clientWidth - 90;
+          const leftSide = inside || (e.kind === "up" && at.x > 70);
           text.setAttribute("x", at.x + (leftSide ? -8 : 8));
-          text.setAttribute("y", at.y + (e.kind === "back" ? 16 : 4));
+          text.setAttribute("y", at.y + (e.kind === "back" && !inside ? 16 : 4));
           text.setAttribute("class", "lx-wire__label");
           text.setAttribute("text-anchor", leftSide ? "end" : e.kind === "back" ? "middle" : "start");
           text.textContent = e.label;
@@ -716,8 +778,9 @@
     box.addEventListener("click", (e) => {
       const b = e.target.closest("[data-agent]");
       if (!b) return;
-      council.select(+b.dataset.agent);
-      $("[data-lx-council]", root).scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" });
+      panels.show("council");
+      council.select(+b.dataset.agent, true);
+      $("#lx-explore").scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" });
     });
 
     let frame = 0;
@@ -737,18 +800,16 @@
     const m = L.method;
     $("[data-lx-method]", root).innerHTML = `
       <header class="lx-block__head">
-        <p class="eyebrow"><span class="index">04</span> Agentic engineering</p>
-        <h3 class="lx-block__title" data-scramble>${esc(m.title)}</h3>
+        <h3 class="lx-block__title">${esc(m.title)}</h3>
       </header>
-      <div class="lx-method__intro" data-reveal>
+      <div class="lx-method__intro">
         <p class="lx-method__lead">${esc(m.lead)}</p>
         <dl class="pf-spec">${m.tools.map((t) => `<div><dt>${tech(t.name)}</dt><dd>${esc(t.use)}</dd></div>`).join("")}</dl>
       </div>
       <ol class="lx-method">${m.steps
         .map(
-          (s, i) => `
-        <li data-reveal style="--i:${i % 3}">
-          <p class="pf-readout__label"><span>${pad2(i + 1)}</span></p>
+          (s) => `
+        <li>
           <h4>${esc(s.name)}</h4>
           <p class="lx-method__text">${esc(s.text)}</p>
           <p class="lx-method__proof">${esc(s.proof)}</p>
@@ -766,8 +827,9 @@
 
   renderIntro();
   renderProducts();
+  const panels = mountPanels();
   const council = renderCouncil();
-  renderEcosystem(council);
+  renderEcosystem(council, panels);
   renderMethod();
   renderPrinciple();
   unveil($("[data-lx-unveil]", root));

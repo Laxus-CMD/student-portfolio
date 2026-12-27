@@ -5,14 +5,23 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 ## Editing the site
 
 - Update identity, education, navigation and contact markup in `index.html`.
-- Edit the project, experience, skill and FAQ arrays in `script.js`. Projects appear in array order and share one gallery and detail template.
+- Edit the project, experience, skill and FAQ arrays in `content.js`. Projects appear in array order and share one gallery and detail template.
 - Keep project images in `assets/projects/images/`. The EISSS CRM screenshot shows the local read-only demo with synthetic data.
-- The palette, typography, spacing scale and responsive layouts live in `styles.css`. It follows the LXS design system: black canvas, hairline edges, white as the only accent, Geist / Geist Mono / Doto (fonts in `assets/fonts/`, SIL OFL).
-- The launch screen is the LXS ASCII field: a WebGL2 shader in `field.js` that forms the artwork in `assets/lxs/figure.js` out of characters and ripples under the pointer. Without WebGL2 it falls back to a still dot grid; with reduced motion it draws one still frame.
+- The palette, typography, spacing scale, buttons, masthead and dialogs live in `styles.css`. Each section has its own sheet: `intro.css`, `work.css`, `journey.css`, `capabilities.css`, `about.css`, `education.css` and `laxus.css`. The lower sections load theirs just before the section in `index.html`, so keep that order.
+- The design follows the LXS design system: black canvas, hairline edges, white as the only accent, Geist / Geist Mono / Doto (fonts in `assets/fonts/`, SIL OFL).
+- The introduction sits on the LXS ASCII field: a WebGL2 shader in `field.js` that forms the artwork in `assets/lxs/figure.js` out of characters and ripples under the pointer. Without WebGL2 it falls back to a still dot grid; with reduced motion it draws one still frame.
+
+## Selected work
+
+Overview is the default view. Phones show the first four projects with a button for the rest. Ring is the turning gallery in `carousel.js`, built the first time someone opens it. The site remembers the view only after a visitor picks one. Pengwy the penguin lives in `penguin.js`. Press P while the ring or the footer button has focus to release the penguins.
+
+## Contact
+
+The site has no server, so it cannot send mail. The drawer (`contact.js`) hands the message to the visitor's email app or copies it. The draft stays in the browser tab until it is cleared. Keep the wording honest: nothing on the page may say a message was sent.
 
 ## Experience and capabilities
 
-Both are drawn from the arrays in `script.js`.
+Both are drawn from the arrays in `content.js`.
 
 - **Experience** (`journey.js`, `journey.css`): each `EXPERIENCE` entry is a step in the timeline, newest first. Entries with an `image` also show it under the heading. Phones show only the ones marked `photo: true`.
 - **Capabilities** (`capabilities.js`, `capabilities.css`): each `SKILLS` entry lists the work that shows it in `proof`, best piece first. Pictures come from the project or LAXUS product.
@@ -31,4 +40,4 @@ GitHub Pages serves the root of the main branch. [Open the portfolio](https://la
 
 ## LAXUS section
 
-The LAXUS product line (`#laxus`) is drawn entirely from `laxus-data.js` by `laxus.js`. To add a product, a reserved slot, an agent or a new agent generation, add an entry to `window.LAXUS` in `laxus-data.js`; the showroom, the council, the ecosystem diagram and the counts update on their own. Products use either a screenshot (`media: { type: "image", src }`) or the CMD terminal (`media: { type: "terminal" }`). Set `wip: true` on a product that is still being built.
+The LAXUS product line (`#laxus`) is drawn entirely from `laxus-data.js` by `laxus.js`. To add a product, a reserved slot, an agent or a new agent generation, add an entry to `window.LAXUS` in `laxus-data.js`; the Products, Council and Ecosystem tabs and the counts update on their own. Products use either a screenshot (`media: { type: "image", src }`) or the CMD terminal (`media: { type: "terminal" }`). Set `wip: true` on a product that is still being built.

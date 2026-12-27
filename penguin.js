@@ -4,7 +4,7 @@
    Pengwy waddles about and blinks. Spin the ring hard and Pengwy belly-slides with
    it, off one edge and back in from the other, like the ring itself. When a
    project settles under the scan line Pengwy reads its name out. Click Pengwy for
-   a word. Press P anywhere for a parade.
+   a word. The footer button, or P while the ring has focus, starts a parade.
    ========================================================================== */
 (() => {
   "use strict";
@@ -57,7 +57,7 @@
     };
   }
 
-  function mount(floor) {
+  function mount(floor, { onSpeak } = {}) {
     const pip = floor.querySelector(".pip");
     const art = pip.querySelector(".pip__art");
     const trail = pip.querySelector(".pip__trail");
@@ -151,7 +151,9 @@
       pip.classList.remove("is-hopping");
       void pip.offsetWidth;
       pip.classList.add("is-hopping");
-      say(QUIPS[quip++ % QUIPS.length]);
+      const line = QUIPS[quip++ % QUIPS.length];
+      say(line);
+      onSpeak?.(line);
     });
 
     let settleTimer = 0;
@@ -182,20 +184,24 @@
       const p = document.createElement("pre");
       p.className = "parade__pip";
       p.style.setProperty("--d", `${i * 0.42}s`);
+      p.style.setProperty("--n", count - 1 - i);
       p.dataset.lead = i === 0 ? "1" : "";
       box.appendChild(p);
     }
     document.body.appendChild(box);
     const pips = [...box.children];
     let t = 0;
-    const flag = ["  [make it happen]", "   |", "   |"];
-    const walk = setInterval(() => {
+    const step = () => {
       t++;
       pips.forEach((p, i) => {
-        const f = (FRAMES[(t + i) % 2 ? "walkA" : "walkB"]).join("\n");
+        const f = FRAMES[(t + i) % 2 ? "walkA" : "walkB"].join("\n");
         p.textContent = (i === 0 ? flag.join("\n") + "\n" : "\n\n\n") + f;
       });
-    }, 180);
+    };
+    const flag = ["  [make it happen]", "   |", "   |"];
+    step();
+    // With reduced motion they stand in line instead of walking past.
+    const walk = reduce.matches ? 0 : setInterval(step, 180);
     const life = reduce.matches ? 2500 : 9000;
     setTimeout(() => {
       clearInterval(walk);
@@ -203,10 +209,11 @@
     }, life);
   }
 
+  // P works while the ring, Pengwy or the footer button has focus. A page-wide letter
+  // key would fire by accident for people who use voice control.
   addEventListener("keydown", (e) => {
     if ((e.key !== "p" && e.key !== "P") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target.closest?.("input, textarea, [contenteditable], dialog")) return;
-    parade();
+    if (e.target.closest?.("#ring, [data-parade]")) parade();
   });
 
   window.LxsPengwy = { mount, parade };

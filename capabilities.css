@@ -1,9 +1,6 @@
 /* ==========================================================================
    Capabilities: large names, and a stage for the work
    ========================================================================== */
-.proof-head {
-  margin-top: var(--section);
-}
 .proof {
   position: relative;
 }
@@ -290,7 +287,6 @@
   .work__open {
     grid-area: auto;
     justify-self: start;
-    min-height: 40px;
   }
   .reel {
     flex-wrap: wrap;
