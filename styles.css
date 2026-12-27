@@ -1438,7 +1438,7 @@ details p {
   filter: none;
 }
 /* Blurring a large picture costs a frame or two, so pictures only rise and fade. */
-[data-reveal]:is(img, .chapter, .project, :has(img)) {
+[data-reveal]:is(img, .project, :has(img)) {
   filter: none;
 }
 /* Settled cards answer the pointer at once, without the arrival delay. */

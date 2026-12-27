@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Experience, as chapters. Each large card holds one headline and one picture,
-   and pins while the next slides over it. Entries without a picture follow,
-   set in type. Everything comes from EXPERIENCE in script.js.
+   Experience, as a timeline: newest first, one marker per entry. A clock marks
+   the current role and a check a finished one. The pictures beside it come from
+   the same entries. Everything comes from EXPERIENCE in script.js.
    ========================================================================== */
 (() => {
   "use strict";
@@ -9,38 +9,31 @@
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-  /** The project's technologies that have a logo. */
-  function techRow(project) {
-    const tech = window.LxsTech;
-    const tags = tech ? (project?.tags ?? []).filter(tech.has) : [];
-    return tags.length ? `<ul class="chapter__tech" role="list" aria-label="Built with">${tags.map((t) => `<li>${tech.tag(t)}</li>`).join("")}</ul>` : "";
-  }
+  const icon = (shape) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+  const DONE = icon('<path d="m5 12.5 4.5 4.5L19 7.5" />');
+  const NOW = icon('<circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />');
 
-  function chapter(e, i, projects) {
-    const kind = !e.image ? "type" : e.photo ? "photo" : "shot";
-    return `<li class="chapter chapter--${kind}${e.figure ? " chapter--figure" : ""}" style="--n:${i}" data-reveal>
-      <div class="chapter__copy">
-        <p class="chapter__date">${e.current ? '<span class="live-dot" aria-hidden="true"></span>' : ""}${esc(e.date)}</p>
-        <h3 class="chapter__headline">${e.figure ? `<span class="chapter__figure">${esc(e.figure)}</span> ` : ""}${esc(e.headline)}</h3>
-        <div class="chapter__story">
-          ${e.note ? `<p class="chapter__note">${esc(e.note)}</p>` : ""}
-          <p class="chapter__role">${esc(e.role)}</p>
-          <p class="chapter__org">${esc(e.org)}</p>
-          ${techRow(projects.find((p) => p.id === e.project))}
-        </div>
-        ${e.project ? `<button class="launch-action launch-action--inline" type="button" data-open="${esc(e.project)}" aria-label="Read case study: ${esc(e.role)}">
-          <span class="launch-bracket" aria-hidden="true">[</span><span class="launch-label">Read case study</span><span class="launch-bracket" aria-hidden="true">]</span>
-        </button>` : ""}
+  const item = (e) => `<li class="timeline__item${e.current ? " is-current" : ""}" data-reveal>
+      <span class="timeline__mark">${e.current ? NOW : DONE}<span class="sr-only">${e.current ? "Current" : "Finished"}</span></span>
+      <div class="timeline__body">
+        <p class="timeline__date">${esc(e.date)}</p>
+        <h3 class="timeline__role">${esc(e.role)}</h3>
+        <p class="timeline__org">${esc(e.org)}</p>
+        ${e.note ? `<p class="timeline__note">${esc(e.note)}</p>` : ""}
+        ${e.project ? `<button class="timeline__more text-link" type="button" data-open="${esc(e.project)}" aria-label="Read case study: ${esc(e.role)}">Read case study</button>` : ""}
       </div>
-      ${e.image ? `<div class="chapter__art"><img src="${esc(e.image)}" alt="${esc(e.alt)}" loading="lazy" style="object-position:${esc(e.position || "left top")}"></div>` : ""}
     </li>`;
-  }
 
-  function mount(root, entries, { projects = [], onOpen } = {}) {
+  const shot = (e) => `<figure class="shot${e.wide ? " shot--wide" : ""}${e.photo ? " shot--photo" : ""}" data-reveal>
+      <img src="${esc(e.image)}" alt="${esc(e.alt)}" loading="lazy" style="object-position:${esc(e.position || "left top")}">
+      <figcaption>${esc(e.caption)}</figcaption>
+    </figure>`;
+
+  function mount(root, entries, { shots, onOpen } = {}) {
     if (!root) return;
-    // Two lists, so the pinned cards let go before the ones set in type arrive.
-    const list = (items) => (items.length ? `<ol class="journey__list">${items.map((e, i) => chapter(e, i, projects)).join("")}</ol>` : "");
-    root.innerHTML = list(entries.filter((e) => e.image)) + list(entries.filter((e) => !e.image));
+    root.innerHTML = `<ol class="timeline" role="list">${entries.map(item).join("")}</ol>`;
+    if (shots) shots.innerHTML = entries.filter((e) => e.image).map(shot).join("");
     root.addEventListener("click", (e) => {
       const open = e.target.closest("[data-open]");
       if (open) onOpen?.(open.dataset.open);
