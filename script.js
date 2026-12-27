@@ -167,52 +167,32 @@ projectsBox.addEventListener("pointerover", (e) => {
 });
 projectsBox.addEventListener("focusin", (e) => e.target.matches(":focus-visible") && sweep(e.target.closest(".project")));
 
-/* Case-study dialog */
-const isFigure = (v) => /^[\d.,%$+≥≤~ –—-]+[a-z%]{0,3}$/i.test(v.replace(/^(USD|PHP)\s/, ""));
-const modal = $("#project-modal");
-let openIndex = 0;
-function showProject(p) {
-  openIndex = PROJECTS.indexOf(p);
-  $("#modal-count").innerHTML = `<span aria-hidden="true">${pad2(openIndex + 1)} / ${pad2(PROJECTS.length)}</span><span class="sr-only">${esc(p.title)}, project ${openIndex + 1} of ${PROJECTS.length}</span>`;
-  $("#modal-content").innerHTML = `
-    <div class="modal__hero">
-      <div>
-        <h2 id="modal-title" tabindex="-1">${esc(p.title)}</h2>
-        <p class="lead">${esc(p.subtitle)}</p>
-        <p>${esc(p.summary)}</p>
-        ${p.links.length ? `<div class="actions">${p.links.map((l, i) => `<a class="btn ${i ? "" : "btn--primary"}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</div>` : ""}
-      </div>
-      <dl class="modal__facts">
-        <div><dt>Type</dt><dd>${kindOf(p)}</dd></div>
-        <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-        <div><dt>When</dt><dd>${esc(p.year)}</dd></div>
-        <div><dt>Context</dt><dd>${esc(p.context)}</dd></div>
-        ${p.team ? `<div><dt>Team</dt><dd>${esc(p.team)}</dd></div>` : ""}
-      </dl>
-    </div>
-    <div class="modal__art"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}"></div>
-    <div class="modal__body">
-      <section><h3>Problem</h3><p>${esc(p.problem)}</p></section>
-      <section><h3>Contribution and decisions</h3><ol class="steps">${p.process.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></section>
-    </div>
-    <section>
-      <h3>Outcome</h3>
-      <dl class="outcomes">${p.outcomes.map((o) => `<div class="outcome"><dt class="${isFigure(o.value) ? "dot-figure dot-figure--sm" : ""}">${esc(o.value)}</dt><dd>${esc(o.label)}</dd></div>`).join("")}</dl>
-    </section>
-    <p class="project__tags">${p.tags.map(LxsTech.tag).join("")}</p>`;
-  modal.scrollTop = 0;
+/* The opened project. case.js moves the picture and title between here and there. */
+const onScreen = (el) => {
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > r.height * 0.3;
+};
+function placeOf(id, returning) {
+  if (currentView === "ring") {
+    const card = ring?.current().id === id && $(".slot.is-center .slot__card");
+    return card && onScreen(card) ? { art: card, ascii: $(".slot__ascii", card) } : null;
+  }
+  const button = $(`[data-project="${id}"]`, projectsBox);
+  const card = button?.closest(".project");
+  if (!card?.checkVisibility()) return null; // filtered out, or behind "Show all"
+  const art = $(".project__art", card);
+  if (returning) {
+    card.classList.add("is-in");
+    if (!onScreen(art)) card.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+  return onScreen(art) ? { art, title: $("h3", card), around: projectsBox.children, focus: button } : null;
 }
-function openProject(id) {
-  const p = PROJECTS.find((x) => x.id === id);
-  if (!p) return;
-  showProject(p);
-  modal.showModal(); // the browser gives the focus back to the opener on close
-  $("#modal-title").focus({ preventScroll: true });
-}
-modal.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-step]");
-  if (b) showProject(PROJECTS[(openIndex + Number(b.dataset.step) + PROJECTS.length) % PROJECTS.length]);
+const cases = window.LxsCase.mount($("#project-modal"), PROJECTS, {
+  kindOf,
+  placeOf,
+  onToggle: (open) => ring?.setAuto(!open && !ringPaused), // the ring waits where it was left
 });
+const openProject = (id) => cases.open(id);
 $("#projects").addEventListener("click", (e) => {
   const hit = e.target.closest("[data-project]");
   if (hit) openProject(hit.dataset.project);

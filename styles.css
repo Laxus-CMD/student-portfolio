@@ -78,6 +78,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--mast-h) + 16px);
   background: var(--ink);
+  scrollbar-gutter: stable; /* the page does not shift when a dialog hides its scrollbar */
 }
 body {
   margin: 0;
@@ -891,134 +892,6 @@ details p {
   font-size: 14.5px;
 }
 
-/* The case study. */
-.modal {
-  width: min(1080px, 100vw - 24px);
-}
-.modal__panel {
-  display: grid;
-  gap: clamp(28px, 4vw, 44px);
-  padding: clamp(12px, 2vw, 24px) clamp(16px, 4vw, 48px) clamp(24px, 4vw, 48px);
-}
-/* Stays in reach however far the case study scrolls. */
-.modal__bar {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px clamp(16px, 4vw, 48px);
-  background: var(--raised);
-}
-.modal__bar .btn {
-  background: var(--hover);
-}
-.modal__count {
-  margin-right: auto;
-  font: 900 24px/1 var(--font-dot);
-  font-variation-settings: "ROND" 100;
-  white-space: nowrap;
-  color: var(--bright);
-}
-.modal__hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-.modal__hero h2 {
-  font-size: clamp(32px, 4.6vw, 60px);
-}
-.modal__hero .actions {
-  gap: 10px;
-  margin-top: 20px;
-}
-.modal__hero .lead {
-  margin: 14px 0 12px;
-}
-.modal__facts {
-  display: grid;
-  gap: 0;
-}
-.modal__facts div {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 12px;
-  padding-block: 10px;
-  border-top: 1px solid var(--edge);
-  font-size: 14px;
-}
-.modal__facts dt {
-  font: 500 12px/2 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.modal__facts dd {
-  color: var(--fg);
-}
-.modal__art {
-  overflow: hidden;
-  border: 1px solid var(--edge);
-  border-radius: 16px;
-  background: var(--panel);
-}
-.modal__art img {
-  width: 100%;
-  height: auto;
-}
-.modal__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: 32px;
-}
-.modal__body section {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-}
-.steps {
-  counter-reset: step;
-  display: grid;
-  gap: 14px;
-}
-.steps li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px;
-  color: var(--subtle);
-  font-size: 14.5px;
-}
-.steps li::before {
-  content: counter(step, decimal-leading-zero);
-  font: 500 12px/1.9 var(--font-mono);
-  color: var(--faint);
-}
-.outcomes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: 20px 32px;
-  margin-top: 16px;
-}
-.outcome {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-}
-.outcome dt:not(.dot-figure) {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-  color: var(--bright);
-}
-.outcome dd {
-  font-size: 14.5px;
-  color: var(--subtle);
-}
-
 /* ── Toast ────────────────────────────────────────────────────────────── */
 .toast {
   position: fixed;
@@ -1103,10 +976,6 @@ html.is-filtering [data-reveal] {
   }
 }
 @media (max-width: 860px) {
-  .modal__hero,
-  .modal__body {
-    grid-template-columns: 1fr;
-  }
   .drawer {
     width: calc(100vw - 16px);
     height: auto;
@@ -1137,20 +1006,8 @@ html.is-filtering [data-reveal] {
   .mast .btn {
     padding-inline: 13px;
   }
-  .modal__bar .btn {
-    padding-inline: 14px;
-  }
 }
 @media (max-width: 350px) {
-  .modal__bar {
-    gap: 6px;
-  }
-  .modal__bar .btn {
-    padding-inline: 9px;
-  }
-  .modal__count {
-    font-size: 18px;
-  }
   .segmented > button {
     padding-inline: 7px;
     font-size: 13px;

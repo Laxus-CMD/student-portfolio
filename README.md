@@ -15,6 +15,8 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 
 Overview is the default view. Phones show the first four projects with a button for the rest. Ring is the turning gallery in `carousel.js`, built the first time someone opens it. The site remembers the view only after a visitor picks one. Pengwy the penguin lives in `penguin.js`. Press P while the ring or the footer button has focus to release the penguins.
 
+Opening a project runs through `case.js` and `case.css`. All case studies sit in one row that scrolls sideways, so swipes, arrow keys and buttons move between them. The picture and title travel from the card to the case study and back. With reduced motion it opens and closes at once.
+
 ## Contact
 
 The site has no server, so it cannot send mail. The drawer (`contact.js`) hands the message to the visitor's email app or copies it. The draft stays in the browser tab until it is cleared. Keep the wording honest: nothing on the page may say a message was sent.

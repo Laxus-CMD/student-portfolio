@@ -1,0 +1,355 @@
+/* ==========================================================================
+   The opened project. On a phone it fills the screen. On a computer it is a
+   panel with the projects before and after it showing at the sides.
+   ========================================================================== */
+.cases {
+  --w: 100%; /* one page */
+  --art: min(62.5vw, 56dvh);
+  --pad: 16px;
+  --bar: 48px;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--ink);
+  box-shadow: none;
+}
+/* case.js moves it, so it skips the entrance other dialogs share. */
+.cases,
+.cases[open] {
+  opacity: 1;
+  scale: none;
+  translate: none;
+  transition: none;
+}
+.cases::backdrop,
+.cases[open]::backdrop {
+  background: none;
+  backdrop-filter: none;
+  transition: none;
+}
+.cases__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 12px;
+  padding-inline: calc((100% - var(--w)) / 2);
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.cases__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── One project ──────────────────────────────────────────────────────── */
+.case {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: auto contain; /* a sideways swipe reaches the row */
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a50 transparent;
+  background: var(--panel);
+}
+.case__art {
+  height: var(--art);
+  overflow: hidden;
+  background: var(--raised);
+}
+.case__art img,
+img.cases__fly {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 18px max(var(--pad), env(safe-area-inset-right)) calc(var(--bar) + 60px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+}
+.case__no {
+  margin-bottom: 8px;
+  font: 900 20px/1.2 var(--font-dot);
+  font-variation-settings: "ROND" 100;
+  color: var(--subtle);
+}
+.case h2 {
+  width: fit-content;
+  font-size: 38px;
+  line-height: 1.04;
+}
+.case .lead {
+  margin: 8px 0 12px;
+  font-size: 17px;
+  color: var(--bright);
+}
+.case .actions {
+  gap: 10px;
+  margin-top: 20px;
+}
+.case__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 18px 16px;
+}
+.case__facts dt {
+  margin-bottom: 3px;
+  font: 500 12.5px/1.5 var(--font-mono);
+  color: var(--muted);
+}
+.case__facts dd {
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--bright);
+  text-wrap: pretty;
+}
+.case section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.case h3 {
+  font-size: 21px;
+}
+.case .outcomes {
+  margin-top: 4px;
+}
+.case .project__tags {
+  margin-top: 16px;
+}
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 14px;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  color: var(--subtle);
+  font-size: 14.5px;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font: 500 12px/1.9 var(--font-mono);
+  color: var(--faint);
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 20px 32px;
+}
+.outcome {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.outcome dt:not(.dot-figure) {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--bright);
+}
+.outcome dd {
+  font-size: 14.5px;
+  color: var(--subtle);
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────── */
+.cases__round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--bar);
+  height: var(--bar);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #232326;
+  color: var(--bright);
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.cases__round svg {
+  width: 20px;
+}
+.cases__close {
+  position: absolute;
+  z-index: 3;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  background: rgb(0 0 0 / 0.8);
+}
+.cases__bar {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  gap: 8px;
+  padding: 40px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: linear-gradient(transparent, var(--panel) 52%);
+  pointer-events: none;
+}
+.cases__bar button {
+  pointer-events: auto;
+}
+.cases__next {
+  flex: 1;
+  min-width: 0;
+  height: var(--bar);
+  padding: 0 20px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bright);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.cases__next svg {
+  display: none;
+}
+.cases :is(.cases__round, .cases__next):active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .cases__round:hover {
+    background: var(--bright);
+    color: var(--ink);
+  }
+  .cases__next:hover {
+    background: #d4d4d8;
+  }
+}
+
+/* The picture and the title on their way between the page and the case study. */
+.cases__fly {
+  position: absolute;
+  z-index: 2;
+  max-width: none;
+  pointer-events: none;
+}
+.cases__word {
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  white-space: nowrap;
+  color: var(--bright);
+  will-change: transform;
+}
+
+/* ── Computers ────────────────────────────────────────────────────────── */
+@media (min-width: 900px) and (min-height: 500px) {
+  .cases {
+    --w: min(1020px, 100vw - 192px);
+    --side: calc((100% - var(--w)) / 2);
+    --art: min(var(--w) * 0.625, 56dvh);
+    --pad: clamp(28px, 3.2vw, 44px);
+    --bar: 52px;
+  }
+  .cases__track {
+    gap: 24px;
+  }
+  .case {
+    flex-basis: var(--w);
+    height: calc(100% - 28px);
+    margin-top: 28px;
+    border-radius: 26px 26px 0 0;
+    background: #141416;
+    transition: opacity 420ms var(--ease-out), translate 420ms var(--ease-out);
+  }
+  .case__art {
+    border-radius: 26px 26px 0 0;
+  }
+  .case:not(.is-current) {
+    opacity: 0.42;
+    translate: 0 36px;
+  }
+  .case__in {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 44px 56px;
+    padding: 34px var(--pad) 56px;
+  }
+  .case h2 {
+    font-size: clamp(44px, 4.2vw, 60px);
+  }
+  .case .lead {
+    margin: 12px 0 14px;
+    font-size: 22px;
+  }
+  .case__summary {
+    font-size: 17px;
+  }
+  .case__facts {
+    gap: 22px 20px;
+    margin-top: 34px;
+  }
+  .case__facts dd {
+    font-size: 16px;
+  }
+  /* The story runs down the wide side, the outcome sits beside it. */
+  .case__problem,
+  .case__work {
+    grid-column: 1;
+  }
+  .case__outcome {
+    grid-area: 2 / 2 / span 2;
+  }
+  .case .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cases__close {
+    top: 46px;
+    right: calc(var(--side) + 22px);
+  }
+  .cases__bar {
+    display: contents;
+  }
+  .cases__bar button {
+    position: absolute;
+    z-index: 3;
+    top: calc(50% - 26px);
+    left: calc(var(--side) / 2 - 26px);
+  }
+  .cases__bar .cases__next {
+    display: grid;
+    place-items: center;
+    left: auto;
+    right: calc(var(--side) / 2 - 26px);
+    width: var(--bar);
+    padding: 0;
+    background: #232326;
+    color: var(--bright);
+  }
+  .cases__next svg {
+    display: block;
+    width: 20px;
+  }
+  .cases__next span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 900px) and (min-height: 500px) and (hover: hover) {
+  .cases__bar .cases__next:hover {
+    background: var(--bright);
+    color: var(--ink);
+  }
+}
