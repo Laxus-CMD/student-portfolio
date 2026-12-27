@@ -405,14 +405,15 @@
     </dialog>
 
     <!-- ───────────── Case study ───────────── -->
-    <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
-      <div class="modal__bar">
-        <p class="modal__count" id="modal-count" role="status"></p>
-        <button class="btn" type="button" data-step="-1">Previous</button>
-        <button class="btn" type="button" data-step="1">Next</button>
-        <button class="icon-btn" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+    <link rel="stylesheet" href="case.css" />
+    <dialog class="cases" id="project-modal" aria-labelledby="modal-title">
+      <p class="sr-only" role="status" data-case-status></p>
+      <div class="cases__track"></div>
+      <div class="cases__bar">
+        <button class="cases__round" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <button class="cases__next" type="button" data-step="1"><span>Next: <b data-next-name></b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
       </div>
-      <div class="modal__panel" id="modal-content"></div>
+      <button class="cases__round cases__close" type="button" data-case-close aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
     </dialog>
 
     <div class="toast" id="toast" role="status"></div>
@@ -428,6 +429,7 @@
     <script src="laxus.js"></script>
     <script src="journey.js"></script>
     <script src="capabilities.js"></script>
+    <script src="case.js"></script>
     <script src="script.js"></script>
     <script src="contact.js"></script>
   </body>
