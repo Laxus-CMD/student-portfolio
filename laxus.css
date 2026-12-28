@@ -890,7 +890,12 @@
 }
 @media (forced-colors: active) {
   .lx-unveil__field {
+    forced-color-adjust: none;
     background: #000;
+  }
+  .lx-agent-tab[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
   }
   .lx-wire {
     stroke: CanvasText;

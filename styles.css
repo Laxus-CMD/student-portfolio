@@ -1102,7 +1102,7 @@ html.is-filtering [data-reveal] {
     background: CanvasText;
   }
   .tech__logo {
-    color: CanvasText;
+    fill: CanvasText;
   }
 }
 /* The mark is a white picture: on a light contrast theme it needs turning over. */
