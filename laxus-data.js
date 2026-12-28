@@ -121,7 +121,7 @@ window.LAXUS = {
     {
       id: "I",
       name: "The LAXUS Engineering Council",
-      note: "Specialised engineering roles that run inside LAXUS | CMD. Each one directs existing AI models to a single discipline: they are not independently trained models.",
+      note: "Specialized engineering roles that run inside LAXUS | CMD. Each one directs existing AI models to a single discipline: they are not independently trained models.",
       next: { code: "LXS-F-005", label: "Generation II" },
       /* Listed in the order work flows through them. */
       agents: [

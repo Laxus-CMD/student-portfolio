@@ -635,7 +635,7 @@ p {
 .launch-action::before {
   content: "";
   position: absolute;
-  inset: calc(var(--ch) * -1) calc(var(--cw) * -1);
+  inset: -6px -10px;
 }
 .launch-label {
   padding: 0 var(--tw);
@@ -718,15 +718,10 @@ p {
   margin-top: 8px;
 }
 .launch-action--inline {
-  --cw: 10px;
-  --ch: 18px;
   --tw: 10px;
   --tl: 40px;
   font-size: 15px;
   cursor: pointer;
-}
-.launch-action--inline::before {
-  inset: -6px -10px;
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────── */
@@ -1108,6 +1103,28 @@ details p {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+  [role="tab"][aria-selected="true"] > * {
+    color: inherit;
+  }
+  /* Shapes drawn with a background, and logos that take the text's colour. */
+  .live-dot,
+  .dot-colon::before,
+  .dot-colon::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .tech__logo {
+    fill: CanvasText;
+  }
+}
+/* The mark is a white picture: on a light contrast theme it needs turning over. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  :is(.brand__mark, .footer__mark, .menu__bar img) {
+    filter: invert(1);
+  }
+  .mast[data-over="launch"] .brand__mark {
+    filter: none;
   }
 }
 

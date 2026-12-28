@@ -126,6 +126,12 @@
   font-size: 14.5px;
 }
 
+/* System colours put a solid plate behind each line, so tight lines would cover each other. */
+@media (forced-colors: active) {
+  .pf-title {
+    line-height: 1.25;
+  }
+}
 @media (max-width: 860px) {
   .pf-body,
   .pf-readout {
