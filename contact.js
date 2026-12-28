@@ -38,7 +38,8 @@
     if (f.name === "name") return value ? "" : "Enter your name.";
     if (f.name === "message") return value ? "" : "Write a message.";
     if (!value) return "Enter your email address, so I can reply.";
-    return f.checkValidity() ? "" : "Enter a full email address, like name@example.com.";
+    // The browser accepts name@example, which nobody can reply to.
+    return f.checkValidity() && /@.+\.[^.]+$/.test(value) ? "" : "Enter a full email address, like name@example.com.";
   }
   function check(f) {
     const problem = problemWith(f);
