@@ -22,6 +22,7 @@
   let links = [];
   let bend = 0, rate = 0; // the curve, from -1 to 1, and how fast it is changing
   let lastY = scrollY, lastT = 0, frame = 0;
+  const dialogs = [...document.querySelectorAll("dialog")];
 
   /** Page positions, read while nothing is bent. */
   function measure() {
@@ -36,22 +37,24 @@
     frame = 0;
     const dt = Math.min(0.032, Math.max(0.001, (now - lastT) / 1000));
     lastT = now;
-    const speed = (scrollY - lastY) / innerHeight / dt; // screens a second
-    lastY = scrollY;
+    // Read once, before anything is written: each read after a write would lay the page out again.
+    const top = scrollY, screen = innerHeight;
+    const speed = (top - lastY) / screen / dt; // screens a second
+    lastY = top;
     const pull = Math.tanh(speed / 3);
     rate += ((pull - bend) * STIFF - rate * DAMP) * dt;
     bend += rate * dt;
-    if (reduce.matches || document.querySelector("dialog[open]") || (Math.abs(bend) < 0.002 && Math.abs(rate) < 0.02 && !speed)) {
+    if (reduce.matches || dialogs.some((d) => d.open) || (Math.abs(bend) < 0.002 && Math.abs(rate) < 0.02 && !speed)) {
       bend = rate = 0;
       return straighten();
     }
     for (const l of links) {
-      const y = l.y - scrollY;
-      if (y + l.h / 2 < -200 || y - l.h / 2 > innerHeight + 200) {
+      const y = l.y - top;
+      if (y + l.h / 2 < -200 || y - l.h / 2 > screen + 200) {
         if (l.bent) (l.el.style.transform = ""), (l.bent = false);
         continue;
       }
-      const at = Math.min(1, Math.max(0, y / innerHeight));
+      const at = Math.min(1, Math.max(0, y / screen));
       const x = Math.sin(at * Math.PI) * bend * SWAY;
       const turn = Math.cos(at * Math.PI) * bend * -TURN;
       l.el.style.transform = `translate3d(${x.toFixed(2)}px, ${((at - 0.5) * Math.abs(bend) * STRETCH).toFixed(2)}px, 0) rotate(${turn.toFixed(3)}deg)`;
