@@ -94,6 +94,7 @@
     // Pengwy only moves while someone can see it.
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
+      ice?.style.setProperty("animation-play-state", visible ? "running" : "paused");
       wake();
     }).observe(floor);
 
