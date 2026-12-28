@@ -568,10 +568,7 @@ p {
     main > section > * {
       animation: scene-arrive linear backwards, scene-leave linear forwards;
       animation-timeline: view(), view();
-      animation-range: cover 0px cover 62vh, exit 14% exit 100%;
-    }
-    main > section:nth-of-type(even) > * {
-      --lean: -1;
+      animation-range: cover 0px cover 45vh, exit 20% exit 100%;
     }
     main > section:first-of-type > * {
       animation: scene-leave linear forwards;
@@ -581,14 +578,14 @@ p {
     main > section:last-of-type > * {
       animation: scene-arrive linear backwards;
       animation-timeline: view();
-      animation-range: cover 0px cover 62vh;
+      animation-range: cover 0px cover 45vh;
     }
   }
 }
 @keyframes scene-arrive {
   from {
     transform-origin: 50% 0;
-    transform: perspective(1100px) translate3d(calc(var(--lean, 1) * 14vw), 12vh, -420px) rotateX(-46deg) rotateZ(calc(var(--lean, 1) * 7deg));
+    transform: perspective(1100px) translate3d(0, 5vh, -90px) rotateX(-10deg);
     opacity: 0;
   }
   to {
@@ -601,13 +598,10 @@ p {
     transform-origin: 50% 100%;
     transform: perspective(1100px);
   }
-  70% {
-    opacity: 0.2;
-  }
   to {
     transform-origin: 50% 100%;
-    transform: perspective(1100px) translate3d(calc(var(--lean, 1) * -10vw), 10vh, -520px) rotateX(58deg) rotateZ(calc(var(--lean, 1) * -6deg));
-    opacity: 0;
+    transform: perspective(1100px) translate3d(0, 8vh, -130px) rotateX(12deg);
+    opacity: 0.1;
   }
 }
 .section-head {
@@ -695,8 +689,22 @@ p {
   position: relative;
 }
 .contact__title {
-  font-size: clamp(42px, 7.4vw, 112px);
+  font-size: clamp(42px, 9vw, 136px);
   letter-spacing: -0.055em;
+}
+/* The invitation on one side, the ways to answer on the other. */
+.contact__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--edge-strong);
+}
+.contact__foot .actions {
+  margin-top: 0;
 }
 .contact__lead {
   max-width: 44ch;

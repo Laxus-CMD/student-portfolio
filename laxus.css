@@ -149,8 +149,8 @@
   letter-spacing: -0.055em;
   color: var(--bright);
 }
-.lx-phil__line:nth-child(2) { padding-left: 8%; color: var(--subtle); }
-.lx-phil__line:nth-child(3) { padding-left: 16%; color: var(--muted); }
+.lx-phil__line:nth-child(2) { text-align: center; color: var(--subtle); }
+.lx-phil__line:nth-child(3) { text-align: right; color: var(--muted); }
 
 /* ── The four panels: products, council, ecosystem, method ─────────────────────────────── */
 .lx-block__title {

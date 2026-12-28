@@ -7,7 +7,7 @@
 (() => {
   "use strict";
 
-  const COMMIT = 0.2; // how much of the screen the next scene must fill first
+  const COMMIT = 0.35; // how much of the screen the next scene must fill first
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const scenes = [...document.querySelectorAll("main > section")];
   const KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "]);

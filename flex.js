@@ -12,10 +12,10 @@
     ".work-controls, .work-hint, .project, .ring__stage, .ring__floor, .ring__now, .shot, .timeline__item, .proof, .edu-copy, .edu-picks, " +
     ".edu-grad__copy, .edu-grad img, .lx-unveil__text, .lx-latin, .lx-phil__line, .lx-tabs, .lx-council__list, .lx-products, " +
     ".lx-principle, .contact > :not(.contact__grid)";
-  const SWAY = 64; // px sideways, in the middle of the curve
-  const TURN = 3.4; // degrees, at its ends
-  const STRETCH = 90; // px apart, top to bottom
-  const STIFF = 120, DAMP = 11; // loose enough to swing past once
+  const SWAY = 10; // px sideways, in the middle of the curve
+  const TURN = 0.4; // degrees, at its ends
+  const STRETCH = 26; // px apart, top to bottom
+  const STIFF = 120, DAMP = 20; // settles without swinging back and forth
 
   const main = document.querySelector("main");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
