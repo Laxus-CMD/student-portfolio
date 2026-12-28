@@ -62,7 +62,7 @@
   --dur-4: 440ms;
 
   --gutter: clamp(16px, 5vw, 64px);
-  --section: clamp(72px, 8.4vw, 128px);
+  --section: clamp(88px, 7.4vw, 112px);
   --title: clamp(32px, 2.8vw, 44px); /* every section heading */
   --mast-h: 64px;
   interpolate-size: allow-keywords;
@@ -82,7 +82,6 @@ html {
 }
 body {
   margin: 0;
-  background: var(--ink);
   color: var(--fg);
   font: 400 15px/1.55 var(--font-sans);
   letter-spacing: -0.006em;
@@ -554,11 +553,62 @@ p {
 }
 
 /* ── Sections ─────────────────────────────────────────────────────────── */
+/* Every section is a scene: at least a screen tall. */
 .section {
   position: relative;
-  padding-block: var(--section) 0;
-  /* A link lands on the heading, not on the gap above it. */
-  scroll-margin-top: calc(16px - var(--section));
+  min-height: 100svh;
+  padding-block: var(--section);
+  /* A link lands on the scene's own top edge, under the masthead. */
+  scroll-margin-top: calc(-16px - var(--mast-h));
+}
+/* The page rolls like one long body: each block tips up into place as it arrives
+   and rolls back over the top as it leaves. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section > * {
+      animation: scene-arrive linear backwards, scene-leave linear forwards;
+      animation-timeline: view(), view();
+      animation-range: cover 0px cover 62vh, exit 14% exit 100%;
+    }
+    main > section:nth-of-type(even) > * {
+      --lean: -1;
+    }
+    main > section:first-of-type > * {
+      animation: scene-leave linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    main > section:last-of-type > * {
+      animation: scene-arrive linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0px cover 62vh;
+    }
+  }
+}
+@keyframes scene-arrive {
+  from {
+    transform-origin: 50% 0;
+    transform: perspective(1100px) translate3d(calc(var(--lean, 1) * 14vw), 12vh, -420px) rotateX(-46deg) rotateZ(calc(var(--lean, 1) * 7deg));
+    opacity: 0;
+  }
+  to {
+    transform-origin: 50% 0;
+    transform: perspective(1100px);
+  }
+}
+@keyframes scene-leave {
+  from {
+    transform-origin: 50% 100%;
+    transform: perspective(1100px);
+  }
+  70% {
+    opacity: 0.2;
+  }
+  to {
+    transform-origin: 50% 100%;
+    transform: perspective(1100px) translate3d(calc(var(--lean, 1) * -10vw), 10vh, -520px) rotateX(58deg) rotateZ(calc(var(--lean, 1) * -6deg));
+    opacity: 0;
+  }
 }
 .section-head {
   display: grid;
@@ -617,6 +667,13 @@ p {
   color: inherit;
 }
 
+/* The last scene shares its screen with the footer. */
+.section--contact {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 86px);
+}
+
 /* ── Contact ──────────────────────────────────────────────────────────── */
 .contact {
   position: relative;
@@ -666,7 +723,8 @@ p {
 
 /* ── Footer ───────────────────────────────────────────────────────────── */
 .footer {
-  margin-top: var(--section);
+  position: relative;
+  background: var(--ink);
   padding-block: 28px calc(28px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--edge);
 }
@@ -939,11 +997,11 @@ details p {
 /* ── Arriving: a short rise into place ────────────────────────────────── */
 [data-reveal] {
   opacity: 0;
-  translate: 0 12px;
+  translate: 0 36px;
   transition:
-    opacity 320ms var(--ease-out),
-    translate 420ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 40ms);
+    opacity 700ms var(--ease-out),
+    translate 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 [data-reveal].is-in {
   opacity: 1;

@@ -1,14 +1,14 @@
 /* ==========================================================================
    Education
    ========================================================================== */
-.edu {
-  position: relative;
-  margin-top: clamp(32px, 4vw, 56px);
+/* The campus fills the scene from edge to edge. */
+.section--edu {
+  padding-top: 0;
 }
 .edu-scene {
   position: relative;
-  height: clamp(440px, 64vh, 680px);
-  height: clamp(440px, 64svh, 680px);
+  height: 100svh;
+  min-height: 460px;
 }
 .edu-stage {
   position: relative;
@@ -72,7 +72,7 @@
 .edu-copy {
   position: absolute;
   z-index: 4;
-  inset: clamp(24px, 6svh, 64px) 0 auto;
+  inset: calc(var(--mast-h) + clamp(24px, 6svh, 56px)) 0 auto;
 }
 /* The switch: courtyard, dusk, night. */
 .edu-picks {
@@ -94,6 +94,9 @@
 }
 .edu-copy .edu-title {
   max-width: 13ch;
+}
+.edu-copy .eyebrow {
+  margin-bottom: 18px;
 }
 .edu-school {
   margin-top: 20px;

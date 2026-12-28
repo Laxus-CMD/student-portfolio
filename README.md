@@ -11,9 +11,15 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 - The design follows the LXS design system: black canvas, hairline edges, white as the only accent, Geist / Geist Mono / Doto (fonts in `assets/fonts/`, SIL OFL).
 - The introduction sits on the LXS ASCII field: a WebGL2 shader in `field.js` that forms the artwork in `assets/lxs/figure.js` out of characters and ripples under the pointer. Without WebGL2 it falls back to a still dot grid; with reduced motion it draws one still frame.
 
+## Scrolling
+
+The page moves as one body. `flex.js` treats every component in its `LINKS` list as a link in one chain: a scroll bends them along a shared curve, and they swing back into line when it stops. `SWAY`, `TURN` and `STRETCH` set how far.
+
+Each section is a scene at least one screen tall. Its blocks tip into place as they arrive and roll back over the top as they leave; that is a CSS scroll-driven animation in `styles.css`, and browsers without it simply scroll. When a visitor stops between two scenes, `scroll.js` finishes the move in the direction they were going. It never pulls back, any input interrupts it, and it is off with reduced motion.
+
 ## Selected work
 
-Overview is the default view. Phones show the first four projects with a button for the rest. Ring is the turning gallery in `carousel.js`, built the first time someone opens it. The site remembers the view only after a visitor picks one. Pengwy the penguin lives in `penguin.js`. Press P while the ring or the footer button has focus to release the penguins.
+Ring is the default view: the turning gallery in `carousel.js`, built as the section comes near. Overview shows every project at once; phones show the first four with a button for the rest. The site remembers the view only after a visitor picks one. Pengwy the penguin lives in `penguin.js`. Press P while the ring or the footer button has focus to release the penguins.
 
 Opening a project runs through `case.js` and `case.css`. All case studies sit in one row that scrolls sideways, so swipes, arrow keys and buttons move between them. The picture and title travel from the card to the case study and back. With reduced motion it opens and closes at once.
 
