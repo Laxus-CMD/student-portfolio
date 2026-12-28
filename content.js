@@ -32,8 +32,7 @@ const PROJECTS = [
       { value: "Cross-device", label: "sync for signed-in students" },
     ],
     links: [
-      { label: "Open College Hub", href: "https://laxed.space/" },
-      { label: "Source on GitHub", href: "https://github.com/Laxus-CMD/Laxed-College-Hub" },
+      { label: "Visit laxed.space", href: "https://laxed.space/" },
     ],
   },
   {
@@ -140,7 +139,7 @@ const PROJECTS = [
   },
   {
     id: "amarra",
-    caption: "A port labour audit that traced $9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
+    caption: "A port labour audit that traced USD 9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
     image: "assets/projects/images/amarra.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Amarra",
     subtitle: "Port Labour Cost & Auditing Platform",
@@ -195,7 +194,7 @@ const PROJECTS = [
     process: [
       "Reorganized the homepage around engineering services, industries and technology partners.",
       "Added product detail panels so visitors can inspect a line without losing their place on the page.",
-      "Built a showroom from a shared catalog with category filters and search by product name or manufacturer.",
+      "Built a showroom from a shared catalogue with category filters and search by product name or manufacturer.",
     ],
     outcomes: [
       { value: "6 disciplines", label: "in the services directory" },
@@ -264,17 +263,17 @@ const PROJECTS = [
     caption: "Four company workflows translated into Notion databases and live dashboards for a product relaunch.",
     image: "assets/projects/images/notion-relaunch.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Notion Workspace Briefing",
-    subtitle: "EISSSI Product Re-launch",
+    subtitle: "EISSSI Product Relaunch",
     category: "case-study",
     role: "Presenter",
     year: "EISSSI",
-    context: "Company-wide product re-launch",
+    context: "Company-wide product relaunch",
     team: "EISSSI",
     summary:
       "A company-wide briefing positioning Notion against Salesforce, Microsoft 365 and Asana, with four core workflows mapped into databases and live dashboards.",
     tags: ["Notion", "Workflow Design", "Dashboards"],
     problem:
-      "For EISSSI’s product re-launch, the company needed to see how Notion compares with the tools teams already know, and what their own workflows would look like inside it.",
+      "For EISSSI’s product relaunch, the company needed to see how Notion compares with the tools teams already know, and what their own workflows would look like inside it.",
     process: [
       "Positioned Notion against Salesforce, Microsoft 365 and Asana.",
       "Mapped four core company workflows into Notion databases.",
@@ -326,7 +325,7 @@ const SKILLS = [
     ],
   },
   {
-    name: "Frontend Development",
+    name: "Front-End Development",
     desc: "Offline-first, keyboard-friendly React apps.",
     tools: ["React", "Tailwind CSS", "Zustand", "Vite"],
     icon: "layers",
@@ -373,7 +372,7 @@ const SKILLS = [
   {
     name: "Design & Presentation",
     desc: "Turning data and workflows into clear decks and dashboards.",
-    tools: ["Notion", "Figma", "Canva", "TinkerCAD", "Fusion 360"],
+    tools: ["Notion", "Figma", "Canva", "Tinkercad", "Fusion 360"],
     icon: "pen",
     proof: [
       { in: "pcpug-forum", text: "Philippine energy data turned into dashboards for the 30th PCPUG forum." },
@@ -425,7 +424,7 @@ const EXPERIENCE = [
     role: "Engineering Cadetship · Presenter & Designer",
     org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
     date: "Jun — Aug 2026",
-    note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion re-launch briefing.",
+    note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion relaunch briefing.",
     image: "assets/projects/images/pcpug-forum.jpg",
     alt: "The EISSS presentation on a large screen in front of a seated audience.",
     caption: "30th PCPUG Technical Forum",
@@ -455,7 +454,7 @@ const FAQ = [
   },
   {
     q: "What kind of work do you do?",
-    a: "Mostly back-end and full-stack TypeScript (Next.js, Postgres), React frontends, and embedded / signal-processing prototypes on ESP32.",
+    a: "Mostly back-end and full-stack TypeScript (Next.js, Postgres), React front ends, and embedded / signal-processing prototypes on ESP32.",
   },
   {
     q: "How do you use AI in your work?",
