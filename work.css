@@ -235,10 +235,6 @@
   width: 46px;
   height: 46px;
 }
-.section--work[data-view="ring"] .overview,
-.section--work[data-view="grid"] .ring {
-  display: none;
-}
 .overview {
   margin-top: 24px;
   padding-bottom: 60px;

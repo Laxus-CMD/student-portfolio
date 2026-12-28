@@ -152,7 +152,7 @@
 .lx-phil__line:nth-child(2) { padding-left: 8%; color: var(--subtle); }
 .lx-phil__line:nth-child(3) { padding-left: 16%; color: var(--muted); }
 
-/* ── The four panels: products, council, ecosystem, method ─────────────────────────────── */
+/* ── The four panels: products, council, ecosystem, method ─── */
 .lx-block__title {
   margin-bottom: 28px;
   font-size: clamp(24px, 2.2vw, 32px);
@@ -707,7 +707,6 @@
   border-color: var(--accent);
 }
 
-/* ── The closing principle ────────────────────────────────────────────── */
 /* ── The method ───────────────────────────────────────────────────────── */
 .lx-method__intro {
   display: grid;
@@ -776,6 +775,7 @@
   }
 }
 
+/* ── The closing principle ────────────────────────────────────────────── */
 .lx-principle {
   display: grid;
   gap: 4px;
@@ -808,9 +808,6 @@
 
 /* ── Smaller screens ──────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .lx-product__body {
-    grid-template-columns: 1fr 1fr;
-  }
   .lx-council {
     grid-template-columns: 1fr;
   }
@@ -819,8 +816,13 @@
   }
 }
 @media (max-width: 860px) {
+  .lx-unveil {
+    min-height: 0;
+  }
+  /* The text sits under the mark instead of over it. */
   .lx-unveil__foot {
     grid-template-columns: 1fr;
+    margin-top: calc(var(--mark-bottom, 160px) + 4px);
   }
   .lx-agent {
     grid-template-columns: minmax(0, 1fr);
@@ -847,15 +849,6 @@
   }
   .lx-media--shot {
     aspect-ratio: 4 / 3;
-  }
-}
-@media (max-width: 860px) {
-  .lx-unveil {
-    min-height: 0;
-  }
-  /* The text sits under the mark instead of over it. */
-  .lx-unveil__foot {
-    margin-top: calc(var(--mark-bottom, 160px) + 4px);
   }
 }
 .lx-agent .eyebrow {

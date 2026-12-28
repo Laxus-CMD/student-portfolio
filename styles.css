@@ -641,7 +641,7 @@ p {
 .launch-action::before {
   content: "";
   position: absolute;
-  inset: calc(var(--ch) * -1) calc(var(--cw) * -1);
+  inset: -6px -10px;
 }
 .launch-label {
   padding: 0 var(--tw);
@@ -710,15 +710,10 @@ p {
   margin-top: 8px;
 }
 .launch-action--inline {
-  --cw: 10px;
-  --ch: 18px;
   --tw: 10px;
   --tl: 40px;
   font-size: 15px;
   cursor: pointer;
-}
-.launch-action--inline::before {
-  inset: -6px -10px;
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────── */

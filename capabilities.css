@@ -71,14 +71,11 @@
 .stage__works {
   display: grid;
 }
-.work {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-
 /* Changing picture: the new one fades in on top of the old, which stays solid
    underneath until it is covered. The words swap faster, so they never overlap. */
 .work {
+  grid-area: 1 / 1;
+  min-width: 0;
   visibility: hidden;
   transition: visibility 0s var(--dur-3);
 }
