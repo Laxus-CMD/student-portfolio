@@ -54,7 +54,9 @@
         let done;
         turn = new Promise((r) => (done = r));
         try {
-          await img.decode().catch(() => {});
+          // As a blob, the picture is decoded off the main thread. A page opened from file:// cannot fetch, and uses the image itself.
+          const file = location.protocol === "file:" ? null : await fetch(src).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+          if (!file) await img.decode().catch(() => {});
           await before;
           if (document.fonts) await document.fonts.load("600 12px 'Geist Mono Variable'");
           const cols = Math.floor(W / cw), rows = Math.floor(H / ch);
@@ -70,7 +72,7 @@
           const ox = (W - dw) * px, oy = (H - dh) * py;
           // Shrinking a full screenshot is the slow part, so the browser does it aside where it can.
           const small = await window
-            .createImageBitmap?.(img, Math.round(-ox / scale), Math.round(-oy / scale), Math.round(W / scale), Math.round(H / scale), { resizeWidth: cols, resizeHeight: rows, resizeQuality: "medium" })
+            .createImageBitmap?.(file ?? img, Math.round(-ox / scale), Math.round(-oy / scale), Math.round(W / scale), Math.round(H / scale), { resizeWidth: cols, resizeHeight: rows, resizeQuality: "medium" })
             .catch(() => null);
           if (small) sx.drawImage(small, 0, 0);
           else sx.drawImage(img, (ox / W) * cols, (oy / H) * rows, (dw / W) * cols, (dh / H) * rows);
@@ -97,7 +99,8 @@
           const out = document.createElement("canvas");
           out.width = W;
           out.height = H;
-          const ctx = out.getContext("2d");
+          // Kept in memory: on the GPU, reading the finished drawing back would stall the page.
+          const ctx = out.getContext("2d", { willReadFrequently: true });
           ctx.fillStyle = "#000";
           ctx.fillRect(0, 0, W, H);
           ctx.font = `600 ${Math.round(ch * 0.92)}px 'Geist Mono Variable', Consolas, monospace`;
@@ -118,7 +121,8 @@
               ctx.fillText(RAMP[g], x * cw + cw / 2, y * ch + ch / 2 + 0.5);
             }
           }
-          out.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), "image/png");
+          // Chromium packs WebP on another thread, and PNG on this one. Quality 1 loses nothing there.
+          out.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), "image/webp", 1);
         } catch {
           // A page opened from file:// cannot read its own images back. The CSS dither stands in.
           resolve(null);

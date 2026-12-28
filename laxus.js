@@ -45,6 +45,7 @@
     let logo = null;
     let born = 0;
     let raf = 0;
+    let nap = 0;
     let last = 0;
     const pointer = { x: -1, y: -1, t: 0 };
     const ripples = [];
@@ -52,8 +53,7 @@
     const img = new Image();
     img.onload = () => {
       logo = img;
-      build();
-      draw(performance.now(), true);
+      refresh();
     };
     img.src = "assets/lxs/logo.svg";
 
@@ -105,8 +105,14 @@
         }
     }
 
+    /** Fits the grid to the panel. It is only drawn while someone can see it. */
+    function refresh() {
+      build();
+      if (running) draw(performance.now(), true);
+    }
+
     function draw(now, force) {
-      raf = 0;
+      halt(); // one loop, however often it is asked to draw
       if (!force && now - last < 33) return loop();
       last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -169,33 +175,28 @@
       ctx.shadowBlur = 6;
       hot.forEach((line, y) => line.trim() && ctx.fillText(line, 0, y * ch));
       ctx.shadowBlur = 0;
-      loop();
+      if (running && !still()) nap = setTimeout(loop, 26); // the next drawing is 33 ms away
     }
     let running = false;
     function loop() {
-      if (running && !still() && !raf) raf = requestAnimationFrame(draw);
+      if (running && !still()) raf = requestAnimationFrame(draw);
     }
-    const ro = new ResizeObserver(() => {
-      build();
-      draw(performance.now(), true);
-    });
-    ro.observe(box);
-    document.fonts?.ready.then(() => {
-      build();
-      draw(performance.now(), true);
-    });
+    function halt() {
+      cancelAnimationFrame(raf);
+      clearTimeout(nap);
+    }
+    new ResizeObserver(refresh).observe(box);
+    document.fonts?.ready.then(refresh);
     whileVisible(
       box,
       () => {
         if (!born) born = performance.now();
         running = true;
-        loop();
-        if (still()) draw(performance.now(), true);
+        draw(performance.now(), true);
       },
       () => {
         running = false;
-        cancelAnimationFrame(raf);
-        raf = 0;
+        halt();
       },
     );
     box.addEventListener("pointermove", (e) => {
