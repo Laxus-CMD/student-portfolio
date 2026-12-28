@@ -76,6 +76,8 @@ These needed files outside the first round. Their tests are switched on.
 6. **At 768 x 1024 the first lines under the LAXUS heading were on the screen but faded.** Blocks arrive sooner in a tall window.
 7. **Without JavaScript the work section was empty.** It now says so and links to GitHub.
 
+8. **In WebKit about one load in ten could not be scrolled by wheel or key.** It appeared only once the branches were merged. WebKit kept an outdated height for the page: a script could still scroll it, and any change of height freed it (10 of 10 stuck pages). `script.js` now grows the page by a pixel for a moment after it loads. Checked with a script that loads the page and turns the wheel once: stuck in 0 of 68 loads with the fix and 5 of 63 without, run side by side.
+
 The ring's middle card is the largest, and the "click me" box beside the arrow ("tap me" on touch screens) opens it. Both have tests.
 
 ## Open: a design decision

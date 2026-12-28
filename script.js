@@ -505,6 +505,15 @@ function landAgain(last, quiet = 0) {
 }
 addEventListener("load", () => landAgain());
 
+/* WebKit can load the page with an outdated idea of its height, and then neither the wheel nor the keys
+   move it. A change of height puts that right, so the page grows by a pixel for a moment. */
+addEventListener("load", () => {
+  setTimeout(() => {
+    document.body.style.paddingBottom = "1px";
+    setTimeout(() => (document.body.style.paddingBottom = ""), 100);
+  }, 100);
+});
+
 document.fonts?.ready.then(() => {
   $$(".segmented").forEach(moveThumb);
   updateNav(true);
