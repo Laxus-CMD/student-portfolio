@@ -119,6 +119,46 @@ for (const id of ["about", "work", "experience", "education", "laxus", "contact"
     await expectAt(page, id);
   });
 
+test.describe("when the fonts are slow", () => {
+  /** Holds the fonts back until the test lets them go. */
+  async function holdFonts(page) {
+    let go;
+    const gone = new Promise((done) => (go = done));
+    await page.route("**/*.woff2", async (route) => {
+      await gone;
+      await route.continue();
+    });
+    return go;
+  }
+  // The page's own load event waits for the fonts, so the tests go by what is on the screen.
+  const arrive = (page, id) => page.waitForFunction((id) => document.getElementById(id)?.getBoundingClientRect().top < innerHeight && window.LxsCase, id);
+
+  for (const id of ["experience", "laxus", "contact"])
+    test(`a link straight to ${id} still lands there`, async ({ page }) => {
+      const go = await holdFonts(page);
+      await page.goto(`/#${id}`, { waitUntil: "commit" });
+      await arrive(page, id);
+      go();
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      await rest(page);
+      await expectAt(page, id);
+    });
+
+  test("a visitor who has moved on is not pulled back @desktop", async ({ page }) => {
+    const go = await holdFonts(page);
+    await page.goto("/#experience", { waitUntil: "commit" });
+    await arrive(page, "experience");
+    await rest(page);
+    await page.mouse.move(8, 500);
+    await page.mouse.wheel(0, 200);
+    await page.waitForFunction(() => document.getElementById("experience").getBoundingClientRect().top < -100);
+    go();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await rest(page);
+    expect(await page.evaluate(() => document.getElementById("experience").getBoundingClientRect().top)).toBeLessThan(-100);
+  });
+});
+
 test("back and forward return to each section @desktop", async ({ page }) => {
   await open(page);
   for (const id of ["about", "experience", "laxus"]) {
