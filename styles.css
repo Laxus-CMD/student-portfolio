@@ -975,6 +975,7 @@ details p {
 
 /* ── Decoding text ────────────────────────────────────────────────────── */
 .scramble {
+  position: relative;
   display: inline-grid;
 }
 :is(h1, h2, h3, p).scramble {
@@ -985,10 +986,17 @@ details p {
 }
 .scramble.is-waiting .scramble__hold,
 .scramble.is-running .scramble__hold {
-  visibility: hidden;
+  opacity: 0; /* not visibility: screen readers and find-in-page still get the text */
 }
+/* Laid over the settled text, so the noise never moves anything on the page. */
 .scramble__live {
+  position: absolute;
+  inset: 0;
   white-space: pre-wrap;
+  clip-path: inset(-0.2em -1em -0.08em); /* noise can run a line longer than the words */
+}
+:is(.eyebrow, .launch-signature) .scramble__live {
+  white-space: pre;
 }
 .scramble.is-waiting .scramble__live::before {
   content: "";

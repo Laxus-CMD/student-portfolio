@@ -17,6 +17,8 @@ The page moves as one body. `flex.js` treats every component in its `LINKS` list
 
 Each section is a scene at least one screen tall. Its blocks tip into place as they arrive and roll back over the top as they leave; that is a CSS scroll-driven animation in `styles.css`, and browsers without it simply scroll. When a visitor stops between two scenes, `scroll.js` finishes the move in the direction they were going. It never pulls back, any input interrupts it, and it is off with reduced motion.
 
+Text decodes out of ASCII the first time it is seen (`scramble` in `script.js`). Mark an element with `data-scramble`, or add its class to `markScrambles`.
+
 ## Selected work
 
 Ring is the default view: the turning gallery in `carousel.js`, built as the section comes near. Overview shows every project at once; phones show the first four with a button for the rest. The site remembers the view only after a visitor picks one. Pengwy the penguin lives in `penguin.js`. Press P while the ring or the footer button has focus to release the penguins.

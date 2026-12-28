@@ -20,13 +20,20 @@ const DIGITS = "0123456789";
 function prepareScramble(el) {
   if (el.dataset.scrambleReady && $(".scramble__live", el)) return;
   el.dataset.scrambleReady = "1";
-  const text = el.textContent;
+  const text = el.textContent.trim().replace(/\s+/g, " ");
   el.dataset.text = text;
   el.classList.add("scramble");
   el.innerHTML = `<span class="scramble__hold">${esc(text)}</span><span class="scramble__live" aria-hidden="true"></span>`;
   if (!still()) el.classList.add("is-waiting");
 }
 
+/* A block rolls in from the dark, so its text waits, still scrambled, until it can be seen. */
+const inView = (el) => {
+  const block = el.closest("main > section > *");
+  return !block || getComputedStyle(block).opacity > 0.55 || el.getBoundingClientRect().bottom < 0;
+};
+
+/** Headings flicker whole and settle letter by letter. Paragraphs are written by a front of noise that runs through them. */
 function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
   prepareScramble(el);
   const text = el.dataset.text;
@@ -36,31 +43,57 @@ function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
     return;
   }
   const chars = [...text];
-  // A long heading settles as fast as a short one.
-  step = Math.min(step, 420 / Math.max(1, chars.length));
-  const settleAt = chars.map((_, i) => i * step + Math.random() * step * 3);
+  const noise = () => pool[Math.floor(Math.random() * pool.length)];
+  const prose = chars.length > 60;
+  if (prose) step = Math.min(9, 1500 / chars.length);
+  const FRONT = 16; // letters of noise at the front of a paragraph
+  const settleAt = chars.map((_, i) => i * step + (prose ? FRONT * step : Math.random() * step * 5));
   const end = Math.max(0, ...settleAt) + step;
-  const start = performance.now() + delay;
+  let start = null; // set once the text can be seen
   const run = (el._scrambleRun = (el._scrambleRun || 0) + 1);
   let lastSwap = 0;
   const tick = (now) => {
     if (run !== el._scrambleRun || !live.isConnected) return;
-    const t = now - start;
-    if (t >= end) {
-      el.classList.remove("is-waiting", "is-running");
-      live.textContent = "";
-      return;
-    }
-    if (t >= 0) el.classList.replace("is-waiting", "is-running");
     if (now - lastSwap > 48) {
       lastSwap = now;
-      live.textContent = chars
-        .map((ch, i) => (ch === " " || (t >= 0 && t >= settleAt[i]) ? ch : pool[Math.floor(Math.random() * pool.length)]))
-        .join("");
+      if (start === null && inView(el)) start = now + delay;
+      const t = start === null ? -1 : now - start;
+      if (t >= end) {
+        el.classList.remove("is-waiting", "is-running");
+        live.textContent = "";
+        return;
+      }
+      if (t >= 0) el.classList.replace("is-waiting", "is-running");
+      const shown = prose ? Math.max(0, Math.ceil(t / step)) : chars.length;
+      live.textContent = chars.slice(0, shown).map((ch, i) => (/\s/.test(ch) || (t >= 0 && t >= settleAt[i]) ? ch : noise())).join("");
+      if (shown < chars.length) {
+        // The rest keeps its place, unseen, so the lines break where they will in the end.
+        const rest = document.createElement("span");
+        rest.style.visibility = "hidden";
+        rest.textContent = chars.slice(shown).join("");
+        live.append(rest);
+      }
     }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+}
+
+/* Text that decodes without being marked in the page. */
+function markScrambles() {
+  $$("main .section-head .eyebrow, .edu-copy .eyebrow, .lx-unveil .eyebrow, #contact .eyebrow").forEach((el) => {
+    const words = [...el.childNodes].findLast((n) => n.nodeType === 3 && n.data.trim());
+    if (!words) return;
+    const span = document.createElement("span");
+    span.dataset.scramble = "";
+    span.textContent = words.data.trim();
+    words.replaceWith(" ", span);
+  });
+  $$("main :is(.pf-lead, .pf-card__name, .timeline__role, .timeline__note, .edu-title, .lx-statement, .contact__lead)").forEach((el) => {
+    if (el.children.length) return;
+    el.dataset.scramble = "";
+    if (!el.closest("[data-reveal]")) el.dataset.reveal = "";
+  });
 }
 
 /* ==========================================================================
@@ -324,9 +357,9 @@ setInterval(tickClocks, 1000);
    ========================================================================== */
 function arrive(el) {
   el.classList.add("is-in");
-  $$("[data-scramble]", el).forEach((s, i) => scramble(s, { delay: i * 60 }));
-  if (el.matches("[data-scramble]")) scramble(el);
-  $$(".dot-figure:not(:has([data-clock]))", el).forEach((f) => scramble(f, { step: 60, pool: DIGITS }));
+  $$("[data-scramble]", el).forEach((s, i) => scramble(s, { delay: 100 + i * 110 }));
+  if (el.matches("[data-scramble]")) scramble(el, { delay: 100 });
+  $$(".dot-figure:not(:has([data-clock]))", el).forEach((f) => scramble(f, { delay: 160, step: 90, pool: DIGITS }));
 }
 const revealObserver =
   "IntersectionObserver" in window
@@ -343,6 +376,7 @@ const revealObserver =
 function observeReveals(root = document) {
   $$("[data-reveal]:not(.is-in)", root).forEach((el, i) => {
     if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i % 3));
+    if (el.matches("[data-scramble]")) prepareScramble(el);
     $$("[data-scramble]", el).forEach(prepareScramble);
     $$(".dot-figure:not(:has([data-clock]))", el).forEach(prepareScramble);
     if (revealObserver && !still()) revealObserver.observe(el);
@@ -452,6 +486,7 @@ new IntersectionObserver(
   },
   { rootMargin: "150% 0px" },
 ).observe(work);
+markScrambles();
 observeReveals();
 $$(".segmented").forEach(moveThumb);
 updateNav(true);
