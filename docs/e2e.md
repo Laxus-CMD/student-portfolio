@@ -38,6 +38,16 @@ No test sends mail or touches the real clipboard. The one line in `contact.js` t
 
 ## Results
 
+After everything was merged, one full run of each browser gave:
+
+| | Passed | Failed | Skipped |
+| --- | --- | --- | --- |
+| Edge | 253 | 0 | 3 |
+| Firefox | 250 | 0 | 3 |
+| WebKit | 250 | 0 | 3 |
+
+The skipped test is the open design decision below. The rest of this section is about the test branch before the merge.
+
 The final code was run in full three times, on Windows 11 with Playwright 1.66 and three workers. Each cell is passed / failed / skipped for one run.
 
 | Window | Edge | Firefox | WebKit |
