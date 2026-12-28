@@ -568,17 +568,21 @@ p {
     main > section > * {
       animation: scene-arrive linear backwards, scene-leave linear forwards;
       animation-timeline: view(), view();
-      animation-range: cover 0px cover 45vh, exit 20% exit 100%;
+      animation-range: cover 0px cover 30vh, exit 55% exit 100%;
     }
     main > section:first-of-type > * {
       animation: scene-leave linear forwards;
       animation-timeline: view();
-      animation-range: exit 0% exit 100%;
+      animation-range: exit 40% exit 100%;
     }
     main > section:last-of-type > * {
       animation: scene-arrive linear backwards;
       animation-timeline: view();
-      animation-range: cover 0px cover 45vh;
+      animation-range: cover 0px cover 30vh;
+    }
+    /* Keyboard focus never sits in a faded block. */
+    main > section > :has(:focus-visible) {
+      animation: none !important;
     }
   }
 }
