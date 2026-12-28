@@ -37,7 +37,7 @@ Severity: **high** blocks or misleads some visitors, **medium** makes part of th
 | A-10 | Low | At 320 and 360 px the last line of the terminal was cut off. | Fixed |
 | A-11 | Low | In wide, short windows (1366 x 500) the LAXUS title sat on top of the ASCII mark. | Fixed |
 | A-12 | Medium | Decorative loops (launch field, breathing dots, blinking colon, scroll line, ice) run for as long as the page is open. Only the ring has a pause button, and WCAG 2.2.2 asks for one on the page. Reduced motion does stop them. | Proposed: owner's decision |
-| A-13 | Low | `tabpanel` is set on `article` and `form` elements, where ARIA does not allow it. | Proposed |
+| A-13 | Low | `tabpanel` is set on `article` and `form` elements, where ARIA does not allow it. | Fixed |
 | H-01 | Low | Three `img` elements had no `src`, and a `pre` sat inside a `button`. | Fixed |
 | H-02 | Low | The ring builds a `figcaption` inside a `div`, 13 times. | Fixed |
 | C-01 | Low | Repeated and superseded rules: the view switch, the bracketed action, `.work`, the LAXUS opening and product columns. No abandoned rules were found, and no unused keyframes or variables. | Fixed |

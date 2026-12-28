@@ -5,7 +5,6 @@ const { test, expect, SECTIONS, open, jump, caseIsOpen } = require("./helpers");
 
 /* With motion on, the scenes below are tilted and pushed back, and must not widen the page. */
 test("the page is no wider than the window while scenes are tilted @layout", async ({ page, browserName }) => {
-  test.fixme(browserName === "webkit", "WebKit counts the tilted scenes, so the page can be moved sideways (styles.css). See docs/e2e.md, open bug 1.");
   await open(page);
   for (const id of ["overview", "work", "laxus"]) {
     await jump(page, id);
@@ -84,7 +83,7 @@ test.describe("measured without motion", () => {
   });
 
   test("the project name and its button are on the first screen of the work @layout", async ({ page, viewport }) => {
-    test.fixme(viewport.width <= 390 || viewport.width === 980, "The ring and what is above it push them below the fold (work.css). See docs/e2e.md, open bug 6.");
+    test.fixme(viewport.width <= 390 || viewport.width === 980, "The ring and what is above it push them below the fold: a design decision. See docs/e2e.md.");
     await open(page);
     await jump(page, "work");
     await expect(page.locator("[data-ring-title]")).toBeInViewport({ ratio: 1 });

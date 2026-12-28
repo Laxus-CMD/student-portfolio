@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="intro.css" />
     <link rel="stylesheet" href="about.css" />
     <link rel="stylesheet" href="work.css" />
-    <noscript><style>[data-reveal] { opacity: 1; translate: none; }</style></noscript>
+    <noscript><style>[data-reveal] { opacity: 1; translate: none; } .ring, .work-controls, .projects-more { display: none; }</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -172,6 +172,7 @@
         </div>
 
         <p class="sr-only" id="projects-status" role="status"></p>
+        <noscript><p class="wrap">The projects need JavaScript to show here. The code is on <a href="https://github.com/Laxus-CMD">GitHub</a>.</p></noscript>
 
         <!-- Overview: every project at once. -->
         <div class="wrap overview">
@@ -196,6 +197,13 @@
   |
  \|/
   V</pre>
+              <!-- Clicks here open the middle card too (carousel.js). -->
+              <pre class="ring__hint ring__hint--click">.----------.
+| click me |
+'----------'</pre>
+              <pre class="ring__hint ring__hint--tap">.--------.
+| tap me |
+'--------'</pre>
               <pre class="ring__arrow ring__arrow--bottom">  A
  /|\
   |
@@ -433,7 +441,8 @@
         </div>
 
         <div class="drawer__body">
-          <form class="form" id="pane-message" role="tabpanel" aria-labelledby="tab-message" novalidate>
+          <div id="pane-message" role="tabpanel" aria-labelledby="tab-message">
+          <form class="form" novalidate>
             <div class="field">
               <label for="f-name">Name</label>
               <input id="f-name" type="text" name="name" autocomplete="name" required aria-describedby="e-name" />
@@ -456,6 +465,7 @@
             </div>
             <p class="form__status" id="form-status" role="status">This page cannot send mail itself. It hands your message to your email app.</p>
           </form>
+          </div>
 
           <div class="faq" id="pane-faq" role="tabpanel" aria-labelledby="tab-faq" hidden></div>
         </div>

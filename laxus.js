@@ -619,7 +619,9 @@
       };
       if (document.startViewTransition && !still() && panel.childElementCount) {
         panel.style.viewTransitionName = "lx-agent";
-        document.startViewTransition(swap).finished.finally(() => (panel.style.viewTransitionName = ""));
+        const { ready, finished } = document.startViewTransition(swap);
+        ready.catch(() => {}); // cut short by the next pick
+        finished.finally(() => (panel.style.viewTransitionName = ""));
       } else swap();
     }
 

@@ -64,40 +64,23 @@ Every skipped test is marked `test.fixme` and belongs to an open bug or the wait
 
 Each of these tests was also run against the old code, in Edge and Firefox, and failed in at least one of them.
 
-## Open bugs
+## Fixed after the merge
 
-These need files outside this change. Each has a test marked `test.fixme` that describes the right behaviour. Remove the mark with the fix.
+These needed files outside the first round. Their tests are switched on.
 
-1. **In WebKit the page is wider than the window.** `scrollWidth` is about 800 to 1000px too large at 1440, because WebKit counts the tilted sections below. A sideways wheel did not move the page, but a script or a focus change can. Fix, tried in WebKit: `main { overflow-x: clip; }` in `styles.css`.
-2. **On small phones the campus is already tilting away when a link lands on it.** At 320 x 640 it rests at 97% opacity. `view()` counts from the scroll padding, so scenes start to leave 76px early. Fix, tried in Edge: use `view(0px)` wherever `styles.css` has `animation-timeline: view()`.
-3. **On phones the page below the ring jumps 20 to 39px as the ring turns.** The count and the year take two lines for some projects and one for others. Fix, tried in Edge from 320 to 768px, in `work.css` after the rules for `.ring__row`:
+1. **In WebKit the page was wider than the window**, because the tilted sections counted. `styles.css` clips `main` sideways.
+2. **On small phones the campus was already tilting away when a link landed on it.** Scenes are now measured from the window.
+3. **On phones the page below the ring jumped 20 to 39px as the ring turned.** The caption keeps its height.
+4. **Picking council agents quickly logged errors.** `laxus.js` handles the transition that is cut short.
+5. **With reduced motion, the penguin with the flag stood past the right edge of a phone.** The line is shorter there.
+6. **At 768 x 1024 the first lines under the LAXUS heading were on the screen but faded.** Blocks arrive sooner in a tall window.
+7. **Without JavaScript the work section was empty.** It now says so and links to GitHub.
 
-   ```css
-   @media (max-width: 860px) {
-     .ring__row:has(.ring__count) { flex-flow: column; align-items: center; }
-     .ring__now .project__meta { flex-wrap: nowrap; gap: 12px; white-space: nowrap; }
-   }
-   @media (max-width: 360px) {
-     .ring__now .project__meta { font-size: 11.5px; }
-     .ring__name { min-height: 124px; }
-   }
-   ```
+The ring's middle card is the largest, and the "click me" box beside the arrow ("tap me" on touch screens) opens it. Both have tests.
 
-4. **Picking council agents quickly logs errors.** The same cause as fixed bug 4, in `select` in `laxus.js`. Fix, tried in Edge: keep the transition in a variable and add `ready.catch(() => {})` before using `finished`.
-5. **With reduced motion, the penguin with the flag stands past the right edge of a phone.** Fix, tried in Edge at 320 and 390px, in `work.css`:
+## Open: a design decision
 
-   ```css
-   @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
-     .parade__pip { translate: calc(16px + (var(--n) - 4) * 80px) 0; }
-     .parade__pip:nth-child(n + 4) { display: none; }
-   }
-   ```
-
-6. **The project name or its button is below the fold when a link lands on the work.** This happens at 320 x 640, 390 x 844 and 980 x 800. The section is taller than the screen there. A fix changes the size of the ring or its heading in `work.css`, so it is a design decision.
-7. **At 768 x 1024 the first lines under the LAXUS heading are on the screen but only 35% opaque.** They start 78% of the way down, and a block finishes arriving when its top is 38% down. A shorter arrival range in `styles.css` would help.
-8. **Without JavaScript the work section is empty.** Its headings and controls show, but no projects. Fix: a `<noscript>` line in `#work` in `index.html`, with the ring and its controls hidden.
-
-One more test waits for a change rather than a fix: "the card in the middle, under the arrow, is the largest" holds once `carousel.js` curves the ring away from the reader.
+**The project name or its button is below the fold when a link lands on the work**, at 320 x 640, 390 x 844 and 980 x 800. The section is taller than the screen there. A fix changes the size of the ring or its heading. Its test is marked `test.fixme` at those sizes.
 
 ## Known gaps
 

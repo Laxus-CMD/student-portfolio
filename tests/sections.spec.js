@@ -74,7 +74,6 @@ test("each LAXUS product and council agent shows its own panel", async ({ page }
 });
 
 test("council agents picked in a hurry end on the last one without an error", async ({ page }) => {
-  test.fixme(true, "laxus.js leaves the promise of a cut-short view transition unhandled. See docs/e2e.md, open bug 4.");
   await open(page);
   await jump(page, "laxus");
   await press(page.locator("#lx-show-council"));

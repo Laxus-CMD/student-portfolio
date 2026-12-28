@@ -57,7 +57,6 @@ test.describe("reduced motion", () => {
   });
 
   test("the penguin with the flag stands on the screen", async ({ page, viewport }) => {
-    test.fixme(viewport.width < 700, "The line is 90px a penguin, so its leader stands past a phone's right edge (work.css). See docs/e2e.md, open bug 5.");
     await open(page);
     await jump(page, "contact");
     await press(page.locator("[data-parade]"));
@@ -80,7 +79,6 @@ test.describe("without JavaScript", () => {
   });
 
   test("the work section says something", async ({ page }) => {
-    test.fixme(true, "The projects are drawn by script, so the section holds only dead controls (index.html). See docs/e2e.md, open bug 8.");
     await page.goto("/");
     await expect(page.locator("#work noscript, #work [data-no-script]").first()).toBeVisible();
   });

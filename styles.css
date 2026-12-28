@@ -572,22 +572,36 @@ p {
 }
 /* The page rolls like one long body: each block tips up into place as it arrives
    and rolls back over the top as it leaves. */
+/* WebKit counts the tilted scenes in the width of the page. */
+main {
+  overflow-x: clip;
+}
+/* view(0px): measured from the window, not from the scroll padding. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    main {
+      --arrive: 30vh;
+    }
+    /* A tall window shows the next block sooner, so it has to be in place sooner. */
+    @media (orientation: portrait) {
+      main {
+        --arrive: 20vh;
+      }
+    }
     main > section > * {
       animation: scene-arrive linear backwards, scene-leave linear forwards;
-      animation-timeline: view(), view();
-      animation-range: cover 0px cover 30vh, exit 55% exit 100%;
+      animation-timeline: view(0px), view(0px);
+      animation-range: cover 0px cover var(--arrive), exit 55% exit 100%;
     }
     main > section:first-of-type > * {
       animation: scene-leave linear forwards;
-      animation-timeline: view();
+      animation-timeline: view(0px);
       animation-range: exit 40% exit 100%;
     }
     main > section:last-of-type > * {
       animation: scene-arrive linear backwards;
-      animation-timeline: view();
-      animation-range: cover 0px cover 30vh;
+      animation-timeline: view(0px);
+      animation-range: cover 0px cover var(--arrive);
     }
     /* Keyboard focus never sits in a faded block. */
     main > section > :has(:focus-visible) {

@@ -172,8 +172,6 @@ test("a finger swipe that clearly crosses is carried on @phone @cdp", async ({ p
    fully opaque and not tilted by the scene animation. */
 for (const id of [...SECTIONS, "contact"])
   test(`everything on the screen is in place at rest in ${id} @layout`, async ({ page, viewport }) => {
-    test.fixme(id === "education" && viewport.width === 320, "The scene starts to leave 76px early (styles.css). See docs/e2e.md, open bug 2.");
-    test.fixme(id === "laxus" && viewport.width === 768, "A low block is on the screen but still arriving (styles.css). See docs/e2e.md, open bug 7.");
     await open(page);
     await jump(page, id);
     const poor = () =>

@@ -68,7 +68,6 @@ test.describe("the ring", () => {
   });
 
   test("the card in the middle, under the arrow, is the largest", async ({ page }) => {
-    test.fixme(true, "Here the ring still curves towards the reader. Remove this line once carousel.js curves it away.");
     await open(page);
     await stillRing(page);
     const [middle, others] = await page.evaluate(() => {
@@ -98,6 +97,19 @@ test.describe("the ring", () => {
     const second = await ringTitle(page).textContent();
     await page.mouse.click(stage.x + stage.width / 2, y);
     await caseIsOpen(page, second);
+  });
+
+  test("the box beside the arrow says what to do and opens the middle card", async ({ page, viewport }) => {
+    await open(page);
+    await stillRing(page);
+    const title = await ringTitle(page).textContent();
+    const hint = page.locator(".ring__hint:visible");
+    await expect(hint).toHaveCount(1);
+    if (viewport.width > 700) await expect(hint).toContainText("click me");
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    const box = await hint.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await caseIsOpen(page, title);
   });
 
   test("a sideways swipe turns it without moving the page @phone @cdp", async ({ page }) => {
@@ -166,7 +178,6 @@ test.describe("the ring", () => {
 });
 
 test("the caption keeps its height, so nothing below moves as the ring turns @layout", async ({ page, viewport }) => {
-  test.fixme(viewport.width <= 390, "On phones the count and the year wrap for some projects only (work.css). See docs/e2e.md, open bug 3.");
   await open(page);
   await stillRing(page);
   const heights = new Set();

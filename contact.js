@@ -10,7 +10,7 @@
   const DRAFT_KEY = "lxs.draft";
   const LONG_LINK = 1900; // some email apps drop a longer mailto link
   const drawer = $("#drawer");
-  const form = $("#pane-message");
+  const form = $("#pane-message form");
   const status = $("#form-status");
   const clear = $("[data-clear-draft]", form);
   const fields = ["name", "email", "message"].map((n) => form.elements[n]);
@@ -144,7 +144,7 @@
     button.addEventListener("click", () => {
       drawer.showModal();
       // On touch, focusing a field would throw the keyboard over the drawer.
-      if (finePointer.matches && !form.hidden) fields[0].focus();
+      if (finePointer.matches && !form.parentElement.hidden) fields[0].focus();
       else $("#drawer-title").focus();
       requestAnimationFrame(() => moveThumb($(".segmented", drawer)));
     }),

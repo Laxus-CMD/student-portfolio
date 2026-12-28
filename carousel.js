@@ -147,7 +147,7 @@
   /* ── The ring ───────────────────────────────────────────────────────── */
 
   /**
-   * Mounts the ring in `root`. Returns { setProjects, next, prev, current }.
+   * Mounts the ring in `root`. Returns { next, prev, current, setAuto, refresh }.
    * hooks.onOpen(project) opens a case study, hooks.onChange(project, index, total, byItself)
    * follows the card in the middle, hooks.onSpin(velocity) reports how fast it turns.
    */
@@ -370,9 +370,11 @@
       if (performance.now() - lastT > 90) velocity = 0;
       if (moved < 6 && e.type === "pointerup") {
         // A click: the middle card opens, any other card turns to the middle.
-        const hit = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList?.contains("slot__card"));
+        const under = document.elementsFromPoint(e.clientX, e.clientY);
+        const hit = under.find((n) => n.classList?.contains("slot__card"));
         const s = hit && slots.find((x) => x.card === hit);
-        if (s) {
+        if (under[0]?.matches(".ring__hint")) hooks.onOpen?.(api.current()); // "click me"
+        else if (s) {
           if (s.abs === Math.round(offset)) hooks.onOpen?.(list[mod(s.abs, list.length)]);
           else target = s.abs;
         }
@@ -442,16 +444,6 @@
         touch();
       },
       current: () => list[mod(Math.round(offset), list.length)],
-      setProjects(next) {
-        list = next.length ? next.slice() : projects.slice();
-        shownIndex = null;
-        offset = Math.round(offset);
-        target = null;
-        dirty = true;
-        root.classList.add("is-reloading");
-        setTimeout(() => root.classList.remove("is-reloading"), 420);
-        touch();
-      },
       /** Stops or restarts the ring's own slow turn. */
       setAuto(on) {
         auto = on;
