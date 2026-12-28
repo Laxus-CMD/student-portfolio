@@ -23,6 +23,7 @@
   const RIPPLE_REACH = 210;
   const INTRO_MS = 1100;
   const ART_FADE_MS = 1400;
+  const NAP_MS = 26; // short enough to wake before the second frame of a 60 Hz screen
 
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
 
@@ -223,7 +224,7 @@ void main() {
   outColor = vec4(vec3(0.82, 0.835, 0.87) * bright * ink, 1.0);
 }`;
 
-  function createRenderer(canvas) {
+  async function createRenderer(canvas) {
     let gl = null;
     try {
       gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
@@ -241,6 +242,9 @@ void main() {
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
+    // The driver builds the shader on its own threads where it can. Asking for the result too early would stall the page.
+    const later = gl.getExtension("KHR_parallel_shader_compile");
+    while (later && !gl.getProgramParameter(program, later.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 8));
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       console.warn("Launch field shader failed:", gl.getProgramInfoLog(program), gl.getShaderInfoLog(fs));
       return null;
@@ -371,7 +375,7 @@ void main() {
    * (.launch-field), the content (.launch-content) and the caption
    * (.launch-caption). Without WebGL2 the section keeps its CSS dot grid.
    */
-  function mount(section) {
+  async function mount(section) {
     const canvas = section.querySelector(".launch-field");
     const content = section.querySelector(".launch-content");
     const caption = section.querySelector(".launch-caption");
@@ -389,7 +393,7 @@ void main() {
     };
     publishGrid();
 
-    const field = canvas ? createRenderer(canvas) : null;
+    const field = canvas ? await createRenderer(canvas) : null;
     if (!field) {
       section.dataset.rendering = "fallback";
       new ResizeObserver(publishGrid).observe(section);
@@ -397,7 +401,7 @@ void main() {
     }
 
     const art = window.LXS_FIGURE || null;
-    let clock = 0, lastTick = 0, lastDraw = 0, raf = 0, visible = true;
+    let clock = 0, lastTick = 0, lastDraw = 0, raf = 0, nap = 0, visible = true;
     const startedAt = performance.now();
     let artAt = 0;
     let ripples = [];
@@ -437,10 +441,10 @@ void main() {
         pointer,
       };
     };
+    const isActive = (now) => ripples.length > 0 || pointer[2] > 0.02 || now - startedAt < INTRO_MS || (artAt && now - artAt < ART_FADE_MS);
     function draw(now, force) {
-      const active = ripples.length > 0 || pointer[2] > 0.02 || now - startedAt < INTRO_MS || (artAt && now - artAt < ART_FADE_MS);
       // Smooth while something moves, a calm 30 fps at rest.
-      if (!force && now - lastDraw < 1000 / (active ? 60 : 30) - 2) return;
+      if (!force && now - lastDraw < 1000 / (isActive(now) ? 60 : 30) - 2) return;
       lastDraw = now;
       field.draw(frame(now));
     }
@@ -448,13 +452,16 @@ void main() {
       raf = 0;
       if (still || !visible || document.hidden) return;
       draw(now, false);
-      raf = requestAnimationFrame(loop);
+      // At rest, sleep until the next drawing is nearly due, so the browser has no empty frames to make.
+      if (lastDraw === now && !isActive(now)) nap = setTimeout(start, NAP_MS);
+      else raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (!raf && !still && visible && !document.hidden) {
-        lastTick = performance.now();
-        raf = requestAnimationFrame(loop);
-      }
+      if (raf || still || !visible || document.hidden) return;
+      if (nap) clearTimeout(nap);
+      else lastTick = performance.now();
+      nap = 0;
+      raf = requestAnimationFrame(loop);
     };
 
     const local = (e) => {
