@@ -67,13 +67,32 @@ test.describe("the ring", () => {
     await expect(page.locator("#project-modal")).toHaveJSProperty("open", false); // a drag is not a click
   });
 
+  test("the card in the middle, under the arrow, is the largest", async ({ page }) => {
+    test.fixme(true, "Here the ring still curves towards the reader. Remove this line once carousel.js curves it away.");
+    await open(page);
+    await stillRing(page);
+    const [middle, others] = await page.evaluate(() => {
+      const tall = (s) => s.querySelector(".slot__card").getBoundingClientRect().height;
+      const seen = [...document.querySelectorAll(".slot")].filter((s) => s.style.visibility === "visible");
+      return [tall(seen.find((s) => s.matches(".is-center"))), seen.filter((s) => !s.matches(".is-center")).map(tall)];
+    });
+    expect(others.length).toBeGreaterThan(0);
+    expect(middle).toBeGreaterThan(Math.max(...others));
+  });
+
   test("a click opens the middle card and turns a card at the side to the middle @desktop", async ({ page }) => {
     await open(page);
     await stillRing(page);
     const first = await ringTitle(page).textContent();
     const stage = await page.locator(".ring__stage").boundingBox();
     const y = stage.y + stage.height / 2;
-    await page.mouse.click(stage.x + stage.width * 0.9, y);
+    const beside = await page.evaluate(() => {
+      const middle = document.querySelector(".slot.is-center").getBoundingClientRect().right;
+      const lefts = [...document.querySelectorAll(".slot:not(.is-center)")].filter((s) => s.style.visibility === "visible").map((s) => s.getBoundingClientRect().left);
+      const left = Math.min(...lefts.filter((x) => x > middle - 40));
+      return Math.max(left, middle) + 60;
+    });
+    await page.mouse.click(beside, y);
     await expect(ringTitle(page)).not.toHaveText(first);
     await ringRests(page);
     const second = await ringTitle(page).textContent();

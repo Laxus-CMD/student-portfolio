@@ -50,15 +50,16 @@ const rest = (page, quiet = 450, { scrollOnly = false } = {}) =>
 async function press(target) {
   const page = target.page();
   await target.waitFor();
-  let at;
-  // More than once, because pictures that load late can move it off the screen again.
+  let at, tries = 0;
+  // More than once: a picture that loads late can move it off the screen again, and near the bottom
+  // edge its scene may still be arriving. Each try brings it a little higher, as a visitor would.
   await expect(async () => {
-    await target.evaluate((e) => {
+    await target.evaluate((e, room) => {
       if (e.closest("dialog")) return e.scrollIntoView({ block: "nearest", behavior: "instant" });
       const r = e.getBoundingClientRect();
-      const by = r.top < 80 ? r.top - 80 : Math.max(0, r.bottom - innerHeight + 20);
+      const by = r.top < 80 ? r.top - 80 : Math.max(0, r.bottom - innerHeight + room);
       if (by) scrollBy({ top: by, behavior: "instant" });
-    });
+    }, 20 + 110 * (tries++ % 4));
     await rest(page);
     at = await target.evaluate((e) => {
       const r = e.getBoundingClientRect();

@@ -52,7 +52,7 @@ test.describe("reduced motion", () => {
     await expect(page.locator(".edu-frame.is-arriving")).toHaveCount(0);
     await jump(page, "contact");
     await press(page.locator("[data-parade]"));
-    await expect(page.locator(".parade__pip").last()).toBeInViewport();
+    await expect(page.locator(".parade__pip").filter({ visible: true }).last()).toBeInViewport();
     await expect(page.locator(".parade")).toHaveCount(0);
   });
 
