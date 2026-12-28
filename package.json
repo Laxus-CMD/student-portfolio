@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end tests for the portfolio. The site itself has no dependencies and no build step.",
+  "scripts": {
+    "test": "playwright test",
+    "test:edge": "playwright test --project=edge-*",
+    "test:firefox": "playwright test --project=firefox-*",
+    "test:webkit": "playwright test --project=webkit-*",
+    "serve": "node tests/server.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

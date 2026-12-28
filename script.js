@@ -403,8 +403,10 @@ function setView(view, { instant = false } = {}) {
       ring?.refresh();
     }
   };
-  if (!instant && document.startViewTransition && !still()) document.startViewTransition(swap);
-  else swap();
+  if (!instant && document.startViewTransition && !still()) {
+    // A quick second press cuts the first change short, which is no error.
+    document.startViewTransition(swap).ready.catch(() => {});
+  } else swap();
 }
 $('.segmented[aria-label="View"]').addEventListener("click", (e) => {
   const b = e.target.closest("[data-view-btn]");
@@ -444,6 +446,8 @@ renderProjects();
 renderSkills();
 renderExperience();
 renderFaq();
+// The caption is full before the ring is built. On a phone, filling it later would push everything below it down.
+showRingProject(PROJECTS[0], 0, PROJECTS.length, true);
 $("#year").textContent = new Date().getFullYear();
 let savedView = null;
 try {
@@ -482,9 +486,29 @@ $('[data-ring="pause"]').addEventListener("click", (e) => {
 });
 $("[data-parade]").addEventListener("click", () => window.LxsPengwy?.parade());
 
+/* Text wraps anew when the real fonts arrive, which can move the section a link led straight to. Once the
+   page rests it goes there again, unless the visitor has already done something. A reload keeps its place. */
+let untouched = performance.getEntriesByType("navigation")[0]?.type === "navigate";
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
+  addEventListener(type, () => (untouched = false), { once: true, passive: true, capture: true });
+let landing = 0;
+function landAgain(last, quiet = 0) {
+  clearTimeout(landing);
+  if (!untouched || !location.hash) return;
+  quiet = scrollY === last ? quiet + 1 : 0;
+  if (quiet === 3) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    if (Math.abs(scrollY - last) < 2) return; // it is there, and stayed there
+    quiet = 0;
+  }
+  landing = setTimeout(landAgain, 120, scrollY, quiet);
+}
+addEventListener("load", () => landAgain());
+
 document.fonts?.ready.then(() => {
   $$(".segmented").forEach(moveThumb);
   updateNav(true);
+  landAgain();
 });
 
 /* LAXUS product showcases open the same case studies as the work section. */

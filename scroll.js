@@ -16,24 +16,50 @@
   let touching = false;
   let from = scrollY;
   let direction = 0;
+  let carrying = false; // this script is moving the page
 
-  const arm = () => (armed = true);
-  addEventListener("wheel", (e) => !e.ctrlKey && arm(), { passive: true });
-  addEventListener("touchstart", () => (touching = true), { passive: true });
-  addEventListener("touchmove", arm, { passive: true });
+  /* A wheel notch does not end a smooth scroll in every browser, and is lost while one
+     runs. So new input ends the carry here: the page stops, and `way` is where it goes next.
+     More of the same way lets it run on. */
+  const letGo = (way = 0) => {
+    if (!carrying || way === direction) return;
+    carrying = false;
+    const y = scrollY;
+    // Firefox ignores a move to where the page already is, and glides on. So there and back.
+    scrollTo({ top: y - 1, behavior: "instant" });
+    scrollTo({ top: y, behavior: "instant" });
+    from = y; // so stopping does not count as moving on
+    if (way) direction = way;
+  };
+  const arm = (way) => {
+    letGo(way);
+    armed = true;
+  };
+  addEventListener("wheel", (e) => !e.ctrlKey && arm(Math.sign(e.deltaY)), { passive: true });
+  addEventListener("touchstart", () => {
+    letGo();
+    touching = true;
+  }, { passive: true });
+  addEventListener("touchmove", () => arm(), { passive: true });
   for (const type of ["touchend", "touchcancel"])
     addEventListener(type, (e) => {
       touching = e.touches.length > 0;
       if (armed) wait();
     }, { passive: true });
   addEventListener("keydown", (e) => {
-    if (KEYS.has(e.key) && !e.target.closest("input, textarea, [role=tab], .ring__stage, dialog")) arm();
+    if (KEYS.has(e.key) && !e.target.closest("input, textarea, [role=tab], .ring__stage, dialog"))
+      arm(e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey) ? -1 : 1);
   });
   // A link, the scrollbar or a drag: the visitor chose the place.
-  addEventListener("pointerdown", (e) => e.pointerType === "mouse" && (armed = false), { passive: true });
+  addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    letGo();
+    armed = false;
+  }, { passive: true });
   addEventListener("click", () => (armed = false), true);
 
   function settle() {
+    carrying = false; // it has arrived, or the page has rested
     if (!armed || touching || reduce.matches || innerHeight < 480 || document.querySelector("dialog[open]")) return;
     armed = false;
     const screen = innerHeight;
@@ -43,6 +69,7 @@
     const down = direction > 0;
     const crossed = (down ? screen - seam : seam) / screen;
     if (crossed < COMMIT) return;
+    carrying = true;
     scrollBy({ top: down ? seam : seam - screen, behavior: "smooth" });
   }
 
@@ -54,6 +81,6 @@
   addEventListener("scroll", () => {
     if (scrollY !== from) direction = Math.sign(scrollY - from);
     from = scrollY;
-    if (armed) wait();
+    if (armed || carrying) wait();
   }, { passive: true });
 })();
