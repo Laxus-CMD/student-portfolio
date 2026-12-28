@@ -273,16 +273,25 @@ p {
 
 /* Live: a white dot that breathes. */
 @keyframes breathe {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55); }
-  60% { box-shadow: 0 0 0 5px rgb(255 255 255 / 0); }
+  0%, 100% { transform: none; opacity: 0.55; }
+  60% { transform: scale(2.667); opacity: 0; }
 }
 .live-dot {
+  position: relative;
   display: inline-block;
   flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--bright);
+}
+/* A ring of its own, so it can grow and fade without a repaint. */
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
   animation: breathe 1.8s var(--ease-in-out) infinite;
 }
 /* ── Controls ─────────────────────────────────────────────────────────── */
@@ -999,6 +1008,7 @@ details p {
 .scramble__live {
   position: absolute;
   inset: 0;
+  contain: layout style; /* new noise is laid out on its own, not with the page */
   white-space: pre-wrap;
   clip-path: inset(-0.2em -1em -0.08em); /* noise can run a line longer than the words */
 }

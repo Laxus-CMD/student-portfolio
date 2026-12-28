@@ -25,9 +25,9 @@ Severity: **high** blocks or misleads some visitors, **medium** makes part of th
 
 | ID | Severity | Finding and evidence | Status |
 | --- | --- | --- | --- |
-| A-01 | High | Text in the middle of the window fades below readable contrast wherever scrolling stops partway out of a scene. At 1440 x 900, 24 of 84 stops had failing text and the lowest was 1.15:1; on a phone, 22 of 102. | Proposed, with the scroll rework |
+| A-01 | High | Text in the middle of the window fades below readable contrast wherever scrolling stops partway out of a scene. At 1440 x 900, 24 of 84 stops had failing text and the lowest was 1.15:1; on a phone, 22 of 102. | Mostly fixed: blocks fade later and arrive sooner. A separate check for faded text mid-screen found it at 1 of 84 desktop stops and 5 of 102 phone stops |
 | A-02 | High | Headings not yet scrolled to were `visibility: hidden` until their text decoded, so screen readers could not find them. | Fixed separately |
-| A-03 | Medium | Keyboard focus could land inside a scene that was tilted and faded: 14 of 52 stops were below 85% opacity, not counting two thumbnails that are dim by design. | Proposed, with the scroll rework |
+| A-03 | Medium | Keyboard focus could land inside a scene that was tilted and faded: 14 of 52 stops were below 85% opacity, not counting two thumbnails that are dim by design. | Fixed: a block that holds the keyboard focus never fades |
 | A-04 | Medium | The focus outline on the project ring was a 1 px dashed line at 35% white, hard to see over the cards. | Fixed: 2 px, full white |
 | A-05 | Medium | In contrast themes the chosen skill and the chosen product had no usable mark. | Fixed |
 | A-06 | Medium | In contrast themes the second line of the About heading covered the bottom of the first. | Fixed |
@@ -39,16 +39,16 @@ Severity: **high** blocks or misleads some visitors, **medium** makes part of th
 | A-12 | Medium | Decorative loops (launch field, breathing dots, blinking colon, scroll line, ice) run for as long as the page is open. Only the ring has a pause button, and WCAG 2.2.2 asks for one on the page. Reduced motion does stop them. | Proposed: owner's decision |
 | A-13 | Low | `tabpanel` is set on `article` and `form` elements, where ARIA does not allow it. | Proposed |
 | H-01 | Low | Three `img` elements had no `src`, and a `pre` sat inside a `button`. | Fixed |
-| H-02 | Low | The ring builds a `figcaption` inside a `div`, 13 times. | Proposed |
+| H-02 | Low | The ring builds a `figcaption` inside a `div`, 13 times. | Fixed |
 | C-01 | Low | Repeated and superseded rules: the view switch, the bracketed action, `.work`, the LAXUS opening and product columns. No abandoned rules were found, and no unused keyframes or variables. | Fixed |
-| C-02 | Low | `--split` and `--cut` are written on every ring frame, but no style reads them. | Proposed |
-| S-01 | Medium | No canonical address, Open Graph or Twitter tags, or structured data, so a shared link has no picture or summary card. | Proposed |
+| C-02 | Low | `--split` and `--cut` are written on every ring frame, but no style reads them. | Fixed |
+| S-01 | Medium | No canonical address, Open Graph or Twitter tags, or structured data, so a shared link has no picture or summary card. | Fixed: canonical address, sharing tags and a picture. Structured data is not added |
 | S-02 | Low | The favicon is a white wordmark, which disappears on a light browser tab. | Proposed |
 | P-01 | Low | No content security policy. The page has no route for outside text into its HTML (all content is escaped, and form text never becomes markup), so this is a second line of defence. | Proposed |
 | L-01 | High | "Source on GitHub" in the Laxed Space case study returned 404 to visitors. | Fixed: link removed |
 | T-01 | Low | Mixed copy: a link named "College Hub" for Laxed Space, `$` and `USD` for one figure, relaunch/re-launch, front-end/frontend, specialised beside organized, TinkerCAD, catalog. | Fixed |
-| D-01 | Low | `assets/README.md` and `assets/projects/README.md` describe an earlier site: a wallpaper, a résumé button and settings in `script.js` that no longer exist. | Proposed |
-| D-02 | Low | `assets/projects/images/college-hub.jpg` (132 KB) is not used. | Proposed |
+| D-01 | Low | `assets/README.md` and `assets/projects/README.md` describe an earlier site: a wallpaper, a résumé button and settings in `script.js` that no longer exist. | Fixed |
+| D-02 | Low | `assets/projects/images/college-hub.jpg` (132 KB) is not used. | Fixed |
 
 ## Before and after
 

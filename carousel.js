@@ -166,7 +166,7 @@
           <img class="slot__ascii" alt="" draggable="false">
           <img class="slot__color" alt="" draggable="false">
           <span class="slot__index"></span>
-          <figcaption class="slot__label"></figcaption>
+          <span class="slot__label"></span>
         </div>`;
       track.appendChild(el);
       return { el, card: el.firstElementChild, ascii: el.querySelector(".slot__ascii"), color: el.querySelector(".slot__color"), index: el.querySelector(".slot__index"), label: el.querySelector(".slot__label"), shows: null, abs: null };

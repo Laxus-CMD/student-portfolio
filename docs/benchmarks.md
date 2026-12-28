@@ -174,3 +174,17 @@ These touch files outside this round of work. Together they make the "with propo
 - Safari and Firefox were not tested. Other browsers may pack WebP on the main thread or with small losses; where WebP is not supported, the browser falls back to PNG.
 - The number of runs is small, from 3 to 7. Medians hide rare events, and "worst frame" is one frame per run.
 - Three page loads crashed the browser tab during testing, all with a throttled network. Two were of the changed page; the version was not recorded for the first. The cause is not known. A repeat of 330 loads of the changed page and 330 of the original gave no crash in either, and neither did more than 6,000 ASCII drawings with the new code. No crash of the original was recorded, so a link to the changes cannot be ruled out.
+
+## After the final merge
+
+Measured again once the calmer scroll, the new ring, the longer text decoding and the requested changes were merged. Method: a scripted scroll of the whole page in 4 seconds at 1440 x 900 with a 4x slower CPU, versions run in alternation, other work running on the machine. This is a different script from the one above, so compare only within this table. Each cell is the median of the runs, with the range.
+
+| Version | Median frame | p95 frame | Worst frame | Runs |
+|---|---|---|---|---|
+| Before the performance work | 16.5 ms (14–22) | 48.5 ms (48–60) | 168 ms (164–178) | 4 |
+| Performance branch alone | 16 ms (14–18) | 46 ms (44–49) | 118 ms (115–123) | 5 |
+| Final merge | 21 ms (19–23) | 58 ms (47–59) | 124 ms (121–133) | 5 |
+
+The "before" runs come from an earlier session of the same script. The final merge is about 5 ms slower on the median frame than the performance branch alone. A run without the longer text decoding was close to the performance branch, so most of that is the decoding, which now covers paragraphs and labels as well as headings. It was kept: it is part of the site's character, and it runs once per text.
+
+A crash probe loaded the page and opened the ring 30 times without a crash. Three tab crashes seen earlier in testing remain unexplained.

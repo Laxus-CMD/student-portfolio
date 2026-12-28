@@ -419,10 +419,13 @@
   white-space: pre;
   color: var(--faint);
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.ice > span {
+  display: inline-block;
   animation: ice-drift 60s linear infinite;
 }
 @keyframes ice-drift {
-  to { text-indent: -400px; }
+  to { transform: translateX(-400px); }
 }
 .pip {
   position: absolute;
@@ -640,7 +643,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ring__arrow,
-  .ice {
+  .ice > span {
     animation: none;
   }
   .ring__pause {

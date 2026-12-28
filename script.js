@@ -54,7 +54,8 @@ function scramble(el, { delay = 0, step = 26, pool = NOISE } = {}) {
   let lastSwap = 0;
   const tick = (now) => {
     if (run !== el._scrambleRun || !live.isConnected) return;
-    if (now - lastSwap > 48) {
+    // Nobody can read it yet: change the noise less often.
+    if (now - lastSwap > (start === null ? 140 : 48)) {
       lastSwap = now;
       if (start === null && inView(el)) start = now + delay;
       const t = start === null ? -1 : now - start;

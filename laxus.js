@@ -326,7 +326,7 @@
              <pre class="lx-term" role="img" aria-label="The LAXUS CMD startup screen, followed by a Council run: PRIME plans, BARBATOS builds, VIDAR reviews and AEON tags the release."></pre>
            </div>`;
     return `
-      <article class="lx-product" id="lx-${esc(p.id)}" role="tabpanel" aria-labelledby="lx-pick-${esc(p.id)}"${i ? " hidden" : ""}>
+      <div class="lx-product" id="lx-${esc(p.id)}" role="tabpanel" aria-labelledby="lx-pick-${esc(p.id)}"${i ? " hidden" : ""}>
         <header class="lx-product__head">
           <h3 class="lx-product__name"><span class="lx-product__brand">LAXUS</span><span class="lx-product__bar" aria-hidden="true">|</span><span>${esc(p.name)}</span></h3>
           <p class="lx-product__kind">${esc(p.kind)}</p>
@@ -341,7 +341,7 @@
             ${p.project ? `<button class="text-link lx-case" type="button" data-lx-case="${esc(p.project)}" aria-label="Read the case study: ${esc(p.name)}">Read the case study <span aria-hidden="true">↗</span></button>` : ""}
           </div>
         </div>
-      </article>`;
+      </div>`;
   }
 
   /** A screenshot starts in ASCII and resolves into colour, once, the first time it is seen. */
@@ -560,7 +560,7 @@
             <span class="lx-agent-tab__role">Reserved</span>
           </p>
         </div>
-        <article class="lx-agent" id="lx-agent" role="tabpanel"></article>
+        <div class="lx-agent" id="lx-agent" role="tabpanel"></div>
       </div>`;
 
     const panel = $(".lx-agent", box);
