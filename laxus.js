@@ -95,7 +95,7 @@
       }
       const left = Math.floor((cols - markCols) / 2);
       // Narrow screens stack the text under the mark, so its place can't depend on the height.
-      const top = w < 860 ? Math.ceil(48 / ch) : Math.max(2, Math.round(rows * 0.09));
+      const top = w < 860 ? Math.ceil(84 / ch) : Math.max(Math.ceil(88 / ch), Math.round(rows * 0.12));
       box.style.setProperty("--mark-bottom", `${(top + markRows) * ch}px`);
       for (let y = 0; y < markRows; y++)
         for (let x = 0; x < markCols; x++) {

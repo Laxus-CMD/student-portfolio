@@ -15,6 +15,7 @@
     <!-- The first two screens. Each later section loads its own sheet just before it, so it never holds up the first paint. -->
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="intro.css" />
+    <link rel="stylesheet" href="about.css" />
     <link rel="stylesheet" href="work.css" />
     <noscript><style>[data-reveal] { opacity: 1; translate: none; }</style></noscript>
   </head>
@@ -30,10 +31,11 @@
         </a>
         <nav class="nav" aria-label="Primary">
           <span class="nav__marker" aria-hidden="true"></span>
+          <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#capabilities">Capabilities</a>
-          <a href="#about">About</a>
+          <a href="#education">Education</a>
           <a href="#laxus">LAXUS</a>
         </nav>
         <div class="mast__end">
@@ -49,41 +51,110 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- ───────────── Introduction, on the LXS ASCII field ───────────── -->
+      <!-- ───────────── Launch: the LXS ASCII field, one full screen ───────────── -->
       <section id="overview" class="launch" aria-labelledby="intro-name" data-rendering="starting">
         <canvas class="launch-field" aria-hidden="true"></canvas>
         <div class="launch-fallback" aria-hidden="true"></div>
         <div class="wrap launch-wrap">
           <div class="launch-content">
-            <h1 id="intro-name" class="intro-name">Leo Fuentes</h1>
-            <p class="intro-role">
-              <span data-scramble>Computer engineering student</span>
-              <span data-scramble>&amp; WIP full-stack developer.</span>
+            <h1 id="intro-name" class="launch-title">
+              <img class="launch-logo" src="assets/lxs/logo.svg" alt="" width="662" height="194" draggable="false" />
+              <span class="sr-only">Leo Fuentes, LAXUS engineering portfolio</span>
+            </h1>
+            <p class="launch-signature">
+              <span data-scramble>Leo Fuentes</span>
+              <span class="launch-bar" aria-hidden="true">|</span>
+              <span data-scramble>Computer Engineering</span>
             </p>
-            <dl class="intro-facts">
-              <div><dt>now</dt><dd>Engineering learnership at EISSSI, back-end and web apps</dd></div>
-              <div><dt>placed</dt><dd>3rd of 18 international teams, LaSalle Port Innovation 2026</dd></div>
-              <div><dt>studies</dt><dd>De La Salle University, Laguna</dd></div>
-            </dl>
+            <div class="launch-row">
+              <a class="launch-action launch-action--inline" href="#work" data-launch-action>
+                <span class="launch-bracket" aria-hidden="true">[</span>
+                <span class="launch-label">View selected work</span>
+                <span class="launch-bracket" aria-hidden="true">]</span>
+              </a>
+              <kbd class="launch-key" aria-hidden="true">Enter</kbd>
+            </div>
           </div>
           <figure class="launch-caption">
             <span class="launch-corner" aria-hidden="true">&#x250C;</span>
             <blockquote>&ldquo;Make it happen&rdquo;</blockquote>
             <span class="launch-corner launch-corner-end" aria-hidden="true">&#x2518;</span>
           </figure>
+          <a class="launch-scroll" href="#about" aria-label="Scroll to About"><span>Scroll</span><i aria-hidden="true"></i></a>
+        </div>
+      </section>
+
+      <!-- ───────────── About: set like a datasheet, in the launch's own grid language ───────────── -->
+      <section id="about" class="section section--about" aria-labelledby="about-title">
+        <div class="wrap pf">
+          <header class="section-head">
+            <p class="eyebrow" data-reveal><span class="index">[01]</span> About</p>
+            <h2 id="about-title" class="pf-title" data-reveal style="--i:1">
+              <span data-scramble>Computer engineering student</span>
+              <span class="pf-title__soft" data-scramble>&amp; WIP full-stack developer.</span>
+            </h2>
+          </header>
+          <div class="pf-body">
+            <div class="pf-about">
+              <p class="pf-lead" data-reveal>
+                I’m a first-year student at DLSU Laguna, where I design software and build embedded prototypes. At
+                EISSSI, I work on back-end systems and web apps for the company.
+              </p>
+              <p class="pf-lead pf-lead--soft" data-reveal>
+                On the side I build LAXUS, my own line of products, through agentic engineering with Claude and
+                Codex: system design and database architecture first, then implementation, tests and review.
+              </p>
+              <p data-reveal><a class="text-link" href="#laxus">Meet LAXUS <span aria-hidden="true">↓</span></a></p>
+            </div>
+            <div class="pf-card" data-reveal>
+              <span class="lx-corner" aria-hidden="true">&#x250C;</span>
+              <p class="pf-card__name">leo fuentes</p>
+              <dl class="pf-spec">
+                <div><dt>role</dt><dd>Computer engineering · full-stack</dd></div>
+                <div><dt>base</dt><dd>Biñan, Laguna · PH</dd></div>
+                <div><dt>school</dt><dd>De La Salle University, Laguna</dd></div>
+                <div><dt>now</dt><dd><span class="live-dot" aria-hidden="true"></span> Building LAXUS</dd></div>
+              </dl>
+              <div class="pf-clock">
+                <p class="eyebrow">Local time · PHT</p>
+                <p class="dot-figure"><time class="dot-clock" data-clock data-seconds></time></p>
+              </div>
+              <span class="lx-corner lx-corner--end" aria-hidden="true">&#x2518;</span>
+            </div>
+          </div>
+          <ol class="pf-readout" data-reveal>
+            <li>
+              <p class="pf-readout__label"><span>01</span> // HACKATHON</p>
+              <p class="dot-figure">3rd</p>
+              <p class="pf-readout__note">of 18 international teams, LaSalle Port Innovation 2026</p>
+            </li>
+            <li>
+              <p class="pf-readout__label"><span>02</span> // SELECTED WORK</p>
+              <p class="dot-figure" data-count-projects>10</p>
+              <p class="pf-readout__note">projects across software, hardware and data</p>
+            </li>
+            <li>
+              <p class="pf-readout__label"><span>03</span> // INDUSTRY</p>
+              <p class="dot-figure">2025</p>
+              <p class="pf-readout__note">at EISSSI since January</p>
+            </li>
+          </ol>
         </div>
       </section>
 
       <!-- ───────────── Work ───────────── -->
-      <section id="work" class="section section--work" aria-labelledby="work-title" data-view="grid">
+      <section id="work" class="section section--work" aria-labelledby="work-title" data-view="ring">
         <div class="wrap">
           <header class="work-head">
-            <h2 id="work-title">Selected work</h2>
+            <div class="section-head">
+              <p class="eyebrow" data-reveal><span class="index">[02]</span> Selected work</p>
+              <h2 id="work-title" data-reveal data-scramble>Things I have built.</h2>
+            </div>
             <div class="work-controls">
               <div class="segmented" role="group" aria-label="View">
                 <span class="segmented__thumb" aria-hidden="true"></span>
-                <button type="button" data-view-btn="grid" aria-pressed="true">Overview</button>
-                <button type="button" data-view-btn="ring" aria-pressed="false">Ring</button>
+                <button type="button" data-view-btn="ring" aria-pressed="true">Ring</button>
+                <button type="button" data-view-btn="grid" aria-pressed="false">Overview</button>
               </div>
               <div class="segmented" role="group" aria-label="Filter projects">
                 <span class="segmented__thumb" aria-hidden="true"></span>
@@ -145,20 +216,24 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
             <div class="ring__now">
-              <p class="ring__count"><span class="dot-figure dot-figure--sm" data-ring-index>01</span><span class="ring__total" data-ring-total>/ 10</span></p>
+              <div class="ring__row">
+                <p class="ring__count"><span class="dot-figure dot-figure--sm" data-ring-index>01</span><span class="ring__total" data-ring-total>/ 10</span></p>
               <p class="project__meta"><span data-ring-kind>Case study</span><span data-ring-year></span></p>
+              </div>
               <div class="ring__name">
                 <h3 class="ring__title" data-ring-title>—</h3>
                 <p class="ring__sub" data-ring-sub></p>
               </div>
               <!-- Readable, but not announced on every turn. -->
               <ul class="ring__tech" data-ring-tech role="list" aria-label="Built with"></ul>
+              <div class="ring__row">
               <button class="launch-action launch-action--inline" type="button" data-ring="open">
                 <span class="launch-bracket" aria-hidden="true">[</span>
                 <span class="launch-label">Read case study</span>
                 <span class="launch-bracket" aria-hidden="true">]</span>
               </button>
               <button class="text-link ring__pause" type="button" data-ring="pause">Pause the ring</button>
+              </div>
             </div>
             <button class="icon-btn icon-btn--lg" type="button" data-ring="next" aria-label="Next project">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -173,7 +248,10 @@
         <!-- The pictures and the timeline are drawn by journey.js from EXPERIENCE in content.js. -->
         <div class="wrap experience">
           <div>
-            <h2 id="experience-title" data-reveal data-scramble>Where I have worked.</h2>
+            <header class="section-head">
+              <p class="eyebrow" data-reveal><span class="index">[03]</span> Experience</p>
+              <h2 id="experience-title" data-reveal data-scramble>Where I have worked.</h2>
+            </header>
             <div class="shots" id="journey-shots"></div>
           </div>
           <div id="journey"></div>
@@ -184,87 +262,58 @@
       <link rel="stylesheet" href="capabilities.css" />
       <section id="capabilities" class="section" aria-labelledby="capabilities-title">
         <div class="wrap">
-          <header class="section-head"><h2 id="capabilities-title" data-reveal data-scramble>What I can do.</h2></header>
+          <header class="section-head">
+            <p class="eyebrow" data-reveal><span class="index">[04]</span> Capabilities</p>
+            <h2 id="capabilities-title" data-reveal data-scramble>What I can do.</h2>
+          </header>
           <!-- Drawn by capabilities.js from SKILLS in content.js. -->
           <div class="proof" id="proof" data-reveal></div>
         </div>
       </section>
 
-      <!-- ───────────── About and education ───────────── -->
-      <link rel="stylesheet" href="about.css" />
+      <!-- ───────────── Education: the campus (education.js), then graduation ───────────── -->
       <link rel="stylesheet" href="education.css" />
-      <section id="about" class="section" aria-labelledby="about-title">
-        <div class="wrap pf-body">
-          <div class="pf-about">
-            <h2 id="about-title" data-reveal data-scramble>About me.</h2>
-            <p class="pf-lead" data-reveal>
-              I’m a first-year student at DLSU Laguna, where I design software and build embedded prototypes. At
-              EISSSI, I work on back-end systems and web apps for the company.
-            </p>
-            <p class="pf-lead pf-lead--soft" data-reveal>
-              On the side I build LAXUS, my own line of products, through agentic engineering with Claude and
-              Codex: system design and database architecture first, then implementation, tests and review.
-            </p>
-            <p><a class="text-link" href="#laxus">Meet LAXUS <span aria-hidden="true">↓</span></a></p>
-          </div>
-          <div class="pf-card" data-reveal>
-            <span class="lx-corner" aria-hidden="true">&#x250C;</span>
-            <dl class="pf-spec">
-              <div><dt>role</dt><dd>Computer engineering · full-stack</dd></div>
-              <div><dt>base</dt><dd>Biñan, Laguna · PH</dd></div>
-              <div><dt>school</dt><dd>De La Salle University, Laguna</dd></div>
-              <div><dt>now</dt><dd><span class="live-dot" aria-hidden="true"></span> Building LAXUS</dd></div>
-            </dl>
-            <div class="pf-clock">
-              <p class="eyebrow">Local time · PHT</p>
-              <p class="dot-figure"><time class="dot-clock" data-clock data-seconds></time></p>
+      <section id="education" class="section section--edu" aria-labelledby="education-title">
+        <div class="edu-scene">
+          <div class="edu-stage">
+            <div class="edu-frame edu-frame--courtyard is-on">
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-courtyard.webp" alt="The hall's courtyard side at night, its columns and curved balconies lit from within." loading="lazy" decoding="async" /></div></div>
             </div>
-            <span class="lx-corner lx-corner--end" aria-hidden="true">&#x2518;</span>
+            <div class="edu-frame edu-frame--dusk">
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-dusk.webp" alt="The curved front of Enrique K. Razon Jr. Hall under a purple dusk sky." loading="lazy" decoding="async" /></div></div>
+            </div>
+            <div class="edu-frame edu-frame--night">
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-night.webp" alt="The hall at night, with De La Salle University Enrique K. Razon Jr. Hall lit in green." loading="lazy" decoding="async" /></div></div>
+            </div>
+            <div class="wrap edu-copy" data-reveal>
+              <p class="eyebrow"><span class="index">[05]</span> Education</p>
+              <h2 id="education-title" class="edu-title">BS Computer Engineering</h2>
+              <p class="edu-school">De La Salle University, Laguna Campus</p>
+              <p class="edu-when"><span class="live-dot" aria-hidden="true"></span> 2026 — Now</p>
+            </div>
+            <div class="wrap edu-picks">
+              <div class="segmented" role="group" aria-label="Campus photo">
+                <span class="segmented__thumb" aria-hidden="true"></span>
+                <button type="button" aria-pressed="true">Courtyard</button>
+                <button type="button" aria-pressed="false">Dusk</button>
+                <button type="button" aria-pressed="false">Night</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Education: the campus from dusk to night (education.js), then graduation. -->
-          <div class="edu" id="education">
-            <div class="edu-scene">
-              <div class="edu-stage">
-                <div class="edu-frame edu-frame--courtyard is-on">
-                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
-                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-courtyard.webp" alt="The hall's courtyard side at night, its columns and curved balconies lit from within." loading="lazy" decoding="async" /></div></div>
-                </div>
-                <div class="edu-frame edu-frame--dusk">
-                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
-                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-dusk.webp" alt="The curved front of Enrique K. Razon Jr. Hall under a purple dusk sky." loading="lazy" decoding="async" /></div></div>
-                </div>
-                <div class="edu-frame edu-frame--night">
-                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
-                  <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-night.webp" alt="The hall at night, with De La Salle University Enrique K. Razon Jr. Hall lit in green." loading="lazy" decoding="async" /></div></div>
-                </div>
-                <div class="wrap edu-copy" data-reveal>
-                                    <h3 class="edu-title">BS Computer Engineering</h3>
-                  <p class="edu-school">De La Salle University, Laguna Campus</p>
-                  <p class="edu-when"><span class="live-dot" aria-hidden="true"></span> 2026 — Now</p>
-                </div>
-                <div class="wrap edu-picks">
-                  <div class="segmented" role="group" aria-label="Campus photo">
-                    <span class="segmented__thumb" aria-hidden="true"></span>
-                    <button type="button" aria-pressed="true">Courtyard</button>
-                    <button type="button" aria-pressed="false">Dusk</button>
-                    <button type="button" aria-pressed="false">Night</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="wrap edu-grad">
-              <div class="edu-grad__copy" data-reveal>
-                <h3 class="edu-title">Graduated.</h3>
-                <p class="edu-school">Senior High School (STEM) &amp; Junior High School</p>
-                <p class="edu-when">2020 — 2026</p>
-              </div>
-              <img class="edu-grad__portrait" src="assets/education/graduation.webp" width="2000" height="1122" alt="Leo in a white and green graduation gown, looking toward the stage at the 9th DLSU Senior High School commencement exercises." loading="lazy" decoding="async" data-reveal />
-              <img class="edu-grad__caps" src="assets/education/graduation-caps.webp" width="1130" height="655" alt="Rows of white graduation caps seen from behind, facing the stage." loading="lazy" decoding="async" data-reveal />
-            </div>
+        <div class="wrap edu-grad">
+          <div class="edu-grad__copy" data-reveal>
+            <h3 class="edu-title">Graduated.</h3>
+            <p class="edu-school">Senior High School (STEM) &amp; Junior High School</p>
+            <p class="edu-when">2020 — 2026</p>
           </div>
+          <img class="edu-grad__portrait" src="assets/education/graduation.webp" width="2000" height="1122" alt="Leo in a white and green graduation gown, looking toward the stage at the 9th DLSU Senior High School commencement exercises." loading="lazy" decoding="async" data-reveal />
+          <img class="edu-grad__caps" src="assets/education/graduation-caps.webp" width="1130" height="655" alt="Rows of white graduation caps seen from behind, facing the stage." loading="lazy" decoding="async" data-reveal />
+        </div>
       </section>
 
       <!-- ───────────── LAXUS ───────────── -->
@@ -276,6 +325,7 @@
           <img class="lx-unveil__logo" src="assets/lxs/logo.svg" alt="" hidden />
           <div class="wrap lx-unveil__foot">
             <div class="lx-unveil__text">
+              <p class="eyebrow" data-reveal><span class="index">[06]</span> Product line</p>
               <h2 id="laxus-title" class="lx-title" data-reveal>
                 <span>LAXUS</span><span class="lx-title__bar" aria-hidden="true">|</span><span data-scramble>Unified Systems</span>
               </h2>
@@ -312,6 +362,7 @@
       <section id="contact" class="section section--contact" aria-labelledby="contact-title">
         <div class="wrap contact">
           <div class="contact__grid" aria-hidden="true"></div>
+          <p class="eyebrow" data-reveal><span class="index">[07]</span> Contact</p>
           <h2 id="contact-title" class="contact__title" data-reveal data-scramble>Let’s make it happen.</h2>
           <p class="contact__lead">Internships, collaborations or a question about a project.</p>
           <div class="actions">
@@ -344,10 +395,11 @@
         <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
       </div>
       <nav class="menu__links" aria-label="Sections">
+        <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#capabilities">Capabilities</a>
-        <a href="#about">About</a>
+        <a href="#education">Education</a>
         <a href="#laxus">LAXUS</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -432,5 +484,7 @@
     <script src="case.js"></script>
     <script src="script.js"></script>
     <script src="contact.js"></script>
+    <script src="scroll.js"></script>
+    <script src="flex.js"></script>
   </body>
 </html>

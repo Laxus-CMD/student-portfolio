@@ -1,16 +1,21 @@
 /* ==========================================================================
    Selected work: the overview and the ring
    ========================================================================== */
+/* The ring, its caption and the heading share one screen. */
 .section--work {
-  --section: 8px; /* it follows the introduction directly, so the first projects show at once */
+  padding-block: 88px 28px;
 }
 .work-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
   gap: 16px 24px;
-  margin-bottom: 26px;
+  margin-bottom: 10px;
+}
+.work-head .section-head {
+  gap: 12px;
+  margin-bottom: 0;
 }
 .work-controls {
   display: flex;
@@ -234,6 +239,10 @@
 .section--work[data-view="grid"] .ring {
   display: none;
 }
+.overview {
+  margin-top: 24px;
+  padding-bottom: 60px;
+}
 
 /* ── The ring ─────────────────────────────────────────────────────────── */
 .ring {
@@ -242,10 +251,10 @@
 .ring__stage {
   /* 16:10, like most of the screenshots: 80% of a phone, about 40% of a desktop,
      and short enough to leave the project name on screen. carousel.js builds the ring around it. */
-  --card-w: min(max(41vw, min(80vw, 132px + 44.8vw, 525px)), max(240px, 58svh), 1000px);
+  --card-w: min(max(41vw, min(80vw, 132px + 44.8vw, 525px)), max(240px, 54svh), 1000px);
   --card-h: calc(var(--card-w) * 0.625);
   /* Room above and below for the arrows, and for cards swinging closer. */
-  --band: 68px;
+  --band: 56px;
   position: relative;
   height: calc(var(--card-h) + var(--band) * 2);
   overflow: hidden;
@@ -398,7 +407,7 @@
 .ring__floor {
   position: relative;
   z-index: 3;
-  height: 128px;
+  height: 112px;
   margin-top: -36px;
   /* Clip sideways only, so Pengwy's bubble can rise above the floor. */
   overflow-x: clip;
@@ -517,6 +526,13 @@
   justify-items: center;
   gap: 8px;
   text-align: center;
+}
+.ring__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 24px;
 }
 .ring__now .project__meta {
   gap: 18px;

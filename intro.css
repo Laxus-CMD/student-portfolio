@@ -1,9 +1,11 @@
 /* ==========================================================================
-   Introduction: the name, over the ASCII field
+   Launch: the LAXUS mark over the ASCII field, one full screen
    ========================================================================== */
 .launch {
   position: relative;
-  overflow: hidden;
+  height: 100svh;
+  min-height: 540px;
+  overflow: clip; /* hidden would make it a scroller of its own, and its blocks could not follow the page */
   background: var(--ink);
 }
 .launch-field,
@@ -33,54 +35,51 @@
 .launch-wrap {
   position: relative;
   display: grid;
-  align-items: start;
-  min-height: clamp(520px, 68svh, 760px);
-  padding-block: calc(var(--mast-h) + clamp(24px, 4.6svh, 72px)) 40px;
+  align-items: center;
+  height: 100%;
 }
 .launch-content {
   justify-self: start;
   max-width: 100%;
+  margin-top: calc(var(--mast-h) / -2);
 }
-.intro-name {
-  margin-left: -0.05em; /* the L's own side bearing: its stem meets the page edge */
-  font-size: clamp(50px, 9.45vw, 152px);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.06em;
-  color: var(--bright);
+.launch-logo {
+  width: clamp(220px, 31vw, 520px);
+  height: auto;
+  user-select: none;
 }
-.intro-role {
-  margin-top: 26px;
-  font-size: clamp(21px, 2.1vw, 32px);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  color: var(--fg);
+.launch-signature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7em;
+  margin-top: 24px;
+  font: 500 clamp(14px, 1.2vw, 18px)/1.5 var(--font-mono);
+  color: var(--subtle);
 }
-.intro-role > span {
-  display: grid;
-}
-.intro-facts {
-  display: grid;
-  gap: 11px;
-  margin-top: clamp(26px, 4.4svh, 44px);
-  font: 500 15px/1.4 var(--font-mono);
-  letter-spacing: -0.01em;
-}
-.intro-facts > div {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-}
-.intro-facts dt {
+.launch-bar,
+.launch-key {
   color: var(--muted);
 }
-.intro-facts dd {
-  color: var(--bright);
+.launch-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+.launch-key {
+  font: 500 13px/1 var(--font-mono);
+  text-transform: uppercase;
+}
+@media (hover: none) {
+  .launch-key {
+    display: none;
+  }
 }
 /* One line between two corner marks, like a label beside a work. */
 .launch-caption {
   position: absolute;
-  right: 0;
-  bottom: 24px;
+  left: 0;
+  bottom: 32px;
   display: grid;
   font: 500 15px/1.4 var(--font-mono);
 }
@@ -95,25 +94,59 @@
 .launch-corner-end {
   justify-self: end;
 }
+/* A thin line that runs down, inviting a scroll. */
+.launch-scroll {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--subtle);
+  font: 500 12px/1 var(--font-mono);
+  text-decoration: none;
+}
+.launch-scroll:hover {
+  color: var(--bright);
+}
+.launch-scroll i {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--line);
+}
+.launch-scroll i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bright);
+  animation: drip 2.2s var(--ease-in-out) infinite;
+}
+@keyframes drip {
+  0% { translate: 0 -100%; }
+  60%, 100% { translate: 0 100%; }
+}
+
+/* Arriving: the text rises in after the field starts forming. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.launch-title { animation: rise 800ms var(--ease-out) 120ms backwards; }
+.launch-signature { animation: rise 800ms var(--ease-out) 320ms backwards; }
+.launch-row { animation: rise 800ms var(--ease-out) 560ms backwards; }
+.launch-caption { animation: rise 800ms var(--ease-out) 900ms backwards; }
+.launch-scroll { animation: rise 800ms var(--ease-out) 1100ms backwards; }
 @media (max-width: 860px) {
+  /* Phones: the text sits in the upper part and the figure rises below it. */
   .launch-wrap {
-    min-height: min(560px, 82svh);
-    padding-bottom: 110px; /* the figure shows here, under the text */
+    align-items: start;
+    padding-top: 22svh;
   }
-  .intro-name {
-    font-size: clamp(48px, 17vw, 112px);
-  }
-  .intro-role {
-    margin-top: 18px;
-  }
-  .intro-facts {
-    gap: 13px;
-    font-size: 14px;
-  }
-  .intro-facts > div {
-    grid-template-columns: 72px minmax(0, 1fr);
-  }
-  .launch-caption {
-    display: none;
+  .launch-content {
+    margin-top: 0;
   }
 }

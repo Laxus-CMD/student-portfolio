@@ -265,14 +265,13 @@ function placeMarker(nav, marker, link) {
 
 const sections = $$("main > section");
 const mast = $(".mast");
-const introName = $("#intro-name");
+const launch = $("#overview");
 function updateNav(force = false) {
   let current = null;
   for (const section of sections) if (section.getBoundingClientRect().top <= innerHeight * 0.4) current = section;
   if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
-  // Clear at the top, solid once the large name slides under it, and holding the name once that is gone.
-  const name = introName.getBoundingClientRect();
-  const over = name.bottom <= mast.offsetHeight ? "page" : scrollY > 8 ? "name" : "launch";
+  // Clear over the launch screen, solid once the next section reaches it.
+  const over = launch.getBoundingClientRect().bottom > mast.offsetHeight ? "launch" : "page";
   if (mast.dataset.over !== over) mast.dataset.over = over;
   const id = current && current.id !== "overview" ? current.id : null;
   if (!force && navAt === id) return; // measured above, written below, once per section
@@ -357,9 +356,9 @@ function observeReveals(root = document) {
 const work = $("#work");
 let ring = null;
 let pip = null;
-let currentView = "grid";
+let currentView = "ring";
 let ringPaused = false;
-const VIEW_KEY = "lxs.view"; // written only when the visitor picks a view
+const VIEW_KEY = "lxs.view.v2"; // written only when the visitor picks a view; v2 since the ring became the default
 
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 function hintFor(view) {
@@ -369,9 +368,10 @@ function hintFor(view) {
     : "Swipe the ring, or use the arrow buttons. Everything left of the line is ASCII.";
 }
 
-/* The ring draws thirteen cards and their ASCII, so it is built the first time someone opens it. */
+/* The ring draws thirteen cards and their ASCII, so it is built when the section comes near. */
+let workNear = false;
 function buildRing() {
-  if (ring) return;
+  if (ring || !workNear) return;
   pip = window.LxsPengwy?.mount($(".ring__floor"), { onSpeak: (line) => ($("#projects-status").textContent = line) }) ?? null;
   ring =
     window.LxsRing?.mount($("#ring"), PROJECTS, {
@@ -432,7 +432,7 @@ function showRingProject(p, i, total, byItself) {
 /* ==========================================================================
    Start
    ========================================================================== */
-$("[data-count-projects]").textContent = PROJECTS.length;
+$$("[data-count-projects]").forEach((el) => (el.textContent = PROJECTS.length));
 renderProjects();
 renderSkills();
 renderExperience();
@@ -442,13 +442,27 @@ let savedView = null;
 try {
   savedView = localStorage.getItem(VIEW_KEY);
 } catch {}
-if (savedView === "ring") setView("ring", { instant: true });
+setView(savedView === "grid" ? "grid" : "ring", { instant: true });
+new IntersectionObserver(
+  ([entry], io) => {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    workNear = true;
+    if (currentView === "ring") buildRing();
+  },
+  { rootMargin: "150% 0px" },
+).observe(work);
 observeReveals();
 $$(".segmented").forEach(moveThumb);
 updateNav(true);
 
 window.LxsField?.mount($("#overview"));
-$$(".launch [data-scramble]").forEach((el) => scramble(el));
+$$(".launch [data-scramble]").forEach((el, i) => scramble(el, { delay: 380 + i * 260, step: 34 }));
+// Enter on the launch screen goes to the work, as its key hint says, unless a control has the focus.
+addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.repeat || e.target !== document.body || scrollY > innerHeight * 0.3) return;
+  $("[data-launch-action]").click();
+});
 
 $('[data-ring="prev"]').addEventListener("click", () => ring?.prev());
 $('[data-ring="next"]').addEventListener("click", () => ring?.next());

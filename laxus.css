@@ -2,6 +2,7 @@
    LAXUS: the product line
    ========================================================================== */
 .section--laxus {
+  padding-top: 0;
   --accent: #ffffff;
 }
 
@@ -10,10 +11,10 @@
   position: relative;
   display: grid;
   align-content: end;
-  min-height: clamp(520px, 74svh, 700px);
+  min-height: 100svh;
   padding-block: 28px clamp(28px, 4vw, 48px);
   overflow: hidden;
-  border-block: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
   background: #000;
   isolation: isolate;
 }
