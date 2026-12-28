@@ -99,8 +99,6 @@ function markScrambles() {
 /* ==========================================================================
    Projects
    ========================================================================== */
-let currentFilter = "all";
-const shownProjects = () => PROJECTS.filter((p) => currentFilter === "all" || p.category === currentFilter);
 const kindOf = (p) => (p.category === "experiment" ? "Experiment" : "Case study");
 
 function projectCard(p, i) {
@@ -131,7 +129,7 @@ const projectsBox = $("#projects");
 const moreButton = $("#projects-more");
 const FEW = 4; // on a phone, how many show before "Show all"
 function renderProjects() {
-  const list = shownProjects();
+  const list = PROJECTS;
   projectsBox.innerHTML = list.map(projectCard).join("");
   projectsBox.dataset.lastRow = lastRow(list.length);
   projectsBox.classList.toggle("is-short", list.length > FEW);
@@ -143,31 +141,6 @@ moreButton.addEventListener("click", () => {
   projectsBox.classList.remove("is-short");
   moreButton.hidden = true;
   $$(".project__open", projectsBox)[FEW]?.focus();
-});
-
-function setFilter(button) {
-  const filter = button.dataset.filter;
-  if (filter === currentFilter) return;
-  currentFilter = filter;
-  $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-  moveThumb(button.closest(".segmented"));
-  const n = shownProjects().length;
-  $("#projects-status").textContent = `${n} ${n === 1 ? "project" : "projects"} shown`;
-  ring?.setProjects(shownProjects());
-  if (currentView === "ring") return renderProjects();
-  // Cards that stay morph to their new places; the others fade.
-  if (document.startViewTransition && !still()) {
-    document.documentElement.classList.add("is-filtering");
-    const vt = document.startViewTransition(() => {
-      renderProjects();
-      $$(".project", projectsBox).forEach((el) => el.classList.add("is-in"));
-    });
-    vt.finished.finally(() => document.documentElement.classList.remove("is-filtering"));
-  } else renderProjects();
-}
-$('.segmented[aria-label="Filter projects"]').addEventListener("click", (e) => {
-  const button = e.target.closest("[data-filter]");
-  if (button) setFilter(button);
 });
 
 /* Pointing at a card, or tabbing to it, sends one band of ASCII across the picture.
@@ -212,7 +185,7 @@ function placeOf(id, returning) {
   }
   const button = $(`[data-project="${id}"]`, projectsBox);
   const card = button?.closest(".project");
-  if (!card?.checkVisibility()) return null; // filtered out, or behind "Show all"
+  if (!card?.checkVisibility()) return null; // behind "Show all"
   const art = $(".project__art", card);
   if (returning) {
     card.classList.add("is-in");
@@ -413,7 +386,6 @@ function buildRing() {
       onChange: showRingProject,
       onSpin: (v) => pip?.spin(v),
     }) ?? null;
-  if (currentFilter !== "all") ring?.setProjects(shownProjects());
 }
 
 function setView(view, { instant = false } = {}) {

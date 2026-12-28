@@ -1023,9 +1023,6 @@ details p {
   opacity: 1;
   translate: 0 0;
 }
-html.is-filtering [data-reveal] {
-  transition: none;
-}
 
 /* ── Narrow screens: the links move into the menu ─────────────────────── */
 @media (max-width: 1100px) {
