@@ -6,7 +6,7 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 
 - Update identity, education, navigation and contact markup in `index.html`.
 - Edit the project, experience, skill and FAQ arrays in `content.js`. Projects appear in array order and share one gallery and detail template.
-- Keep project images in `assets/projects/images/`. The EISSS CRM screenshot shows the local read-only demo with synthetic data.
+- Keep project images in `assets/projects/images/`. The EISSSI CRM screenshot shows the local read-only demo with synthetic data.
 - The palette, typography, spacing scale, buttons, masthead and dialogs live in `styles.css`. Each section has its own sheet: `intro.css`, `work.css`, `journey.css`, `capabilities.css`, `about.css`, `education.css` and `laxus.css`. The lower sections load theirs just before the section in `index.html`, so keep that order.
 - The design follows the LXS design system: black canvas, hairline edges, white as the only accent, Geist / Geist Mono / Doto (fonts in `assets/fonts/`, SIL OFL).
 - The introduction sits on the LXS ASCII field: a WebGL2 shader in `field.js` that forms the artwork in `assets/lxs/figure.js` out of characters and ripples under the pointer. Without WebGL2 it falls back to a still dot grid; with reduced motion it draws one still frame.

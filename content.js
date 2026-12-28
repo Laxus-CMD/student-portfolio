@@ -37,7 +37,7 @@ const PROJECTS = [
   },
   {
     image: "assets/projects/images/eisss-crm.jpg",
-    id: "eisss-crm", title: "EISSS CRM", subtitle: "CRM & accounting redesign",
+    id: "eisss-crm", title: "EISSSI CRM", subtitle: "CRM & accounting redesign",
     role: "CRM redesign", year: "In development", category: "case-study",
     context: "Energy Integrated Systems and Support Services Inc.",
     caption: "An account workspace that connects sales activity, invoices and outstanding balances.",
@@ -179,13 +179,13 @@ const PROJECTS = [
     caption: "An engineering services directory and searchable technology showroom for Philippine power plants.",
     imagePosition: "64% center",
     image: "assets/projects/images/eisss-website.jpg",
-    title: "EISSS Website",
+    title: "EISSSI Website",
     subtitle: "Engineering Services & Technology Showroom",
     category: "case-study",
     role: "Web Developer",
     year: "Dec 2026",
     context: "Energy Integrated Systems and Support Services Inc.",
-    team: "EISSS",
+    team: "EISSSI",
     summary:
       "A power plant operator can explore six engineering disciplines, look up a manufacturer and inspect its product lines in the technology showroom.",
     tags: ["HTML", "CSS", "JavaScript", "JSON"],
@@ -201,7 +201,7 @@ const PROJECTS = [
       { value: "Showroom", label: "searchable by name or manufacturer" },
     ],
     links: [
-      { label: "Visit EISSS", href: "https://laxus-cmd.github.io/eisss-website/" },
+      { label: "Visit EISSSI", href: "https://laxus-cmd.github.io/eisss-website/" },
     ],
   },
   {
@@ -393,8 +393,8 @@ const EXPERIENCE = [
     current: true,
     note: "Back-end and full-stack TypeScript (Next.js, Postgres) for integrated SaaS software and the company website.",
     image: "assets/projects/images/eisss-crm.jpg",
-    alt: "The EISSS CRM demo dashboard.",
-    caption: "EISSS CRM, demo data",
+    alt: "The EISSSI CRM demo dashboard.",
+    caption: "EISSSI CRM, demo data",
     wide: true,
     project: "eisss-crm",
   },
@@ -426,7 +426,7 @@ const EXPERIENCE = [
     date: "Jun — Aug 2026",
     note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion relaunch briefing.",
     image: "assets/projects/images/pcpug-forum.jpg",
-    alt: "The EISSS presentation on a large screen in front of a seated audience.",
+    alt: "The EISSSI presentation on a large screen in front of a seated audience.",
     caption: "30th PCPUG Technical Forum",
     position: "center",
     wide: true,
@@ -462,7 +462,7 @@ const FAQ = [
   },
   {
     q: "Where can I see your code?",
-    a: "My code is on GitHub at github.com/Laxus-CMD. Open the Laxed Space or EISSS Website case study in Selected work for a link to the live site.",
+    a: "My code is on GitHub at github.com/Laxus-CMD. Open the Laxed Space or EISSSI Website case study in Selected work for a link to the live site.",
   },
   {
     q: "What’s the best way to reach you?",
