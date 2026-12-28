@@ -249,7 +249,7 @@
      and short enough to leave the project name on screen. carousel.js builds the ring around it. */
   --card-w: min(max(41vw, min(80vw, 132px + 44.8vw, 525px)), max(240px, 54svh), 1000px);
   --card-h: calc(var(--card-w) * 0.625);
-  /* Room above and below for the arrows, and for cards swinging closer. */
+  /* Room above and below for the arrows. */
   --band: 56px;
   position: relative;
   height: calc(var(--card-h) + var(--band) * 2);

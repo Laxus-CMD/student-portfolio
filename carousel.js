@@ -1,8 +1,8 @@
 /* ==========================================================================
-   The ring: an endless carousel of projects on the inside of a cylinder.
+   The ring: an endless carousel of projects on the outside of a cylinder.
 
-   You stand inside the ring. The middle card faces you at its full size,
-   cards at the edges swing in closer and larger. A scan line runs down the
+   You stand in front of the ring. The card under the arrow is the nearest and
+   the biggest, at its full size; the others shrink as they curve away. A scan line runs down the
    middle: left of it every card is drawn in ASCII, right of it in full
    colour, and a card that crosses the line is split exactly there.
 
@@ -15,8 +15,9 @@
 
   const RAMP = " .,:-~=+*x#%@";
   const TAU = Math.PI * 2;
-  const MAX_ANGLE = 1.3; // radians either side of the middle, short of the camera plane
-  const EYE = 0.3; // how far in front of the ring's axis you stand, in radiuses
+  const MAX_ANGLE = 1.2; // radians either side of the middle, before a card shows its back
+  const EYE = 2.2; // how far in front of the middle card you stand, in radiuses
+  const SHRINK = 0.16; // how much smaller a card is once it has left the middle
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
   const mod = (n, m) => ((n % m) + m) % m;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -175,12 +176,12 @@
       W = stage.clientWidth;
       cardW = w;
       R = Math.max(cardW * 1.95, W * 0.62);
-      // Cards are flat and meet edge to edge around the wall, with a small gap.
+      // Cards are flat and meet edge to edge around the ring, with a small gap.
       step = 2 * Math.atan((cardW * 0.515) / R);
-      // The wall touches the screen in the middle, so the middle card is drawn at
-      // exactly its own size, sharp, and the rest of the ring curves towards you.
-      stage.style.perspective = `${R * (1 + EYE)}px`;
-      track.style.transform = `translateZ(${R}px)`;
+      // The ring touches the screen in the middle, so the middle card is drawn at
+      // exactly its own size, sharp, and the rest of the ring curves away from you.
+      stage.style.perspective = `${R * EYE}px`;
+      track.style.transform = `translateZ(${-R}px)`;
       const next = cardGrid(cardW);
       if (next.W !== grid.W) {
         grid = next;
@@ -190,7 +191,7 @@
     };
     /** Where a point on a card lands on screen, from the middle. x runs from the card's own centre. */
     const project = (theta, x) =>
-      ((R * Math.sin(theta) + x * Math.cos(theta)) * (1 + EYE)) / (EYE + Math.cos(theta) - (x / R) * Math.sin(theta));
+      ((R * Math.sin(theta) + x * Math.cos(theta)) * EYE) / (EYE + 1 - Math.cos(theta) + (x / R) * Math.sin(theta));
 
     // Motion state, in card units: offset 3.0 means card 3 is in the middle.
     let offset = 0;
@@ -243,21 +244,21 @@
         const s = slots[i];
         assign(s, abs);
         const theta = (abs - offset) * step;
+        const away = clamp(0, Math.abs(abs - offset), 1);
+        const size = 1 - SHRINK * away * away * (3 - 2 * away);
         // Gone once its near edge has left the screen, so nothing large is drawn unseen.
-        const off = Math.abs(theta) > MAX_ANGLE || project(Math.abs(theta), -cardW / 2) > W / 2 + 8;
+        const off = Math.abs(theta) > MAX_ANGLE || project(Math.abs(theta), (-cardW / 2) * size) > W / 2 + 8;
         s.el.style.visibility = off ? "hidden" : "visible";
         if (off) continue;
-        // rotateY turns the card to face the centre; translateZ pushes it out to the wall.
-        s.el.style.transform = `rotateY(${-theta}rad) translateZ(${-R}px)`;
+        // rotateY turns the card to its place; translateZ pushes it out to the rim.
+        s.el.style.transform = `rotateY(${theta}rad) translateZ(${R}px) scale(${size})`;
         const edge = clamp(0, (Math.abs(theta) - (MAX_ANGLE - 0.32)) / 0.32, 1);
         s.el.style.opacity = String(1 - edge);
         s.el.classList.toggle("is-center", abs === base);
         // The scan line: colour to its right, ASCII to its left. The line cuts the
         // turned card where its plane crosses the middle; the images sit inside a 1px border.
-        const f = clamp(0, 0.5 - (R * Math.tan(theta)) / (cardW - 2), 1);
+        const f = clamp(0, 0.5 - (R * Math.tan(theta)) / ((cardW - 2) * size), 1);
         s.color.style.clipPath = `inset(0 0 0 ${(f * 100).toFixed(2)}%)`;
-        s.card.style.setProperty("--split", f.toFixed(3));
-        s.card.style.setProperty("--cut", f > 0.005 && f < 0.995 ? "1" : "0");
       }
       // The scan line glows harder while a card is crossing it.
       const frac = Math.abs(offset - base);
