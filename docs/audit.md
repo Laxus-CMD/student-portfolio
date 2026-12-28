@@ -55,11 +55,11 @@ Severity: **high** blocks or misleads some visitors, **medium** makes part of th
 | Check | Before | After |
 | --- | --- | --- |
 | axe: serious results, desktop / phone | 13 / 13 | 0 / 0 |
-| axe: minor results (A-13), as different elements | 3 | 3, or 0 with the proposed change |
+| axe: elements with a role ARIA does not allow (A-13) | 6 | 6, or 0 with the proposed change |
 | HTML errors in the source | 4 | 0 |
 | HTML errors after scripts run | 17 | 13, or 0 with the proposed change |
 | External links that fail | 1 of 6 | 0 of 5 |
-| Rules repeated in the same context | 4 | 0 |
+| Repeated rules worth merging | 3 | 0 |
 | Text cut off at 320 and 360 px | 1 place | 0 |
 
 ## Checked, with nothing to fix
