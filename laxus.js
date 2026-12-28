@@ -25,9 +25,6 @@
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
   const agents = L.generations.flatMap((g) => g.agents.map((a) => ({ ...a, gen: g.id })));
 
-  /** Asking for document.fonts.ready lays the page out at once, so it waits until every script has built its part. */
-  const whenFontsReady = (fn) => addEventListener("DOMContentLoaded", () => document.fonts?.ready.then(fn));
-
   /** Runs `fn` while `el` is on screen, and stops it otherwise. */
   function whileVisible(el, start, stop) {
     if (!("IntersectionObserver" in window)) return start();
@@ -189,7 +186,7 @@
       clearTimeout(nap);
     }
     new ResizeObserver(refresh).observe(box);
-    whenFontsReady(refresh);
+    document.fonts?.ready.then(refresh);
     whileVisible(
       box,
       () => {
@@ -793,7 +790,7 @@
       frame = requestAnimationFrame(wire);
     };
     new ResizeObserver(queue).observe(box);
-    whenFontsReady(queue);
+    document.fonts?.ready.then(queue);
     queue();
   }
 
