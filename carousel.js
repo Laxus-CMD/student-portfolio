@@ -53,8 +53,8 @@
         let done;
         turn = new Promise((r) => (done = r));
         try {
-          // As a blob, the picture is decoded off the main thread. From file:// this fails, and the image itself is used.
-          const file = await fetch(src).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+          // As a blob, the picture is decoded off the main thread. A page opened from file:// cannot fetch, and uses the image itself.
+          const file = location.protocol === "file:" ? null : await fetch(src).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
           if (!file) await img.decode().catch(() => {});
           await before;
           if (document.fonts) await document.fonts.load("600 12px 'Geist Mono Variable'");
