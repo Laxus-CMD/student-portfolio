@@ -396,8 +396,10 @@ function setView(view, { instant = false } = {}) {
       ring?.refresh();
     }
   };
-  if (!instant && document.startViewTransition && !still()) document.startViewTransition(swap);
-  else swap();
+  if (!instant && document.startViewTransition && !still()) {
+    // A quick second press cuts the first change short, which is no error.
+    document.startViewTransition(swap).ready.catch(() => {});
+  } else swap();
 }
 $('.segmented[aria-label="View"]').addEventListener("click", (e) => {
   const b = e.target.closest("[data-view-btn]");
@@ -437,6 +439,8 @@ renderProjects();
 renderSkills();
 renderExperience();
 renderFaq();
+// The caption is full before the ring is built. On a phone, filling it later would push everything below it down.
+showRingProject(PROJECTS[0], 0, PROJECTS.length, true);
 $("#year").textContent = new Date().getFullYear();
 let savedView = null;
 try {
