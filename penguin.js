@@ -63,7 +63,11 @@
     const trail = pip.querySelector(".pip__trail");
     const say = speaker(pip.querySelector(".pip__bubble"));
     const ice = floor.querySelector(".ice");
-    if (ice) ice.textContent = "~ - = ~ . - ~ = - . ~ ".repeat(40);
+    if (ice) {
+      const run = document.createElement("span"); // the part that drifts
+      run.textContent = "~ - = ~ . - ~ = - . ~ ".repeat(40);
+      ice.replaceChildren(run);
+    }
 
     let x = 0.3; // across the floor, 0 to 1
     let left = false;

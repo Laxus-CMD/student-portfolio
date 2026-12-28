@@ -8,6 +8,16 @@
       name="description"
       content="Portfolio of Leo Fuentes, a Computer Engineering student at De La Salle University Laguna building back-end systems, web apps and embedded prototypes."
     />
+    <link rel="canonical" href="https://laxus-cmd.github.io/student-portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://laxus-cmd.github.io/student-portfolio/" />
+    <meta property="og:title" content="Leo Fuentes — Computer Engineering Student &amp; Developer" />
+    <meta property="og:description" content="Back-end systems, web apps and embedded prototypes by a Computer Engineering student at De La Salle University Laguna." />
+    <meta property="og:image" content="https://laxus-cmd.github.io/student-portfolio/assets/social-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The LAXUS mark over a hand drawn in ASCII characters. Leo Fuentes, Computer Engineering." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="assets/lxs/logo.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,7 +27,7 @@
     <link rel="stylesheet" href="intro.css" />
     <link rel="stylesheet" href="about.css" />
     <link rel="stylesheet" href="work.css" />
-    <noscript><style>[data-reveal] { opacity: 1; translate: none; }</style></noscript>
+    <noscript><style>[data-reveal] { opacity: 1; translate: none; } .ring, .work-controls, .projects-more { display: none; }</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -136,7 +146,7 @@
             <li>
               <p class="pf-readout__label"><span>03</span> // INDUSTRY</p>
               <p class="dot-figure">2025</p>
-              <p class="pf-readout__note">at EISSSI since January</p>
+              <p class="pf-readout__note">at EISSSI</p>
             </li>
           </ol>
         </div>
@@ -156,18 +166,13 @@
                 <button type="button" data-view-btn="ring" aria-pressed="true">Ring</button>
                 <button type="button" data-view-btn="grid" aria-pressed="false">Overview</button>
               </div>
-              <div class="segmented" role="group" aria-label="Filter projects">
-                <span class="segmented__thumb" aria-hidden="true"></span>
-                <button type="button" data-filter="all" aria-pressed="true">All <span data-count-projects>10</span></button>
-                <button type="button" data-filter="case-study" aria-pressed="false">Case studies</button>
-                <button type="button" data-filter="experiment" aria-pressed="false">Experiments</button>
-              </div>
             </div>
             <p class="work-hint" id="work-hint" hidden></p>
           </header>
         </div>
 
         <p class="sr-only" id="projects-status" role="status"></p>
+        <noscript><p class="wrap">The projects need JavaScript to show here. The code is on <a href="https://github.com/Laxus-CMD">GitHub</a>.</p></noscript>
 
         <!-- Overview: every project at once. -->
         <div class="wrap overview">
@@ -192,6 +197,13 @@
   |
  \|/
   V</pre>
+              <!-- Clicks here open the middle card too (carousel.js). -->
+              <pre class="ring__hint ring__hint--click">.----------.
+| click me |
+'----------'</pre>
+              <pre class="ring__hint ring__hint--tap">.--------.
+| tap me |
+'--------'</pre>
               <pre class="ring__arrow ring__arrow--bottom">  A
  /|\
   |
@@ -205,7 +217,7 @@
             <div class="pip" data-mode="stand">
               <p class="pip__bubble" aria-hidden="true" hidden></p>
               <button class="pip__body" type="button" aria-label="Pengwy the penguin. Click for a word.">
-                <pre class="pip__art" aria-hidden="true"></pre>
+                <span class="pip__art" aria-hidden="true"></span>
                 <span class="pip__trail" aria-hidden="true"></span>
               </button>
             </div>
@@ -277,15 +289,15 @@
         <div class="edu-scene">
           <div class="edu-stage">
             <div class="edu-frame edu-frame--courtyard is-on">
-              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" hidden /></div></div>
               <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-courtyard.webp" alt="The hall's courtyard side at night, its columns and curved balconies lit from within." loading="lazy" decoding="async" /></div></div>
             </div>
             <div class="edu-frame edu-frame--dusk">
-              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" hidden /></div></div>
               <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-dusk.webp" alt="The curved front of Enrique K. Razon Jr. Hall under a purple dusk sky." loading="lazy" decoding="async" /></div></div>
             </div>
             <div class="edu-frame edu-frame--night">
-              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" alt="" hidden /></div></div>
+              <div class="edu-window"><div class="edu-pane"><img class="edu-frame__ascii" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" hidden /></div></div>
               <div class="edu-window"><div class="edu-pane"><img class="edu-frame__photo" src="assets/education/campus-night.webp" alt="The hall at night, with De La Salle University Enrique K. Razon Jr. Hall lit in green." loading="lazy" decoding="async" /></div></div>
             </div>
             <div class="wrap edu-copy" data-reveal>
@@ -364,6 +376,7 @@
           <div class="contact__grid" aria-hidden="true"></div>
           <p class="eyebrow" data-reveal><span class="index">[07]</span> Contact</p>
           <h2 id="contact-title" class="contact__title" data-reveal data-scramble>Let’s make it happen.</h2>
+          <div class="contact__foot">
           <p class="contact__lead">Internships, collaborations or a question about a project.</p>
           <div class="actions">
             <button class="launch-action launch-action--inline" type="button" data-open-drawer aria-haspopup="dialog">
@@ -375,6 +388,7 @@
             <button class="text-link" type="button" data-copy-email>Copy email address</button>
             <a class="text-link" href="https://github.com/Laxus-CMD" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
+          </div>
         </div>
       </section>
     </main>
@@ -382,7 +396,7 @@
     <footer class="footer">
       <div class="wrap footer__bar">
         <img class="footer__mark" src="assets/lxs/logo.svg" alt="LAX//US" width="83" height="24" />
-        <p>© <span id="year">2026</span> Leo Fuentes · Lax // United Systems</p>
+        <p>© <span id="year">2026</span> Leo Fuentes · Lax // Unified Systems</p>
         <button class="text-link" type="button" data-parade>Release the penguins</button>
         <a class="text-link footer__top" href="#overview">Back to top <span aria-hidden="true">↑</span></a>
       </div>
@@ -427,7 +441,8 @@
         </div>
 
         <div class="drawer__body">
-          <form class="form" id="pane-message" role="tabpanel" aria-labelledby="tab-message" novalidate>
+          <div id="pane-message" role="tabpanel" aria-labelledby="tab-message">
+          <form class="form" novalidate>
             <div class="field">
               <label for="f-name">Name</label>
               <input id="f-name" type="text" name="name" autocomplete="name" required aria-describedby="e-name" />
@@ -450,6 +465,7 @@
             </div>
             <p class="form__status" id="form-status" role="status">This page cannot send mail itself. It hands your message to your email app.</p>
           </form>
+          </div>
 
           <div class="faq" id="pane-faq" role="tabpanel" aria-labelledby="tab-faq" hidden></div>
         </div>

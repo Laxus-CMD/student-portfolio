@@ -8,7 +8,7 @@ const PROJECTS = [
     id: "college-hub",
     caption: "A workspace for DLSU students to plan the week around classes, Canvas deadlines and study time.",
     imagePosition: "left top",
-    image: "assets/projects/images/college-hub.png", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
+    image: "assets/projects/images/college-hub.webp", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Laxed Space",
     subtitle: "College Hub · Student Academic Dashboard",
     category: "case-study",
@@ -32,13 +32,12 @@ const PROJECTS = [
       { value: "Cross-device", label: "sync for signed-in students" },
     ],
     links: [
-      { label: "Open College Hub", href: "https://laxed.space/" },
-      { label: "Source on GitHub", href: "https://github.com/Laxus-CMD/Laxed-College-Hub" },
+      { label: "Visit laxed.space", href: "https://laxed.space/" },
     ],
   },
   {
     image: "assets/projects/images/eisss-crm.jpg",
-    id: "eisss-crm", title: "EISSS CRM", subtitle: "CRM & accounting redesign",
+    id: "eisss-crm", title: "EISSSI CRM", subtitle: "CRM & accounting redesign",
     role: "CRM redesign", year: "In development", category: "case-study",
     context: "Energy Integrated Systems and Support Services Inc.",
     caption: "An account workspace that connects sales activity, invoices and outstanding balances.",
@@ -52,7 +51,7 @@ const PROJECTS = [
     id: "laxus-studio",
     caption: "A workspace that takes an engineering project from concept to validated prototype, with must-have requirements checked against tests.",
     imagePosition: "left top",
-    image: "assets/projects/images/laxus-studio.png",
+    image: "assets/projects/images/laxus-studio.webp",
     title: "LAXUS Studio",
     subtitle: "Collaborative Engineering Workspace",
     category: "case-study",
@@ -82,7 +81,7 @@ const PROJECTS = [
     id: "laxus-lab",
     caption: "Version control for physical builds: what changed, what went into each one and how it tested.",
     imagePosition: "left top",
-    image: "assets/projects/images/laxus-lab.png",
+    image: "assets/projects/images/laxus-lab.webp",
     title: "LAXUS Lab",
     subtitle: "Version Control for Physical Builds",
     category: "case-study",
@@ -112,7 +111,7 @@ const PROJECTS = [
     id: "laxus-ai",
     caption: "A private AI assistant that runs on one PC, remembers what you approve and quotes its sources.",
     imagePosition: "center",
-    image: "assets/projects/images/laxus-ai.png",
+    image: "assets/projects/images/laxus-ai.webp",
     title: "LAXUS AI",
     subtitle: "Local AI Assistant & Research",
     category: "case-study",
@@ -140,7 +139,7 @@ const PROJECTS = [
   },
   {
     id: "amarra",
-    caption: "A port labour audit that traced $9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
+    caption: "A port labour audit that traced USD 9,595 in shift wages. Third place at the LaSalle Port Innovation Hackathon.",
     image: "assets/projects/images/amarra.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Amarra",
     subtitle: "Port Labour Cost & Auditing Platform",
@@ -180,13 +179,13 @@ const PROJECTS = [
     caption: "An engineering services directory and searchable technology showroom for Philippine power plants.",
     imagePosition: "64% center",
     image: "assets/projects/images/eisss-website.jpg",
-    title: "EISSS Website",
+    title: "EISSSI Website",
     subtitle: "Engineering Services & Technology Showroom",
     category: "case-study",
     role: "Web Developer",
     year: "Dec 2026",
     context: "Energy Integrated Systems and Support Services Inc.",
-    team: "EISSS",
+    team: "EISSSI",
     summary:
       "A power plant operator can explore six engineering disciplines, look up a manufacturer and inspect its product lines in the technology showroom.",
     tags: ["HTML", "CSS", "JavaScript", "JSON"],
@@ -195,14 +194,14 @@ const PROJECTS = [
     process: [
       "Reorganized the homepage around engineering services, industries and technology partners.",
       "Added product detail panels so visitors can inspect a line without losing their place on the page.",
-      "Built a showroom from a shared catalog with category filters and search by product name or manufacturer.",
+      "Built a showroom from a shared catalogue with category filters and search by product name or manufacturer.",
     ],
     outcomes: [
       { value: "6 disciplines", label: "in the services directory" },
       { value: "Showroom", label: "searchable by name or manufacturer" },
     ],
     links: [
-      { label: "Visit EISSS", href: "https://laxus-cmd.github.io/eisss-website/" },
+      { label: "Visit EISSSI", href: "https://laxus-cmd.github.io/eisss-website/" },
     ],
   },
   {
@@ -264,17 +263,17 @@ const PROJECTS = [
     caption: "Four company workflows translated into Notion databases and live dashboards for a product relaunch.",
     image: "assets/projects/images/notion-relaunch.jpg", // put your image in assets/projects/images/ (.jpg .png .webp — match the extension here)
     title: "Notion Workspace Briefing",
-    subtitle: "EISSSI Product Re-launch",
+    subtitle: "EISSSI Product Relaunch",
     category: "case-study",
     role: "Presenter",
     year: "EISSSI",
-    context: "Company-wide product re-launch",
+    context: "Company-wide product relaunch",
     team: "EISSSI",
     summary:
       "A company-wide briefing positioning Notion against Salesforce, Microsoft 365 and Asana, with four core workflows mapped into databases and live dashboards.",
     tags: ["Notion", "Workflow Design", "Dashboards"],
     problem:
-      "For EISSSI’s product re-launch, the company needed to see how Notion compares with the tools teams already know, and what their own workflows would look like inside it.",
+      "For EISSSI’s product relaunch, the company needed to see how Notion compares with the tools teams already know, and what their own workflows would look like inside it.",
     process: [
       "Positioned Notion against Salesforce, Microsoft 365 and Asana.",
       "Mapped four core company workflows into Notion databases.",
@@ -326,7 +325,7 @@ const SKILLS = [
     ],
   },
   {
-    name: "Frontend Development",
+    name: "Front-End Development",
     desc: "Offline-first, keyboard-friendly React apps.",
     tools: ["React", "Tailwind CSS", "Zustand", "Vite"],
     icon: "layers",
@@ -373,7 +372,7 @@ const SKILLS = [
   {
     name: "Design & Presentation",
     desc: "Turning data and workflows into clear decks and dashboards.",
-    tools: ["Notion", "Figma", "Canva", "TinkerCAD", "Fusion 360"],
+    tools: ["Notion", "Figma", "Canva", "Tinkercad", "Fusion 360"],
     icon: "pen",
     proof: [
       { in: "pcpug-forum", text: "Philippine energy data turned into dashboards for the 30th PCPUG forum." },
@@ -394,8 +393,8 @@ const EXPERIENCE = [
     current: true,
     note: "Back-end and full-stack TypeScript (Next.js, Postgres) for integrated SaaS software and the company website.",
     image: "assets/projects/images/eisss-crm.jpg",
-    alt: "The EISSS CRM demo dashboard.",
-    caption: "EISSS CRM, demo data",
+    alt: "The EISSSI CRM demo dashboard.",
+    caption: "EISSSI CRM, demo data",
     wide: true,
     project: "eisss-crm",
   },
@@ -425,9 +424,9 @@ const EXPERIENCE = [
     role: "Engineering Cadetship · Presenter & Designer",
     org: "Energy Integrated Systems and Support Services Inc. (EISSSI) · Laguna & Tarlac",
     date: "Jun — Aug 2026",
-    note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion re-launch briefing.",
+    note: "Built and presented the 30th PCPUG Technical Forum deck and the Notion relaunch briefing.",
     image: "assets/projects/images/pcpug-forum.jpg",
-    alt: "The EISSS presentation on a large screen in front of a seated audience.",
+    alt: "The EISSSI presentation on a large screen in front of a seated audience.",
     caption: "30th PCPUG Technical Forum",
     position: "center",
     wide: true,
@@ -455,7 +454,7 @@ const FAQ = [
   },
   {
     q: "What kind of work do you do?",
-    a: "Mostly back-end and full-stack TypeScript (Next.js, Postgres), React frontends, and embedded / signal-processing prototypes on ESP32.",
+    a: "Mostly back-end and full-stack TypeScript (Next.js, Postgres), React front ends, and embedded / signal-processing prototypes on ESP32.",
   },
   {
     q: "How do you use AI in your work?",
@@ -463,7 +462,7 @@ const FAQ = [
   },
   {
     q: "Where can I see your code?",
-    a: "My code is on GitHub at github.com/Laxus-CMD. Open the Laxed Space or EISSS Website case study in Selected work for a link to the live site.",
+    a: "My code is on GitHub at github.com/Laxus-CMD. Open the Laxed Space or EISSSI Website case study in Selected work for a link to the live site.",
   },
   {
     q: "What’s the best way to reach you?",

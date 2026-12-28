@@ -149,10 +149,10 @@
   letter-spacing: -0.055em;
   color: var(--bright);
 }
-.lx-phil__line:nth-child(2) { padding-left: 8%; color: var(--subtle); }
-.lx-phil__line:nth-child(3) { padding-left: 16%; color: var(--muted); }
+.lx-phil__line:nth-child(2) { text-align: center; color: var(--subtle); }
+.lx-phil__line:nth-child(3) { text-align: right; color: var(--muted); }
 
-/* ── The four panels: products, council, ecosystem, method ─────────────────────────────── */
+/* ── The four panels: products, council, ecosystem, method ─── */
 .lx-block__title {
   margin-bottom: 28px;
   font-size: clamp(24px, 2.2vw, 32px);
@@ -272,7 +272,7 @@
   margin: 0;
   padding: clamp(14px, 3cqi, 32px);
   overflow: hidden;
-  font: 400 clamp(6.5px, 1.95cqi, 14px) / 1.42 "Cascadia Mono", "Cascadia Code", Consolas, "Geist Mono Variable", monospace;
+  font: 400 clamp(5px, 1.95cqi, 14px) / 1.42 "Cascadia Mono", "Cascadia Code", Consolas, "Geist Mono Variable", monospace;
   white-space: pre;
   color: #a3a3a3;
 }
@@ -284,7 +284,7 @@
 .t-e { color: #fafafa; }
 .t-s { color: #c0c0c0; }
 .t-2 { color: #a3a3a3; }
-.t-m { color: #737373; }
+.t-m { color: #7d7d7d; } /* 4.5:1 on the terminal */
 .t-b { color: #303030; }
 .t-p { color: #e5e5e5; }
 .t-ok { color: #5f875f; }
@@ -707,7 +707,6 @@
   border-color: var(--accent);
 }
 
-/* ── The closing principle ────────────────────────────────────────────── */
 /* ── The method ───────────────────────────────────────────────────────── */
 .lx-method__intro {
   display: grid;
@@ -776,6 +775,7 @@
   }
 }
 
+/* ── The closing principle ────────────────────────────────────────────── */
 .lx-principle {
   display: grid;
   gap: 4px;
@@ -808,9 +808,6 @@
 
 /* ── Smaller screens ──────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .lx-product__body {
-    grid-template-columns: 1fr 1fr;
-  }
   .lx-council {
     grid-template-columns: 1fr;
   }
@@ -819,8 +816,13 @@
   }
 }
 @media (max-width: 860px) {
+  .lx-unveil {
+    min-height: 0;
+  }
+  /* The text sits under the mark instead of over it. */
   .lx-unveil__foot {
     grid-template-columns: 1fr;
+    margin-top: calc(var(--mark-bottom, 160px) + 4px);
   }
   .lx-agent {
     grid-template-columns: minmax(0, 1fr);
@@ -847,15 +849,6 @@
   }
   .lx-media--shot {
     aspect-ratio: 4 / 3;
-  }
-}
-@media (max-width: 860px) {
-  .lx-unveil {
-    min-height: 0;
-  }
-  /* The text sits under the mark instead of over it. */
-  .lx-unveil__foot {
-    margin-top: calc(var(--mark-bottom, 160px) + 4px);
   }
 }
 .lx-agent .eyebrow {
@@ -887,6 +880,28 @@
   }
   .lx-agent-tab__name {
     font-size: 20px;
+  }
+}
+/* A wide but short window: the text starts below the mark instead of over it. */
+@media (min-width: 861px) and (max-height: 640px) {
+  .lx-unveil__foot {
+    margin-top: calc(var(--mark-bottom, 160px) + 12px);
+  }
+}
+@media (forced-colors: active) {
+  .lx-unveil__field {
+    forced-color-adjust: none;
+    background: #000;
+  }
+  .lx-agent-tab[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .lx-wire {
+    stroke: CanvasText;
+  }
+  .lx-wire__label {
+    fill: CanvasText;
   }
 }
 @media (prefers-reduced-motion: reduce) {

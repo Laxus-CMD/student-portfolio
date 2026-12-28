@@ -13,3 +13,7 @@ node_modules/
 dist/
 .vite/
 .env
+
+# Test output
+test-results/
+playwright-report/

@@ -6,7 +6,7 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 
 - Update identity, education, navigation and contact markup in `index.html`.
 - Edit the project, experience, skill and FAQ arrays in `content.js`. Projects appear in array order and share one gallery and detail template.
-- Keep project images in `assets/projects/images/`. The EISSS CRM screenshot shows the local read-only demo with synthetic data.
+- Keep project images in `assets/projects/images/`. The EISSSI CRM screenshot shows the local read-only demo with synthetic data.
 - The palette, typography, spacing scale, buttons, masthead and dialogs live in `styles.css`. Each section has its own sheet: `intro.css`, `work.css`, `journey.css`, `capabilities.css`, `about.css`, `education.css` and `laxus.css`. The lower sections load theirs just before the section in `index.html`, so keep that order.
 - The design follows the LXS design system: black canvas, hairline edges, white as the only accent, Geist / Geist Mono / Doto (fonts in `assets/fonts/`, SIL OFL).
 - The introduction sits on the LXS ASCII field: a WebGL2 shader in `field.js` that forms the artwork in `assets/lxs/figure.js` out of characters and ripples under the pointer. Without WebGL2 it falls back to a still dot grid; with reduced motion it draws one still frame.
@@ -16,6 +16,8 @@ A static portfolio built with HTML, CSS and vanilla JavaScript. Open `index.html
 The page moves as one body. `flex.js` treats every component in its `LINKS` list as a link in one chain: a scroll bends them along a shared curve, and they swing back into line when it stops. `SWAY`, `TURN` and `STRETCH` set how far.
 
 Each section is a scene at least one screen tall. Its blocks tip into place as they arrive and roll back over the top as they leave; that is a CSS scroll-driven animation in `styles.css`, and browsers without it simply scroll. When a visitor stops between two scenes, `scroll.js` finishes the move in the direction they were going. It never pulls back, any input interrupts it, and it is off with reduced motion.
+
+Text decodes out of ASCII the first time it is seen (`scramble` in `script.js`). Mark an element with `data-scramble`, or add its class to `markScrambles`.
 
 ## Selected work
 
@@ -45,6 +47,8 @@ The campus opens on the courtyard, and a switch wipes to the other photos behind
 ## Deployment
 
 GitHub Pages serves the root of the main branch. [Open the portfolio](https://laxus-cmd.github.io/student-portfolio/).
+
+The last accessibility, code and content audit is in [`docs/audit.md`](docs/audit.md).
 
 ## LAXUS section
 

@@ -102,11 +102,16 @@
       const wraps = Math.abs(to - at) > 1;
       const jump = reduce.matches || wraps;
       steering = true;
+      track.style.scrollSnapType = "";
       show(to);
       place(to, jump ? "instant" : "smooth");
       if (!jump) return rest(400); // in case the row was there already and no scroll event comes
       settle();
-      if (!reduce.matches) pages[to].animate([{ opacity: 0, transform: `translateX(${by * 48}px)` }, {}], { duration: 380, easing: EASE });
+      if (reduce.matches) return;
+      // Firefox snaps to where the moving page is drawn and stays there, so snapping waits for it to arrive.
+      track.style.scrollSnapType = "none";
+      const slide = pages[to].animate([{ opacity: 0, transform: `translateX(${by * 48}px)` }, {}], { duration: 380, easing: EASE });
+      slide.onfinish = () => (track.style.scrollSnapType = "");
     }
 
     let restTimer;
@@ -293,6 +298,7 @@
       motion?.tidy();
       motion = null;
       steering = false;
+      track.style.scrollSnapType = "";
       onToggle?.(false);
     });
     dialog.addEventListener("cancel", (e) => {

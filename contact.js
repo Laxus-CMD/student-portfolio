@@ -10,7 +10,7 @@
   const DRAFT_KEY = "lxs.draft";
   const LONG_LINK = 1900; // some email apps drop a longer mailto link
   const drawer = $("#drawer");
-  const form = $("#pane-message");
+  const form = $("#pane-message form");
   const status = $("#form-status");
   const clear = $("[data-clear-draft]", form);
   const fields = ["name", "email", "message"].map((n) => form.elements[n]);
@@ -38,7 +38,8 @@
     if (f.name === "name") return value ? "" : "Enter your name.";
     if (f.name === "message") return value ? "" : "Write a message.";
     if (!value) return "Enter your email address, so I can reply.";
-    return f.checkValidity() ? "" : "Enter a full email address, like name@example.com.";
+    // The browser accepts name@example, which nobody can reply to.
+    return f.checkValidity() && /@.+\.[^.]+$/.test(value) ? "" : "Enter a full email address, like name@example.com.";
   }
   function check(f) {
     const problem = problemWith(f);
@@ -143,7 +144,7 @@
     button.addEventListener("click", () => {
       drawer.showModal();
       // On touch, focusing a field would throw the keyboard over the drawer.
-      if (finePointer.matches && !form.hidden) fields[0].focus();
+      if (finePointer.matches && !form.parentElement.hidden) fields[0].focus();
       else $("#drawer-title").focus();
       requestAnimationFrame(() => moveThumb($(".segmented", drawer)));
     }),

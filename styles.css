@@ -273,16 +273,25 @@ p {
 
 /* Live: a white dot that breathes. */
 @keyframes breathe {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55); }
-  60% { box-shadow: 0 0 0 5px rgb(255 255 255 / 0); }
+  0%, 100% { transform: none; opacity: 0.55; }
+  60% { transform: scale(2.667); opacity: 0; }
 }
 .live-dot {
+  position: relative;
   display: inline-block;
   flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--bright);
+}
+/* A ring of its own, so it can grow and fade without a repaint. */
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
   animation: breathe 1.8s var(--ease-in-out) infinite;
 }
 /* ── Controls ─────────────────────────────────────────────────────────── */
@@ -563,32 +572,47 @@ p {
 }
 /* The page rolls like one long body: each block tips up into place as it arrives
    and rolls back over the top as it leaves. */
+/* WebKit counts the tilted scenes in the width of the page. */
+main {
+  overflow-x: clip;
+}
+/* view(0px): measured from the window, not from the scroll padding. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    main {
+      --arrive: 30vh;
+    }
+    /* A tall window shows the next block sooner, so it has to be in place sooner. */
+    @media (orientation: portrait) {
+      main {
+        --arrive: 20vh;
+      }
+    }
     main > section > * {
       animation: scene-arrive linear backwards, scene-leave linear forwards;
-      animation-timeline: view(), view();
-      animation-range: cover 0px cover 62vh, exit 14% exit 100%;
-    }
-    main > section:nth-of-type(even) > * {
-      --lean: -1;
+      animation-timeline: view(0px), view(0px);
+      animation-range: cover 0px cover var(--arrive), exit 55% exit 100%;
     }
     main > section:first-of-type > * {
       animation: scene-leave linear forwards;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
+      animation-timeline: view(0px);
+      animation-range: exit 40% exit 100%;
     }
     main > section:last-of-type > * {
       animation: scene-arrive linear backwards;
-      animation-timeline: view();
-      animation-range: cover 0px cover 62vh;
+      animation-timeline: view(0px);
+      animation-range: cover 0px cover var(--arrive);
+    }
+    /* Keyboard focus never sits in a faded block. */
+    main > section > :has(:focus-visible) {
+      animation: none !important;
     }
   }
 }
 @keyframes scene-arrive {
   from {
     transform-origin: 50% 0;
-    transform: perspective(1100px) translate3d(calc(var(--lean, 1) * 14vw), 12vh, -420px) rotateX(-46deg) rotateZ(calc(var(--lean, 1) * 7deg));
+    transform: perspective(1100px) translate3d(0, 5vh, -90px) rotateX(-10deg);
     opacity: 0;
   }
   to {
@@ -601,13 +625,10 @@ p {
     transform-origin: 50% 100%;
     transform: perspective(1100px);
   }
-  70% {
-    opacity: 0.2;
-  }
   to {
     transform-origin: 50% 100%;
-    transform: perspective(1100px) translate3d(calc(var(--lean, 1) * -10vw), 10vh, -520px) rotateX(58deg) rotateZ(calc(var(--lean, 1) * -6deg));
-    opacity: 0;
+    transform: perspective(1100px) translate3d(0, 8vh, -130px) rotateX(12deg);
+    opacity: 0.1;
   }
 }
 .section-head {
@@ -641,7 +662,7 @@ p {
 .launch-action::before {
   content: "";
   position: absolute;
-  inset: calc(var(--ch) * -1) calc(var(--cw) * -1);
+  inset: -6px -10px;
 }
 .launch-label {
   padding: 0 var(--tw);
@@ -695,8 +716,22 @@ p {
   position: relative;
 }
 .contact__title {
-  font-size: clamp(42px, 7.4vw, 112px);
+  font-size: clamp(42px, 9vw, 136px);
   letter-spacing: -0.055em;
+}
+/* The invitation on one side, the ways to answer on the other. */
+.contact__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--edge-strong);
+}
+.contact__foot .actions {
+  margin-top: 0;
 }
 .contact__lead {
   max-width: 44ch;
@@ -710,15 +745,10 @@ p {
   margin-top: 8px;
 }
 .launch-action--inline {
-  --cw: 10px;
-  --ch: 18px;
   --tw: 10px;
   --tl: 40px;
   font-size: 15px;
   cursor: pointer;
-}
-.launch-action--inline::before {
-  inset: -6px -10px;
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────── */
@@ -975,6 +1005,7 @@ details p {
 
 /* ── Decoding text ────────────────────────────────────────────────────── */
 .scramble {
+  position: relative;
   display: inline-grid;
 }
 :is(h1, h2, h3, p).scramble {
@@ -985,10 +1016,18 @@ details p {
 }
 .scramble.is-waiting .scramble__hold,
 .scramble.is-running .scramble__hold {
-  visibility: hidden;
+  opacity: 0; /* not visibility: screen readers and find-in-page still get the text */
 }
+/* Laid over the settled text, so the noise never moves anything on the page. */
 .scramble__live {
+  position: absolute;
+  inset: 0;
+  contain: layout style; /* new noise is laid out on its own, not with the page */
   white-space: pre-wrap;
+  clip-path: inset(-0.2em -1em -0.08em); /* noise can run a line longer than the words */
+}
+:is(.eyebrow, .launch-signature) .scramble__live {
+  white-space: pre;
 }
 .scramble.is-waiting .scramble__live::before {
   content: "";
@@ -1006,9 +1045,6 @@ details p {
 [data-reveal].is-in {
   opacity: 1;
   translate: 0 0;
-}
-html.is-filtering [data-reveal] {
-  transition: none;
 }
 
 /* ── Narrow screens: the links move into the menu ─────────────────────── */
@@ -1095,6 +1131,28 @@ html.is-filtering [data-reveal] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+  [role="tab"][aria-selected="true"] > * {
+    color: inherit;
+  }
+  /* Shapes drawn with a background, and logos that take the text's colour. */
+  .live-dot,
+  .dot-colon::before,
+  .dot-colon::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .tech__logo {
+    fill: CanvasText;
+  }
+}
+/* The mark is a white picture: on a light contrast theme it needs turning over. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  :is(.brand__mark, .footer__mark, .menu__bar img) {
+    filter: invert(1);
+  }
+  .mast[data-over="launch"] .brand__mark {
+    filter: none;
   }
 }
 

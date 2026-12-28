@@ -221,7 +221,7 @@
   margin-top: 10px;
 }
 
-/* Filtering: cards that stay morph to their new places. */
+/* Switching between the ring and the overview. */
 ::view-transition-group(*) {
   animation-duration: 520ms;
   animation-timing-function: cubic-bezier(0.2, 0.9, 0.1, 1);
@@ -234,10 +234,6 @@
 .icon-btn--lg {
   width: 46px;
   height: 46px;
-}
-.section--work[data-view="ring"] .overview,
-.section--work[data-view="grid"] .ring {
-  display: none;
 }
 .overview {
   margin-top: 24px;
@@ -253,7 +249,7 @@
      and short enough to leave the project name on screen. carousel.js builds the ring around it. */
   --card-w: min(max(41vw, min(80vw, 132px + 44.8vw, 525px)), max(240px, 54svh), 1000px);
   --card-h: calc(var(--card-w) * 0.625);
-  /* Room above and below for the arrows, and for cards swinging closer. */
+  /* Room above and below for the arrows. */
   --band: 56px;
   position: relative;
   height: calc(var(--card-h) + var(--band) * 2);
@@ -272,8 +268,9 @@
 .ring__stage:focus-visible::after {
   content: "";
   position: absolute;
+  z-index: 3;
   inset: 8px 12%;
-  border: 1px dashed rgb(255 255 255 / 0.35);
+  border: 2px dashed var(--bright);
   border-radius: 24px;
   pointer-events: none;
 }
@@ -288,11 +285,6 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transition: opacity 400ms var(--ease-out), filter 400ms var(--ease-out);
-}
-.ring.is-reloading .ring__track {
-  opacity: 0.2;
-  filter: blur(6px);
 }
 .slot {
   position: absolute;
@@ -398,6 +390,29 @@
   top: calc(50% + var(--card-h) / 2 + 9px);
   animation: arrow-bob 1.6s var(--ease-out) infinite alternate-reverse;
 }
+/* Says what the arrow is for. */
+.ring__hint {
+  position: absolute;
+  bottom: calc(50% + var(--card-h) / 2 + 16px);
+  left: calc(50% + 22px);
+  margin: 0;
+  font: 700 12px/1.1 var(--font-mono);
+  white-space: pre;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ring__hint--tap {
+  display: none;
+}
+@media (hover: none) {
+  .ring__hint--click {
+    display: none;
+  }
+  .ring__hint--tap {
+    display: block;
+  }
+}
 @keyframes arrow-bob {
   from { translate: -50% -4px; }
   to { translate: -50% 4px; }
@@ -422,10 +437,13 @@
   white-space: pre;
   color: var(--faint);
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.ice > span {
+  display: inline-block;
   animation: ice-drift 60s linear infinite;
 }
 @keyframes ice-drift {
-  to { text-indent: -400px; }
+  to { transform: translateX(-400px); }
 }
 .pip {
   position: absolute;
@@ -447,7 +465,7 @@
   text-shadow: 0 0 12px rgb(255 255 255 / 0.6);
 }
 .pip__art {
-  margin: 0;
+  display: block;
   font: 600 13px/1.02 var(--font-mono);
   letter-spacing: 0;
   white-space: pre;
@@ -643,7 +661,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ring__arrow,
-  .ice {
+  .ice > span {
     animation: none;
   }
   .ring__pause {
@@ -654,6 +672,35 @@
     translate: calc(16px + var(--n) * 90px) 0;
   }
   .ice {
+    display: none;
+  }
+}
+/* The caption keeps its height whichever project is in front. */
+@media (max-width: 860px) {
+  .ring__row:has(.ring__count) {
+    flex-flow: column;
+    align-items: center;
+  }
+  .ring__now .project__meta {
+    flex-wrap: nowrap;
+    gap: 12px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .ring__now .project__meta {
+    font-size: 11.5px;
+  }
+  .ring__name {
+    min-height: 124px;
+  }
+}
+/* Standing still, the line has to fit a phone, leader included. */
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .parade__pip {
+    translate: calc(16px + (var(--n) - 4) * 80px) 0;
+  }
+  .parade__pip:nth-child(n + 4) {
     display: none;
   }
 }

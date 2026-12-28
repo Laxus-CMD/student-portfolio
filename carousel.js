@@ -1,8 +1,8 @@
 /* ==========================================================================
-   The ring: an endless carousel of projects on the inside of a cylinder.
+   The ring: an endless carousel of projects on the outside of a cylinder.
 
-   You stand inside the ring. The middle card faces you at its full size,
-   cards at the edges swing in closer and larger. A scan line runs down the
+   You stand in front of the ring. The card under the arrow is the nearest and
+   the biggest, at its full size; the others shrink as they curve away. A scan line runs down the
    middle: left of it every card is drawn in ASCII, right of it in full
    colour, and a card that crosses the line is split exactly there.
 
@@ -15,8 +15,9 @@
 
   const RAMP = " .,:-~=+*x#%@";
   const TAU = Math.PI * 2;
-  const MAX_ANGLE = 1.3; // radians either side of the middle, short of the camera plane
-  const EYE = 0.3; // how far in front of the ring's axis you stand, in radiuses
+  const MAX_ANGLE = 1.2; // radians either side of the middle, before a card shows its back
+  const EYE = 2.2; // how far in front of the middle card you stand, in radiuses
+  const SHRINK = 0.16; // how much smaller a card is once it has left the middle
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
   const mod = (n, m) => ((n % m) + m) % m;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -53,7 +54,9 @@
         let done;
         turn = new Promise((r) => (done = r));
         try {
-          await img.decode().catch(() => {});
+          // As a blob, the picture is decoded off the main thread. A page opened from file:// cannot fetch, and uses the image itself.
+          const file = location.protocol === "file:" ? null : await fetch(src).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+          if (!file) await img.decode().catch(() => {});
           await before;
           if (document.fonts) await document.fonts.load("600 12px 'Geist Mono Variable'");
           const cols = Math.floor(W / cw), rows = Math.floor(H / ch);
@@ -69,7 +72,7 @@
           const ox = (W - dw) * px, oy = (H - dh) * py;
           // Shrinking a full screenshot is the slow part, so the browser does it aside where it can.
           const small = await window
-            .createImageBitmap?.(img, Math.round(-ox / scale), Math.round(-oy / scale), Math.round(W / scale), Math.round(H / scale), { resizeWidth: cols, resizeHeight: rows, resizeQuality: "medium" })
+            .createImageBitmap?.(file ?? img, Math.round(-ox / scale), Math.round(-oy / scale), Math.round(W / scale), Math.round(H / scale), { resizeWidth: cols, resizeHeight: rows, resizeQuality: "medium" })
             .catch(() => null);
           if (small) sx.drawImage(small, 0, 0);
           else sx.drawImage(img, (ox / W) * cols, (oy / H) * rows, (dw / W) * cols, (dh / H) * rows);
@@ -96,7 +99,8 @@
           const out = document.createElement("canvas");
           out.width = W;
           out.height = H;
-          const ctx = out.getContext("2d");
+          // Kept in memory: on the GPU, reading the finished drawing back would stall the page.
+          const ctx = out.getContext("2d", { willReadFrequently: true });
           ctx.fillStyle = "#000";
           ctx.fillRect(0, 0, W, H);
           ctx.font = `600 ${Math.round(ch * 0.92)}px 'Geist Mono Variable', Consolas, monospace`;
@@ -117,7 +121,8 @@
               ctx.fillText(RAMP[g], x * cw + cw / 2, y * ch + ch / 2 + 0.5);
             }
           }
-          out.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), "image/png");
+          // Chromium packs WebP on another thread, and PNG on this one. Quality 1 loses nothing there.
+          out.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), "image/webp", 1);
         } catch {
           // A page opened from file:// cannot read its own images back. The CSS dither stands in.
           resolve(null);
@@ -142,7 +147,7 @@
   /* ── The ring ───────────────────────────────────────────────────────── */
 
   /**
-   * Mounts the ring in `root`. Returns { setProjects, next, prev, current }.
+   * Mounts the ring in `root`. Returns { next, prev, current, setAuto, refresh }.
    * hooks.onOpen(project) opens a case study, hooks.onChange(project, index, total, byItself)
    * follows the card in the middle, hooks.onSpin(velocity) reports how fast it turns.
    */
@@ -161,7 +166,7 @@
           <img class="slot__ascii" alt="" draggable="false">
           <img class="slot__color" alt="" draggable="false">
           <span class="slot__index"></span>
-          <figcaption class="slot__label"></figcaption>
+          <span class="slot__label"></span>
         </div>`;
       track.appendChild(el);
       return { el, card: el.firstElementChild, ascii: el.querySelector(".slot__ascii"), color: el.querySelector(".slot__color"), index: el.querySelector(".slot__index"), label: el.querySelector(".slot__label"), shows: null, abs: null };
@@ -175,12 +180,12 @@
       W = stage.clientWidth;
       cardW = w;
       R = Math.max(cardW * 1.95, W * 0.62);
-      // Cards are flat and meet edge to edge around the wall, with a small gap.
+      // Cards are flat and meet edge to edge around the ring, with a small gap.
       step = 2 * Math.atan((cardW * 0.515) / R);
-      // The wall touches the screen in the middle, so the middle card is drawn at
-      // exactly its own size, sharp, and the rest of the ring curves towards you.
-      stage.style.perspective = `${R * (1 + EYE)}px`;
-      track.style.transform = `translateZ(${R}px)`;
+      // The ring touches the screen in the middle, so the middle card is drawn at
+      // exactly its own size, sharp, and the rest of the ring curves away from you.
+      stage.style.perspective = `${R * EYE}px`;
+      track.style.transform = `translateZ(${-R}px)`;
       const next = cardGrid(cardW);
       if (next.W !== grid.W) {
         grid = next;
@@ -190,7 +195,7 @@
     };
     /** Where a point on a card lands on screen, from the middle. x runs from the card's own centre. */
     const project = (theta, x) =>
-      ((R * Math.sin(theta) + x * Math.cos(theta)) * (1 + EYE)) / (EYE + Math.cos(theta) - (x / R) * Math.sin(theta));
+      ((R * Math.sin(theta) + x * Math.cos(theta)) * EYE) / (EYE + 1 - Math.cos(theta) + (x / R) * Math.sin(theta));
 
     // Motion state, in card units: offset 3.0 means card 3 is in the middle.
     let offset = 0;
@@ -243,21 +248,21 @@
         const s = slots[i];
         assign(s, abs);
         const theta = (abs - offset) * step;
+        const away = clamp(0, Math.abs(abs - offset), 1);
+        const size = 1 - SHRINK * away * away * (3 - 2 * away);
         // Gone once its near edge has left the screen, so nothing large is drawn unseen.
-        const off = Math.abs(theta) > MAX_ANGLE || project(Math.abs(theta), -cardW / 2) > W / 2 + 8;
+        const off = Math.abs(theta) > MAX_ANGLE || project(Math.abs(theta), (-cardW / 2) * size) > W / 2 + 8;
         s.el.style.visibility = off ? "hidden" : "visible";
         if (off) continue;
-        // rotateY turns the card to face the centre; translateZ pushes it out to the wall.
-        s.el.style.transform = `rotateY(${-theta}rad) translateZ(${-R}px)`;
+        // rotateY turns the card to its place; translateZ pushes it out to the rim.
+        s.el.style.transform = `rotateY(${theta}rad) translateZ(${R}px) scale(${size})`;
         const edge = clamp(0, (Math.abs(theta) - (MAX_ANGLE - 0.32)) / 0.32, 1);
         s.el.style.opacity = String(1 - edge);
         s.el.classList.toggle("is-center", abs === base);
         // The scan line: colour to its right, ASCII to its left. The line cuts the
         // turned card where its plane crosses the middle; the images sit inside a 1px border.
-        const f = clamp(0, 0.5 - (R * Math.tan(theta)) / (cardW - 2), 1);
+        const f = clamp(0, 0.5 - (R * Math.tan(theta)) / ((cardW - 2) * size), 1);
         s.color.style.clipPath = `inset(0 0 0 ${(f * 100).toFixed(2)}%)`;
-        s.card.style.setProperty("--split", f.toFixed(3));
-        s.card.style.setProperty("--cut", f > 0.005 && f < 0.995 ? "1" : "0");
       }
       // The scan line glows harder while a card is crossing it.
       const frac = Math.abs(offset - base);
@@ -365,9 +370,11 @@
       if (performance.now() - lastT > 90) velocity = 0;
       if (moved < 6 && e.type === "pointerup") {
         // A click: the middle card opens, any other card turns to the middle.
-        const hit = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList?.contains("slot__card"));
+        const under = document.elementsFromPoint(e.clientX, e.clientY);
+        const hit = under.find((n) => n.classList?.contains("slot__card"));
         const s = hit && slots.find((x) => x.card === hit);
-        if (s) {
+        if (under[0]?.matches(".ring__hint")) hooks.onOpen?.(api.current()); // "click me"
+        else if (s) {
           if (s.abs === Math.round(offset)) hooks.onOpen?.(list[mod(s.abs, list.length)]);
           else target = s.abs;
         }
@@ -437,16 +444,6 @@
         touch();
       },
       current: () => list[mod(Math.round(offset), list.length)],
-      setProjects(next) {
-        list = next.length ? next.slice() : projects.slice();
-        shownIndex = null;
-        offset = Math.round(offset);
-        target = null;
-        dirty = true;
-        root.classList.add("is-reloading");
-        setTimeout(() => root.classList.remove("is-reloading"), 420);
-        touch();
-      },
       /** Stops or restarts the ring's own slow turn. */
       setAuto(on) {
         auto = on;

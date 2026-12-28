@@ -1,20 +1,7 @@
 # Project images
 
-Drop one image per project into the **`images/`** folder (`assets/projects/images/`) using these filenames:
+Project pictures live in `images/`. Each project in `content.js` names its own file in `image:`, and the LAXUS products in `laxus-data.js` do the same in `media.src`.
 
-| Project | File |
-| --- | --- |
-| Amarra | `amarra.jpg` |
-| College Hub | `college-hub.jpg` |
-| EISSS Website | `eisss-website.jpg` |
-| Hinigram | `hinigram.jpg` |
-| 30th PCPUG Technical Forum | `pcpug-forum.jpg` |
-| Notion Workspace Briefing | `notion-relaunch.jpg` |
-
-**Tips**
-
-- Landscape works best: about **1600 × 1000 px (16:10)**. Images are cropped to fill the card, and the same image is used, taller, at the top of the case-study pop-up.
-- Want a `.png` or `.webp` instead? Change the `image:` path for that project at the top of `script.js`.
-- If the important part gets cropped, add `imagePosition: "top"` (or `"left"`, `"30% 20%"`, etc.) to that project in `script.js`.
-- No image yet? The card keeps its generated glass mock-up. While you preview locally, a dashed hint shows the filename to use; it never appears on the published site.
-- Keep files under ~300 KB so the page stays fast (export as JPG/WebP at ~80% quality).
+- Use landscape pictures of about 1600 × 1000 px (16:10). They are cropped to fill the card.
+- Export photos as JPG or WebP at about 80% quality, and screenshots as lossless WebP. Aim for less than 300 KB.
+- If the important part gets cropped, set `imagePosition` for that project, for example `"top"` or `"30% 20%"`.
