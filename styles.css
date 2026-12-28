@@ -1096,6 +1096,28 @@ html.is-filtering [data-reveal] {
     background: Highlight;
     color: HighlightText;
   }
+  [role="tab"][aria-selected="true"] > * {
+    color: inherit;
+  }
+  /* Shapes drawn with a background, and logos that take the text's colour. */
+  .live-dot,
+  .dot-colon::before,
+  .dot-colon::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .tech__logo {
+    color: CanvasText;
+  }
+}
+/* The mark is a white picture: on a light contrast theme it needs turning over. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  :is(.brand__mark, .footer__mark, .menu__bar img) {
+    filter: invert(1);
+  }
+  .mast[data-over="launch"] .brand__mark {
+    filter: none;
+  }
 }
 
 /* ── Reduced motion: zero the timings and stop the loops ─────────────── */

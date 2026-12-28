@@ -272,8 +272,9 @@
 .ring__stage:focus-visible::after {
   content: "";
   position: absolute;
+  z-index: 3;
   inset: 8px 12%;
-  border: 1px dashed rgb(255 255 255 / 0.35);
+  border: 2px dashed var(--bright);
   border-radius: 24px;
   pointer-events: none;
 }
@@ -447,7 +448,7 @@
   text-shadow: 0 0 12px rgb(255 255 255 / 0.6);
 }
 .pip__art {
-  margin: 0;
+  display: block;
   font: 600 13px/1.02 var(--font-mono);
   letter-spacing: 0;
   white-space: pre;

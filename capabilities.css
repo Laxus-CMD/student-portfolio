@@ -208,6 +208,8 @@
 }
 .reel__pick[aria-pressed="true"] {
   border-color: var(--bright);
+}
+.reel__pick:is([aria-pressed="true"], :focus-visible) {
   opacity: 1;
 }
 .stage__tools {
@@ -294,6 +296,20 @@
   .reel__pick {
     width: 72px;
     height: 46px;
+  }
+}
+/* System colours drop the white pill, so the chosen skill is marked again. */
+@media (forced-colors: active) {
+  .proof__pill {
+    display: none;
+  }
+  .skill.is-on .skill__name {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .skill.is-on .skill__arrow {
+    color: inherit;
   }
 }
 @media (prefers-reduced-motion: reduce) {
